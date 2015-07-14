@@ -1329,6 +1329,8 @@ nil
             print(string.format("Success. SSID:%s ; PASSWORD:%s", ssid, password))
         end
     )
+    -- above sdk v120, can get phone ip, must use esptouch v034.
+    wifi.startsmart(0,function(ssid, password,phoneip) print(ssid) print(password) print(phoneip) end)
 ```
 
 ####See also
