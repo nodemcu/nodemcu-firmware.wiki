@@ -62,6 +62,9 @@
  - [wifi.sta.getap()](#wifistagetap) --Updated on 06/16/2015
  - [wifi.sta.status()](#wifistastatus)
  - [wifi.sta.getbroadcast()](#wifistagetbroadcast)
+ - [wifi.sta.eventMonReg()](#wifistaeventmonreg) --Added on 07/14/2015
+ - [wifi.sta.eventMonStart()](#wifistaeventmonstart) --Added on 07/14/2015
+ - [wifi.sta.eventMonStop()](#wifistaeventmonstop) --Added on 07/14/2015
  
 ###wifi.ap sub-module
  - [wifi.ap.config()](#wifiapconfig)
@@ -1850,6 +1853,105 @@ return nil if ip = "0.0.0.0".
 ####See also
 **-**   [wifi.sta.getip()](#wifi_sta_getip)
 
+
+**-** [Back to Index](#index)
+
+## wifi.sta.eventMonReg()
+#### Description
+  Register callback for wifi station status event
+#### Syntax
+  wifi.sta.eventMonReg(wifi_status, function)
+  wifi.sta.eventMonReg(wifi.status, "unreg")
+#### Parameters
+- wifi_status: wifi status you would like to set callback for
+  - Valid wifi states:
+    - wifi.STA_IDLE
+    - wifi.STA_CONNECTING
+    - wifi.STA_WRONGPWD
+    - wifi.STA_APNOTFOUND
+    - wifi.STA_FAIL
+    - wifi.STA_GOTIP
+- function: function to perform when event occurs
+- "unreg": unregister previously registered callback
+
+#### Returns
+Nothing.
+#### Example
+```lua 
+  --register callback
+  wifi.sta.eventMonReg(wifi.STA_IDLE, function() print("STATION_IDLE") end)
+  wifi.sta.eventMonReg(wifi.STA_CONNECTING, function() print("STATION_CONNECTING") end)
+  wifi.sta.eventMonReg(wifi.STA_WRONGPWD, function() print("STATION_WRONG_PASSWORD") end)
+  wifi.sta.eventMonReg(wifi.STA_APNOTFOUND, function() print("STATION_NO_AP_FOUND") end)
+  wifi.sta.eventMonReg(wifi.STA_FAIL, function() print("STATION_CONNECT_FAIL") end)
+  wifi.sta.eventMonReg(wifi.STA_GOTIP, function() print("STATION_GOT_IP") end)
+  
+  --unregister callback
+  wifi.sta.eventMonReg(wifi.STA_IDLE, "unreg")
+```
+####See also
+**-**   [wifi.sta.eventMonStart()](#wifistaeventmonstart)
+
+**-**   [wifi.sta.eventMonStop()](#wifistaeventmonstop)
+
+**-** [Back to Index](#index)
+
+
+## wifi.sta.eventMonStart()
+#### Description
+Start wifi station event monitor
+#### Syntax
+ wifi.sta.eventMonStart()
+ wifi.sta.eventMonStart(ms)
+
+### Parameters
+- ms: interval between checks in milliseconds. defaults to 150 ms if not provided.
+
+#### Returns
+  Nothing.
+
+#### Example
+```lua
+  --start wifi event monitor with default interval
+  wifi.sta.eventMonStart()
+
+  --start wifi event monitor with 100 ms interval
+  wifi.sta.eventMonStart(100)
+```
+####See also
+**-**   [wifi.sta.eventMonReg()](#wifistaeventmonreg)
+
+**-**   [wifi.sta.eventMonStop()](#wifistaeventmonstop)
+
+**-** [Back to Index](#index)
+
+
+
+## wifi.sta.eventMonStop()
+#### Description
+Stop wifi station event monitor
+#### Syntax
+wifi.sta.eventMonStop()
+wifi.sta.eventMonStop("unreg all")
+
+#### Parameters
+- "unreg all": unregister all previously registered functions
+
+#### Returns
+Nothing.
+#### Example
+```lua
+  --stop wifi event monitor
+  wifi.sta.eventMonStop()
+
+  --stop wifi event monitor and unregister all callbacks
+  wifi.sta.eventMonStop("unreg all")
+```
+
+####See also
+**-**   [wifi.sta.eventMonReg()](#wifistaeventmonreg)
+
+**-**   [wifi.sta.eventMonStart()](#wifistaeventmonstart)
 
 **-** [Back to Index](#index)
 
