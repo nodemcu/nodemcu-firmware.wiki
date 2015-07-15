@@ -177,6 +177,10 @@
  - [mqtt.client:subscribe()](#mqttclientsubscribe)
  - [mqtt.client:on()](#mqttclienton)
 
+###WS2801 module
+ - [ws2801.init()](#ws2801_init)
+ - [ws2801.write()](#ws2801_write)
+
 ###WS2812 module
  - [ws2812.writergb()](#ws2812_writergb)
 
@@ -4204,6 +4208,42 @@ nil.
 
 ####See also
 **-**   []()
+
+#WS2801 Module
+
+<a id="ws2801_init"></a>
+## ws2801.init()
+####Description
+Initializes the module and sets the pin configuration.
+
+####Syntax
+ws2801.init(pin_clk, pin_data)
+
+####Parameters
+pin_clk = Pin for the clock. Supported are GPIO 0, 2, 4, 5<br />
+pin_data = Pin for the data. Supported are GPIO 0, 2, 4, 5<br />
+
+####Return
+nil
+
+<a id="ws2801_write"></a>
+## ws2801.write()
+####Description
+Sends a string of RGB Data in 24bits to WS2801. Don't forget to call ws2801.init() before.
+
+####Syntax
+ws2801.write(string.char(R1,G1,B1(,R2,G2,B2...)) )
+
+####Parameters
+R1 = The first pixel's red channel's value（0-255）<br />
+G1 = The first pixel's green channel's value（0-255）<br />
+B1 = The first pixel's blue channel's value（0-255）<br />
+... You can connect a lot of WS2801...<br />
+R2,G2,B2 is the next WS2801's Red, Green and Blue channel's value<br />
+
+####Return
+nil
+
 #WS2812 Module
 
 <a id="ws2812_writergb"></a>
