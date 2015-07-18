@@ -1705,10 +1705,10 @@ true if success, false if fail.
 scan and get ap list as a lua table into callback function.
 
 ####Syntax
-wifi.sta.getap(function(table))
-wifi.sta.getap(cfg, function(table))
-wifi.sta.getap(format, function(table))
-wifi.sta.getap(cfg, format, function(table))
+wifi.sta.getap(function(table))<br />
+wifi.sta.getap(cfg, function(table))<br />
+wifi.sta.getap(format, function(table))<br />
+wifi.sta.getap(cfg, format, function(table))<br />
 
 ####Parameters
 - cfg: table that contains scan configuration
@@ -1827,8 +1827,6 @@ number： 0~5
 * 5: STATION_GOT_IP.
 
 ####See also
-**-**   []()
-
 **-** [Back to Index](#index)
 
 
@@ -1866,9 +1864,10 @@ return nil if ip = "0.0.0.0".
 #### Description
   Register callback for wifi station status event
 #### Syntax
-  wifi.sta.eventMonReg(wifi_status, function)
-  wifi.sta.eventMonReg(wifi_status, function(Previous_state))
-  wifi.sta.eventMonReg(wifi.status, "unreg")
+wifi.sta.eventMonReg(wifi_status, function)<br />
+wifi.sta.eventMonReg(wifi_status, function(Previous_state))<br />
+wifi.sta.eventMonReg(wifi.status, "unreg")<br />
+
 #### Parameters
 - wifi_status: wifi status you would like to set callback for
   - Valid wifi states:
@@ -1919,8 +1918,8 @@ Nothing.
 #### Description
 Start wifi station event monitor
 #### Syntax
- wifi.sta.eventMonStart()
- wifi.sta.eventMonStart(ms)
+ wifi.sta.eventMonStart()<br />
+ wifi.sta.eventMonStart(ms)<br />
 
 ### Parameters
 - ms: interval between checks in milliseconds. defaults to 150 ms if not provided.
@@ -1949,8 +1948,8 @@ Start wifi station event monitor
 #### Description
 Stop wifi station event monitor
 #### Syntax
-wifi.sta.eventMonStop()
-wifi.sta.eventMonStop("unreg all")
+wifi.sta.eventMonStop()<br />
+wifi.sta.eventMonStop("unreg all")<br />
 
 #### Parameters
 - "unreg all": unregister all previously registered functions
