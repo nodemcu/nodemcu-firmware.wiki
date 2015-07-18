@@ -1867,6 +1867,7 @@ return nil if ip = "0.0.0.0".
   Register callback for wifi station status event
 #### Syntax
   wifi.sta.eventMonReg(wifi_status, function)
+  wifi.sta.eventMonReg(wifi_status, function(Previous_state))
   wifi.sta.eventMonReg(wifi.status, "unreg")
 #### Parameters
 - wifi_status: wifi status you would like to set callback for
@@ -1879,6 +1880,7 @@ return nil if ip = "0.0.0.0".
     - wifi.STA_GOTIP
 - function: function to perform when event occurs
 - "unreg": unregister previously registered callback
+- Previous_state: previous wifi_state(0 - 5)
 
 #### Returns
 Nothing.
@@ -1892,8 +1894,18 @@ Nothing.
   wifi.sta.eventMonReg(wifi.STA_FAIL, function() print("STATION_CONNECT_FAIL") end)
   wifi.sta.eventMonReg(wifi.STA_GOTIP, function() print("STATION_GOT_IP") end)
   
+  --register callback: use previous state
+  wifi.sta.eventMonReg(wifi.STA_CONNECTING, function(Previous_State)
+    if(Previous_State==wifi.STA_GOTIP) then 
+      print("Station lost connection with Access Point\n\tAttempting to reconnect...")
+    else
+      print("STATION_CONNECTING")
+    end
+  end)
+  
   --unregister callback
   wifi.sta.eventMonReg(wifi.STA_IDLE, "unreg")
+
 ```
 ####See also
 **-**   [wifi.sta.eventMonStart()](#wifistaeventmonstart)
