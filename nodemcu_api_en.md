@@ -1129,7 +1129,7 @@ Get file system info
 ```lua
     -- get file system info
     remaining, used, total=file.fsinfo()
-    print("\nFile system info:\nTotal : "..total.." Bytes\nUsed : "..used.." Bytes\nRemain: "..remain.." Bytes\n")
+    print("\nFile system info:\nTotal : "..total.." Bytes\nUsed : "..used.." Bytes\nRemain: "..remaining.." Bytes\n")
 ```
 
 ####See also
