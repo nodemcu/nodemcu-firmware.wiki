@@ -196,9 +196,9 @@
   - [crypto.toBase64()](#crypto_tobase64)
 
 ###u8g module
-- [u8g.ssd1306_128x64_i2c()](#u8g_ssd1306_128x64_i2c)
-- [u8g.ssd1306_128x64_spi()](#u8g_ssd1306_128x64_spi)
-- [u8g.pcd8544_84x48()](#u8g.pcd8544_84x48)
+- [u8g.ssd1306_128x64_i2c()](#u8g_generic_i2c)
+- [u8g.ssd1306_128x64_hw_spi()](#u8g_generic_hw_spi)  -- Only in `dev` branch
+- [u8g.pcd8544_84x48_hw_spi()](#u8g_generic_hw_spi)  -- Only in `dev` branch
 
 ###u8g.disp sub-module
 - [u8g.disp:begin()](https://code.google.com/p/u8glib/wiki/userreference#begin)
@@ -4447,12 +4447,12 @@ u8g.MODE_BW, u8g.MODE_GRAY2BIT
 
 u8g.font_6x10, ...
 
-<a id="u8g_ssd1306_128x64_i2c"></a>
-## u8g.ssd1306_128x64_i2c()
+<a id="u8g_generic_i2c"></a>
+## u8g.*_i2c()
 ####Description
-Initialize an SSD1306 128x64 display via I2C.
+Initialize a display via I2C.
 
-####Syntax
+####Syntax Example
 u8g.ssd1306_128x64_i2c(sla)
 
 ####Parameters
@@ -4474,18 +4474,18 @@ disp = u8g.ssd1306_128x64_i2c(sla)
 
 **-** [Back to Index](#index)
 
-<a id="u8g_ssd1306_128x64_spi"></a>
-## u8g.ssd1306_128x64_spi()
+<a id="u8g_generic_hw_spi"></a>
+## u8g.*_hw_spi()
 ####Description
-Initialize an SSD1306 128x64 display via SPI.
+Initialize a display via Hardware SPI.
 
-####Syntax
+####Syntax Example
 u8g.ssd1306_128x64_spi(cs, dc, res)
 
 ####Parameters
 cs: GPIO pin for /CS.<br />
 dc: GPIO pin for DC.<br />
-res: GPIO pin for /RES.
+res: GPIO pin for /RES (optional).
 
 ####Returns
 u8g display.
@@ -4505,7 +4505,7 @@ disp = u8g.ssd1306_128x64_spi(cs, dc, res)
 
 #u8g display sub-module
 The Lua bindings for this library closely follow u8glib's object oriented C++ API.
-Visit the [u8glib homepage](https://code.google.com/p/u8glib/) for technical details.
+Visit the [u8glib wiki](https://github.com/olikraus/u8glib/wiki) for technical details.
 
 <a id="u8gdisp_drawBitmap"></a>
 ## u8g.disp:drawBitmap()
@@ -4530,7 +4530,7 @@ nil
 `lua_examples/u8glib/u8g_bitmaps.lua`
 
 ####See also
-[u8glib drawBitmap()](https://code.google.com/p/u8glib/wiki/userreference#drawBitmap)
+[u8glib drawBitmap()](https://github.com/olikraus/u8glib/wiki/userreference#drawbitmap)
 
 **-** [Back to Index](#index)
 
@@ -4540,7 +4540,7 @@ nil
 Draw a XBM Bitmap. Position (x,y) is the upper left corner of the bitmap.
 XBM contains monochrome, 1-bit bitmaps. This procedure only draws pixel values 1. The current color index is used for drawing (see setColorIndex). Pixel with value 0 are not drawn (transparent).
 
-Bitmaps and XBMs are supplied as strings to `drawBitmap()` and `drawXBM()`. This off-loads all data handling from the u8g module to generic methods for binary files. In contrast to the source code based inclusion of XBMs into u8glib, it's required to provide precompiled binary files. This can be performed online with [Online-Utility's Image Converter](http://www.online-utility.org/image_converter.jsp): Convert from XBM to MONO format and upload the binary result with [nodemcu-uploader.py](https://github.com/kmpm/nodemcu-uploader).
+Bitmaps and XBMs are supplied as strings to `drawBitmap()` and `drawXBM()`. This off-loads all data handling from the u8g module to generic methods for binary files. In contrast to the source code based inclusion of XBMs into u8glib, it's required to provide precompiled binary files. This can be performed online with [Online-Utility's Image Converter](http://www.online-utility.org/image_converter.jsp): Convert from XBM to MONO format and upload the binary result with [nodemcu-uploader.py](https://github.com/kmpm/nodemcu-uploader) or [ESPlorer](http://esp8266.ru/esplorer/).
 
 ####Syntax
 disp.drawXBM(x, y, w, h, bitmap)
@@ -4559,7 +4559,7 @@ nil
 `lua_examples/u8glib/u8g_bitmaps.lua`
 
 ####See also
-[u8glib drawXBM()](https://code.google.com/p/u8glib/wiki/userreference#drawXBM)
+[u8glib drawXBM()](https://github.com/olikraus/u8glib/wiki/userreference#drawxbm)
 
 **-** [Back to Index](#index)
 
@@ -4591,7 +4591,7 @@ disp:setFont(u8g.font_6x10)
 ```
 
 ####See also
-[u8glib setFont()](https://code.google.com/p/u8glib/wiki/userreference#setFont)
+[u8glib setFont()](https://github.com/olikraus/u8glib/wiki/userreference#setfont)
 
 **-** [Back to Index](#index)
 
