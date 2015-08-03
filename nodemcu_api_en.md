@@ -196,9 +196,50 @@
   - [crypto.toBase64()](#crypto_tobase64)
 
 ###u8g module
+####I2C Display Drivers
+- [u8g.sh1106_128x64_i2c()](#u8g_generic_i2c)  -- Only in `dev` branch
 - [u8g.ssd1306_128x64_i2c()](#u8g_generic_i2c)
-- [u8g.ssd1306_128x64_hw_spi()](#u8g_generic_hw_spi)  -- Only in `dev` branch
+- [u8g.ssd1306_64x48_i2c()](#u8g_generic_i2c)  -- Only in `dev` branch
+- [u8g.ssd1309_128x64_i2c()](#u8g_generic_i2c)  -- Only in `dev` branch
+- [u8g.ssd1327_96x96_gr_i2c()](#u8g_generic_i2c)  -- Only in `dev` branch
+- [u8g.uc1611_dogm240_i2c()](#u8g_generic_i2c)  -- Only in `dev` branch
+- [u8g.uc1611_dogxl240_i2c()](#u8g_generic_i2c)  -- Only in `dev` branch
+
+####SPI Display Drivers
+- [u8g.ld7032_60x32_hw_spi()](#u8g_generic_hw_spi)  -- Only in `dev` branch
 - [u8g.pcd8544_84x48_hw_spi()](#u8g_generic_hw_spi)  -- Only in `dev` branch
+- [u8g.pcf8812_96x65_hw_spi()](#u8g_generic_hw_spi)  -- Only in `dev` branch
+- [u8g.sh1106_128x64_hw_spi()](#u8g_generic_hw_spi)  -- API change in `dev` branch
+- [u8g.ssd1306_128x64_hw_spi()](#u8g_generic_hw_spi)  -- Only in `dev` branch
+- [u8g.ssd1306_64x48_hw_spi()](#u8g_generic_hw_spi)  -- Only in `dev` branch
+- [u8g.ssd1309_128x64_hw_spi()](#u8g_generic_hw_spi)  -- Only in `dev` branch
+- [u8g.ssd1322_nhd31oled_bw_hw_spi()](#u8g_generic_hw_spi)  -- Only in `dev` branch
+- [u8g.ssd1322_nhd31oled_gr_hw_spi()](#u8g_generic_hw_spi)  -- Only in `dev` branch
+- [u8g.ssd1325_nhd27oled_bw_hw_spi()](#u8g_generic_hw_spi)  -- Only in `dev` branch
+- [u8g.ssd1325_nhd27oled_gr_hw_spi()](#u8g_generic_hw_spi)  -- Only in `dev` branch
+- [u8g.ssd1327_96x96_gr_hw_spi()](#u8g_generic_hw_spi)  -- Only in `dev` branch
+- [u8g.ssd1351_128x128_332_hw_spi()](#u8g_generic_hw_spi)  -- Only in `dev` branch
+- [u8g.ssd1351_128x128gh_332_hw_spi()](#u8g_generic_hw_spi)  -- Only in `dev` branch
+- [u8g.ssd1351_128x128_hicolor_hw_spi()](#u8g_generic_hw_spi)  -- Only in `dev` branch
+- [u8g.ssd1351_128x128gh_hicolor_hw_spi()](#u8g_generic_hw_spi)  -- Only in `dev` branch
+- [u8g.ssd1353_160x128_332_hw_spi()](#u8g_generic_hw_spi)  -- Only in `dev` branch
+- [u8g.ssd1353_160x128_hicolor_hw_spi()](#u8g_generic_hw_spi)  -- Only in `dev` branch
+- [u8g.st7565_64128n_hw_spi()](#u8g_generic_hw_spi)  -- Only in `dev` branch
+- [u8g.st7565_dogm128_hw_spi()](#u8g_generic_hw_spi)  -- Only in `dev` branch
+- [u8g.st7565_dogm132_hw_spi()](#u8g_generic_hw_spi)  -- Only in `dev` branch
+- [u8g.st7565_lm6059_hw_spi()](#u8g_generic_hw_spi)  -- Only in `dev` branch
+- [u8g.st7565_lm6063_hw_spi()](#u8g_generic_hw_spi)  -- Only in `dev` branch
+- [u8g.st7565_nhd_c12832_hw_spi()](#u8g_generic_hw_spi)  -- Only in `dev` branch
+- [u8g.st7565_nhd_c12864_hw_spi()](#u8g_generic_hw_spi)  -- Only in `dev` branch
+- [u8g.uc1601_c128032_hw_spi()](#u8g_generic_hw_spi)  -- Only in `dev` branch
+- [u8g.uc1608_240x128_hw_spi()](#u8g_generic_hw_spi)  -- Only in `dev` branch
+- [u8g.uc1608_240x64_hw_spi()](#u8g_generic_hw_spi)  -- Only in `dev` branch
+- [u8g.uc1610_dogxl160_bw_hw_spi()](#u8g_generic_hw_spi)  -- Only in `dev` branch
+- [u8g.uc1610_dogxl160_gr_hw_spi()](#u8g_generic_hw_spi)  -- Only in `dev` branch
+- [u8g.uc1611_dogm240_hw_spi()](#u8g_generic_hw_spi)  -- Only in `dev` branch
+- [u8g.uc1611_dogxl240_hw_spi()](#u8g_generic_hw_spi)  -- Only in `dev` branch
+- [u8g.uc1701_dogs102_hw_spi()](#u8g_generic_hw_spi)  -- Only in `dev` branch
+- [u8g.uc1701_mini12864_hw_spi()](#u8g_generic_hw_spi)  -- Only in `dev` branch
 
 ###u8g.disp sub-module
 - [u8g.disp:begin()](https://code.google.com/p/u8glib/wiki/userreference#begin)
