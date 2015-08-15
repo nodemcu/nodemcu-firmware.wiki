@@ -72,6 +72,8 @@
  - [wifi.ap.setip()](#wifiapsetip)
  - [wifi.ap.getmac()](#wifiapgetmac)
  - [wifi.ap.setmac()](#wifiapsetmac) --Updated on 06/16/2015
+ - [wifi.ap.getclient()](#wifiapgetclient)
+ - [wifi.ap.getconfig()](#wifiapgetconfig)
  - [wifi.ap.getbroadcast()](#wifiapgetbroadcast)
 
 ###timer module
