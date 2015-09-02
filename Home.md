@@ -11,6 +11,7 @@
 * [NodeMCU Firmware Releases](https://github.com/nodemcu/nodemcu-firmware/releases) -- Latest release of the NodeMCU firmware
 * [Getting Started on OSX](https://github.com/nodemcu/nodemcu-devkit/wiki/Getting-Started-on-OSX)
 * [A Simple First Script](https://github.com/nodemcu/nodemcu-devkit/wiki/A-Simple-First-Script)
+* [Lua Cheatsheet](http://thomaslauer.com/download/luarefv51.pdf)
 
 ### change log: 
 
