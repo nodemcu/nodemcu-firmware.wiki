@@ -1231,6 +1231,10 @@ nil
 ####Returns
 wifi operation mode
 
+1 = STATION  
+2 = SOFTAP  
+3 = STATIONAP  
+
 ####Example
 
 ```lua
