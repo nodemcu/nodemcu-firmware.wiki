@@ -4329,6 +4329,16 @@ R2,G2,B2 is the next WS2812's Red, Green and Blue Channel's Parameters <br />
 ####Return
 nil
 
+####Example
+```lua
+   r = 255
+   g = 0
+   b = 0
+   rgb = string.char(r, g, b) 
+   ws2812.writergb(2, rgb) -- turn first WS2812B, connected to pin 2, red 
+
+```
+
 <a id="cjson_encode"></a>
 ## cjson.encode()
 ####Description
