@@ -184,7 +184,7 @@
  - [ws2801.write()](#ws2801_write)
 
 ###WS2812 module
- - [ws2812.writergb()](#ws2812_writergb)
+ - [ws2812.writergb()](#ws2812writergb)
 
 ###cjson module
  - [cjson.encode()](#cjson_encode)
@@ -4310,7 +4310,7 @@ nil
 
 #WS2812 Module
 
-<a id="ws2812_writergb"></a>
+<a id="ws2812writergb"></a>
 ## ws2812.writergb()
 ####Description
 Send the RGB Data in 8bits to WS2812
