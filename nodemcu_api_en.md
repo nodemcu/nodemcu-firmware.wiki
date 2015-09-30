@@ -187,8 +187,8 @@
  - [ws2812.writergb()](#ws2812writergb)
 
 ###cjson module
- - [cjson.encode()](#cjson_encode)
- - [cjson.decode()](#cjson_decode)
+ - [cjson.encode()](#cjsonencode)
+ - [cjson.decode()](#cjsondecode)
 
 ###crypto module
   - [crypto.hash()](#crypto_hash)
@@ -4310,7 +4310,6 @@ nil
 
 #WS2812 Module
 
-<a id="ws2812writergb"></a>
 ## ws2812.writergb()
 ####Description
 Send the RGB Data in 8bits to WS2812
@@ -4339,7 +4338,6 @@ nil
 
 ```
 
-<a id="cjson_encode"></a>
 ## cjson.encode()
 ####Description
 Encode table to json string
