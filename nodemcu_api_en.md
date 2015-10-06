@@ -4008,7 +4008,7 @@ MASTER, SLAVE, CPHA_LOW, CPHA_HIGH, CPOL_LOW, CPOL_HIGH, DATABITS_8, DATABITS_16
 setup spi configuration.<br />
 
 ####Syntax
-spi.setup( id, mode, cpol, cpha, databits, clock )
+spi.setup( id, mode, cpol, cpha, databits, clock_div )
 
 ####Parameters
 id: spi id number.<br />
@@ -4016,7 +4016,7 @@ mode: MASTER or SLAVE(not supported yet).<br />
 cpol: CPOL_LOW or CPOL_HIGH, clock polarity.<br />
 cpha: CPHA_HIGH or CPHA_LOW, clock phase.<br />
 databits: DATABITS_8 or DATABITS_16.<br />
-clock: spi clock (not supported yet).
+clock_div: spi clock divider, f(SPI) = f(CPU) / clock_div (only in dev branch yet).
 
 ####Returns
 number: 1.
