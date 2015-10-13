@@ -1,5 +1,5 @@
 # **NodeMCU API Instruction** #
-Note: this is partial documentation and applies to the dev Branch ONLY.
+Note: this is partial documentation and applies to the dev branch ONLY.
 
 ### This document, at the moment, describes SNTP, RTCTIME, RTCMEM and RTCFIFO modules in dev branch, and is originally available at https://github.com/DiUS/nodemcu-firmware/wiki.
 
