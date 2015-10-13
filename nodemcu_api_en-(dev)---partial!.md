@@ -37,7 +37,7 @@ If the `callback` argument is provided it will be invoked on a successful synchr
 On failure, the `errcallback` will be invoked, if provided. The sntp module automatically performs a number of retries before giving up and reporting the error. This callback receives no parameters.
 
 ####Returns
- - `nil`
+ - nothing
 
 ####Example
 ```lua
@@ -99,7 +99,7 @@ It is highly recommended that the timestamp is obtained via NTP, GPS, or other h
 Values very close to the epoch are not supported. This is a side effect of keeping the memory requirements as low as possible. Considering that it's no longer 1970, this is not considered a problem.
 
 ####Returns
-- 'nil'
+- nothing
 
 ####Example
 ```lua
@@ -115,7 +115,7 @@ rtctime.set(1436430589, 0) -- Set time to 2015 July 9, 18:29:49
 Returns the current time. If current time is not available, zero is returned.
 
 ####Parameters
-- 'nil'
+- none
 
 ####Returns
 - two values that represent seconds and microseconds since the start of Unix epoch
@@ -143,7 +143,7 @@ rtctime.dsleep(microseconds [, option])
 - type of sleep, like for node.dsleep()
 
 ####Returns
-- 'nil'
+- nothing
 
 ####Example
 ```lua
@@ -165,9 +165,211 @@ rtctime.dsleep_aligned(aligned_us, minsleep_us [, option])
 - `minsleep_us` parameter is a minimum time that will be slept, if necessary skipping an interval. This is intended for sensors where a sample reading is started before putting the ESP8266 to sleep, and then fetched upon wake-up. Here `minsleep_us` should be the minimum time required for the sensor to take the sample.
 - as with `node.dsleep()`, the `option` sets the sleep option, if specified.
 
+####Returns
+- nothing
+
 ####Example
 ```lua
 rtctime.dsleep_aligned(5*1000000, 3*1000000) -- sleep at least 3 seconds, then wake up on the next 5-second boundary
 ```
 
 **-**[Back to Index](#index)
+
+###rtcmem module
+ - [rtcmem.read32()](#rtcmemread32)
+ - [rtcmem.write32()](#rtcmemwrite32)
+
+The RTC in the ESP8266 contains memory registers which survive a deep sleep, making them highly useful for keeping state across sleep cycles. Some of this memory is reserved for system use, but 128 slots (each 32bit wide) are available for application use. This module provides read and write access to these.
+
+Due to the very limited amount of memory available, there is no mechanism for arbitrating use of particular
+slots. It is up to the end user to be aware of which memory is used for what, and avoid conflicts. Note that some Lua modules lay claim to certain slots.
+
+####See also
+  - [rtctime module](#rtctime-module)
+  - [rtcfifo module](#rtcfifo-module)
+
+## rtcmem.read32()
+####Description
+Reads `num` 32bit values from the RTC user memory, starting at index `idx` (zero-based). If `num` is not specified, a value of 1 is assumed.
+
+####Syntax
+rtcmem.read32(idx [,num])
+
+####Parameters
+- idx, index from which to start reading
+- num, number of 32bit elements to read
+
+####Returns
+If `idx` is outside the valid range [0,127] this function returns nothing.
+If `num` results in overstepping the end of available memory, the function only returns the data from the valid slots.
+
+####Example
+```lua
+val = rtcmem.read32(0) -- Read the value in slot 0
+val1, val2 = rtcmem.read32(42, 2) -- Read the values in slots 42 and 43
+```
+
+**-**[Back to Index](#index)
+
+## rtcmem.write32()
+####Description
+Writes one or more values to RTC user memory, starting at index `idx`.
+Writing to indices outside the valid range [0,127] has no effect.
+
+####Syntax
+rtcmem.write32(idx, val [, val2, ...] )
+
+####Parameters
+- idx, starting user memory position
+- val[...], values to be written
+
+####Example
+```lua
+rtcmem.read32(0, 53) -- Store the value 53 in slot 0
+rtcmem.read32(42, 2, 5, 7) -- Store the values 2, 5 and 7 into slots 42, 43 and 44, respectively.
+```
+
+**-**[Back to Index](#index)
+
+###rtcfifo module
+ - [rtcfifo.prepare()](#rtcfifoprepare)
+ - [rtcfifo.ready()](#rtcfifoready)
+ - [rtcfifo.put()](#rtcfifoput)
+ - [rtcfifo.peek()](#rtcfifopeek)
+ - [rtcfifo.pop()](#rtcfifopop)
+ - [rtcfifo.drop()](#rtcfifodrop)
+ - [rtcfifo.count()](#rtcfifocount)
+ - [rtcfifo.dsleep_until_sample()](#rtcfifodsleep_until_sample)
+
+The rtcfifo module implements a first-in,first-out storage intended for sensor readings. As the name suggests, it is backed by the RTC user memory and as such survives deep sleep cycles. Conceptually it can be thought of as a cyclic array of { timestamp, name, value } tuples. Internally it uses a space-optimized storage format to allow the greatest number of samples to be kept. This comes with several trade-offs, and as such is not a one-solution-fits-all. Notably:
+  - Timestamps are stored with second-precision.
+  - Sample frequency must be at least once every 8.5 minutes. This is a side-effect of delta-compression being used for the time stamps.
+  - Values are limited to 16 bits of precision, but have a separate field for storing an E<sup>-n</sup> multiplier. This allows for high fidelity even when working with very small values. The effective range is thus 1E<sup>-7</sup> to 65535.
+  - Sensor names are limited to a maximum of 4 characters.
+
+**Important:** This module uses two sets of RTC memory slots, 10-20 for its control block, and a variable number of slots for samples and sensor names. By default these span 32-127, but this is configurable. Slots are claimed when `rtcfifo.prepare()` is called.
+
+####See also
+  - [rtcmem module](#rtcmem-module)
+  - [rtctime module](#rtctime-module)
+
+## rtcfifo.prepare()
+####Description
+Initializes the rtcfifo module for use. It takes an optional configuration table as an argument. 
+
+####Syntax
+rtcfifo.prepare([table])
+
+####Parameters
+- table with key=value pairs
+
+The following items may be configured:
+  - `interval_us`: If wanting to make use of the `rtcfifo.sleep_until_sample()` function, this field sets the sample interval (in microseconds) to use. It is effectively the first argument of `rtctime.dsleep_aligned()`.
+  - `sensor_count`: Specifies the number of different sensors to allocate name space for. This directly corresponds to a number of slots reserved for names in the variable block. The default value is 5, minimum is 1, and maximum is 16.
+  - `storage_begin`: Specifies the first RTC user memory slot to use for the variable block. Default is 32. Only takes effect if `storage_end` is also specified.
+  - `storage_end`: Specified the end of the RTC user memory slots. This slot number will *not* be touched. Default is 128. Only takes effect if `storage_begin` is also specified.
+
+Calling `rtcfifo.prepare()` unconditionally re-initializes the storage - any samples stored are discarded. 
+
+####Returns
+- nothing
+
+####See also
+  - [rtcfifo.ready()](#rtcfifoready)
+
+####Example
+```lua
+rtcfifo.prepare() -- Initialize with default values
+rtcfifo.prepare({storage_begin=21, storage_end=128}) -- Use RTC slots 19 and up for variable storage
+```
+
+**-**[Back to Index](#index)
+
+## rtcfifo.ready()
+####Description
+Checks if rtcfifo is prepared.
+
+####Syntax
+rtcfifo.ready()
+
+####Parameters
+- none
+
+####Returns
+Returns non-zero if the rtcfifo has been prepared and is ready for use, zero if not.
+
+####Example
+```lua
+if not rtcfifo.ready() then -- Prepare the rtcfifo if not already done
+  rtcfifo.prepare()
+end
+```
+
+**-**[Back to Index](#index)
+
+## rtcfifo.put(timestamp, value, neg_e, name)
+####Description
+Puts a sample into the rtcfifo. The timestamp would typically come from `rtctime.get()`. The effective value stored is `valueE<sup>neg_e</sup>`. Only the first four (ASCII) characters of `name` are used.
+
+Note that if the timestamp delta is too large compared to the previous sample stored, the rtcfifo evicts all earlier samples to store this one. Likewise, if `name` would mean there are more than the `sensor_count` (as specified to `rtcfifo.prepare()`) names in use, the rtcfifo evicts all earlier samples.
+
+If the rtcfifo has not been prepared, this function does nothing.
+
+####Example
+```lua
+local sample = ... -- Obtain a sample value from somewhere
+rtcfifo.put(rtctime.get(), sample, 0, "foo") -- Store sample with no scaling, under the name "foo"
+```
+
+## rtcfifo.peek([offset])
+####Description
+Reads a sample from the rtcfifo. An offset into the rtcfifo may be specified, but by default it reads the first sample (offset 0). The values returned match the input arguments used to `rtcfifo.put()`.
+
+If no sample is available (at the specified offset), nothing is returned.
+
+####Example
+```lua
+local timestamp, value, neg_e, name = rtcfifo.peek()
+```
+
+## rtcfifo.pop()
+####Description
+Reads the first sample from the rtcfifo, and removes it from there. The values returned match the input arguments used to `rtcfifo.put()`.
+
+If the rtcfifo is empty, nothing is returned.
+####Example
+```lua
+local timestamp, value, neg_e, name = rtcfifo.pop()
+```
+
+## rtcfifo.drop(num)
+####Description
+Discards up to `num` samples from the rtcfifo. If `num` is greater or equal to the number of samples currently stored, the rtcfifo will be empty on return.
+
+####Example
+```lua
+rtcfifo.drop(2) -- Discard the first two samples in the rtcfifo, if present
+```
+
+## rtcfifo.count()
+####Description
+Returns the number of samples currently stored in the rtcfifo.
+
+####Example
+```lua
+while rtcfifo.count() > 0 do
+  local timestamp, value, neg_e, name = rtcfifo.pop()
+  -- do something with the sample, e.g. upload to somewhere
+end
+```
+
+## rtcfifo.dsleep_until_sample(minsleep_us)
+####Description
+When the rtcfifo module is compiled in together with the rtctime module, this convenience function is available. It allows for some measure of separation of concerns, enabling writing of modularized Lua code where a sensor reading abstraction may not need to be aware of the sample frequency (which is largely a policy decision, rather than an intrinsic of the sensor). Use of this function is effectively equivalent to `rtctime.dsleep_aligned(interval_us, minsleep_us)` where `interval_us` is what was given to `rtcfifo.prepare()`.
+
+####Example
+```lua
+rtcfifo.dsleep_until_sample(0) -- deep sleep until it's time to take the next sample
+```
+####See also
+  - [rtctime.dsleep_aligned()]
