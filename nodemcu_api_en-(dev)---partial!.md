@@ -20,15 +20,22 @@ When compiled together with the rtctime module it also offers seamless integrati
 ####See also
   - [rtctime module]
 
-## sntp.sync([server_ip], [callback], [errcallback])
+##sntp_sync
 ####Description
 Attempts to obtain time synchronization.
 
+####Syntax
+sntp.sync([server_ip], [callback], [errcallback])
+
+####Parameters
 If the `server_ip` argument is non-nil, that server is used. If nil, then the last contacted server is used. This ties in with the NTP anycast mode, where the first responding server is remembered for future synchronization requests. The easiest way to use anycast is to always pass nil for the server argument.
 
 If the `callback` argument is provided it will be invoked on a successful synchronization, with three parameters: seconds, microseconds, and server. Note that when the rtctime module is available, there is no need to explicitly call `rtctime.set()` - this module takes care of doing so internally automatically, for best accuracy.
 
 On failure, the `errcallback` will be invoked, if provided. The sntp module automatically performs a number of retries before giving up and reporting the error. This callback receives no parameters.
+
+####Returns
+ - `nil`
 
 ####Example
 ```lua
