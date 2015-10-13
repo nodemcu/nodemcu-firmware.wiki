@@ -8,19 +8,17 @@ As more modules are documented, their documentation will also be copied here, bu
 ##INDEX
  - [Original SNTP and RTC docs](https://github.com/DiUS/nodemcu-firmware/wiki)
 
-###sntp module
+##sntp module
  - [sntp.sync()](#sntpsync)
 
-
-#sntp module
 The SNTP module implements a Simple Network Time Procotol client. This includes support for the "anycast" NTP mode where, if supported by the NTP server(s) in your network, it is not necessary to even know the IP address of the NTP server.
 
 When compiled together with the rtctime module it also offers seamless integration with it, potentially reducing the process of obtaining NTP synchronization to a simple `sntp.sync()` call without any arguments.
 
 ####See also
-  - [rtctime module]
+  - [rtctime module](#rtctime-module)
 
-##sntp_sync
+### sntp.sync()
 ####Description
 Attempts to obtain time synchronization.
 
@@ -53,12 +51,13 @@ sntp.sync('192.168.0.1',
 )
 ```
 
+**-**[Back to Index](#index)
+
 ###rtctime module
  - [rtctime.set()](#rtctimeset)
  - [rtctime.get()](#rtctimeget)
  - [rtctime.dsleep()](#rtctimedsleep)
  - [rtctime.dsleep_aligned()](#rtctimedsleepaligned)
-
 
 #rtctime module
 The rtctime module provides advanced timekeeping support for NodeMCU, including keeping time across deep sleep cycles (provided rtctime.dsleep() is used instead of node.dsleep()). This can be used to significantly extend battery life on battery powered sensor nodes, as it is no longer necessary to fire up the RF module each wake-up in order to obtain an accurate timestamp.
@@ -76,10 +75,12 @@ Note that while the rtctime module can keep time across deep sleeps, it *will* l
 **Important:** This module uses RTC memory slots 0-9, inclusive. As soon as `rtctime.set()` (or `sntp.sync()`) has been called these RTC memory slots will be used.
 
 ####See also
-  - [rtcmem module]
-  - [sntp module](#sntp module)
+  - [rtcmem module](#rtcmem-module)
+  - [sntp module](#sntp-module)
 
-## rtctime.set
+**-**[Back to Index](#index)
+
+## rtctime.set()
 
 ####Syntax
 rtctime.set(seconds, microseconds)
@@ -94,31 +95,52 @@ It is highly recommended that the timestamp is obtained via NTP, GPS, or other h
 
 Values very close to the epoch are not supported. This is a side effect of keeping the memory requirements as low as possible. Considering that it's no longer 1970, this is not considered a problem.
 
+####Returns
+- 'nil'
+
 ####Example
 ```lua
 rtctime.set(1436430589, 0) -- Set time to 2015 July 9, 18:29:49
 ```
 ####See also
-  - [sntp.sync()](#sntp_sync)
+  - [sntp.sync()](#sntpsync)
 
+**-**[Back to Index](#index)
 
 ## rtctime.get()
 ####Description
 Returns the current time. If current time is not available, zero is returned.
+
+####Parameters
+- 'nil'
+
+####Returns
+- two values that represent seconds and microseconds since the start of Unix epoch
 
 ####Example
 ```lua
 sec, usec = rtctime.get()
 ```
 
+**-**[Back to Index](#index)
 
-## rtctime.dsleep(microseconds [, option])
+## rtctime.dsleep()
 ####Description
 Puts the ESP8266 into deep sleep mode, like `node.dsleep()`. It differs from `node.dsleep()` in the following ways:
-  - Time is kept across the deep sleep. I.e. `rtctime.get()` will keep working (provided time was available before the sleep)
+  - Time is kept across the deep sleep. i.e. `rtctime.get()` will keep working (provided time was available before the sleep)
   - This call never returns. The module is put to sleep immediately. This is both to support accurate time keeping and to reduce power consumption.
   - The time slept will generally be considerably more accurate than with `node.dsleep()`.
   - A sleep time of zero does not mean indefinite sleep, it is interpreted as a zero length sleep instead.
+
+####Syntax
+rtctime.dsleep(microseconds [, option])
+
+####Parameters
+- sleep time in microseconds
+- type of sleep, like for node.dsleep()
+
+####Returns
+- 'nil'
 
 ####Example
 ```lua
@@ -126,16 +148,23 @@ rtctime.dsleep(60*1000000) -- sleep for a minute
 rtctime.dsleep(5000000, 4) -- sleep for 5 seconds, do not start RF on wakeup
 ```
 
-## rtctime.dsleep_aligned(aligned_us, minsleep_us [, option])
+**-**[Back to Index](#index)
+
+## rtctime.dsleep_aligned()
 ####Description
 For applications where it is necessary to take samples with high regularity, this function is useful. It provides an easy way to implement a "wake up on the next 5-minute boundary" scheme, without having to explicitly take into account how long the module has been active for etc before going back to sleep.
 
-The `aligned_us` parameter specifies the boundary interval in microseconds.
-The `minsleep_us` parameter is a minimum time that will be slept, if necessary skipping an interval. This is intended for sensors where a sample reading is started before putting the ESP8266 to sleep, and then fetched upon wake-up. Here `minsleep_us` should be the minimum time required for the sensor to take the sample.
+####Syntax
+rtctime.dsleep_aligned(aligned_us, minsleep_us [, option])
 
-As with `dsleep()`, the `option` sets the sleep option, if specified.
+####Parameters
+- `aligned_us` parameter specifies the boundary interval in microseconds.
+- `minsleep_us` parameter is a minimum time that will be slept, if necessary skipping an interval. This is intended for sensors where a sample reading is started before putting the ESP8266 to sleep, and then fetched upon wake-up. Here `minsleep_us` should be the minimum time required for the sensor to take the sample.
+- as with `node.dsleep()`, the `option` sets the sleep option, if specified.
 
 ####Example
 ```lua
 rtctime.dsleep_aligned(5*1000000, 3*1000000) -- sleep at least 3 seconds, then wake up on the next 5-second boundary
 ```
+
+**-**[Back to Index](#index)
