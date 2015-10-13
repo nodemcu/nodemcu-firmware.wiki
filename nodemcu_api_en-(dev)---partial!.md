@@ -307,13 +307,25 @@ end
 
 **-**[Back to Index](#index)
 
-## rtcfifo.put(timestamp, value, neg_e, name)
+## rtcfifo.put()
 ####Description
-Puts a sample into the rtcfifo. The timestamp would typically come from `rtctime.get()`. The effective value stored is `valueE<sup>neg_e</sup>`. Only the first four (ASCII) characters of `name` are used.
+Puts a sample into the rtcfifo.
+
+####Syntax
+rtcfifo.put(timestamp, value, neg_e, name)
+
+####Parameters
+- timestamp
+- sample value
+- sample name
+The timestamp would typically come from `rtctime.get()`. The effective value stored is `valueE<sup>neg_e</sup>`. Only the first four (ASCII) characters of `name` are used.
 
 Note that if the timestamp delta is too large compared to the previous sample stored, the rtcfifo evicts all earlier samples to store this one. Likewise, if `name` would mean there are more than the `sensor_count` (as specified to `rtcfifo.prepare()`) names in use, the rtcfifo evicts all earlier samples.
 
 If the rtcfifo has not been prepared, this function does nothing.
+
+####Returns
+- nothing
 
 ####Example
 ```lua
@@ -321,39 +333,85 @@ local sample = ... -- Obtain a sample value from somewhere
 rtcfifo.put(rtctime.get(), sample, 0, "foo") -- Store sample with no scaling, under the name "foo"
 ```
 
-## rtcfifo.peek([offset])
-####Description
-Reads a sample from the rtcfifo. An offset into the rtcfifo may be specified, but by default it reads the first sample (offset 0). The values returned match the input arguments used to `rtcfifo.put()`.
+**-**[Back to Index](#index)
 
+## rtcfifo.peek()
+####Description
+Reads a sample from the rtcfifo.
+
+####Syntax
+rtcfifo.peek([offset])
+
+####Parameters
+An offset into the rtcfifo may be specified, but by default it reads the first sample (offset 0).
+
+####Returns
+- sample from rtcfifo
 If no sample is available (at the specified offset), nothing is returned.
+The values returned match the input arguments used to `rtcfifo.put()`.
 
 ####Example
 ```lua
 local timestamp, value, neg_e, name = rtcfifo.peek()
 ```
 
+**-**[Back to Index](#index)
+
 ## rtcfifo.pop()
 ####Description
-Reads the first sample from the rtcfifo, and removes it from there. The values returned match the input arguments used to `rtcfifo.put()`.
+Reads the first sample from the rtcfifo, and removes it from there.
 
+####Syntax
+rtcfifo.pop()
+
+####Parameters
+- none
+
+####Returns
+- first sample from the rtcfifo
 If the rtcfifo is empty, nothing is returned.
+The values returned match the input arguments used to `rtcfifo.put()`.
+
 ####Example
 ```lua
 local timestamp, value, neg_e, name = rtcfifo.pop()
 ```
 
+**-**[Back to Index](#index)
+
 ## rtcfifo.drop(num)
 ####Description
-Discards up to `num` samples from the rtcfifo. If `num` is greater or equal to the number of samples currently stored, the rtcfifo will be empty on return.
+Discards samples from the rtcfifo.
+
+####Syntax
+rtcfifo.drop(num)
+
+####Parameters
+- number of samples to discard
+ If `num` is greater or equal to the number of samples currently stored, the rtcfifo will be empty on return.
+
+####Returns
+- nothing
 
 ####Example
 ```lua
 rtcfifo.drop(2) -- Discard the first two samples in the rtcfifo, if present
 ```
 
+**-**[Back to Index](#index)
+
 ## rtcfifo.count()
 ####Description
 Returns the number of samples currently stored in the rtcfifo.
+
+####Syntax
+rtcfifo.count()
+
+####Parameters
+- none
+
+####Returns
+- nothing
 
 ####Example
 ```lua
@@ -363,13 +421,26 @@ while rtcfifo.count() > 0 do
 end
 ```
 
-## rtcfifo.dsleep_until_sample(minsleep_us)
+**-**[Back to Index](#index)
+
+## rtcfifo.dsleep_until_sample()
 ####Description
 When the rtcfifo module is compiled in together with the rtctime module, this convenience function is available. It allows for some measure of separation of concerns, enabling writing of modularized Lua code where a sensor reading abstraction may not need to be aware of the sample frequency (which is largely a policy decision, rather than an intrinsic of the sensor). Use of this function is effectively equivalent to `rtctime.dsleep_aligned(interval_us, minsleep_us)` where `interval_us` is what was given to `rtcfifo.prepare()`.
+
+####Syntax
+rtcfifo.dsleep_until_sample(minsleep_us)
+
+####Parameters
+- time to deep sleep in microseconds, or zero if you want to wait undetermined time, until the next sampling cycle is started
+
+####Returns
+- nothing
 
 ####Example
 ```lua
 rtcfifo.dsleep_until_sample(0) -- deep sleep until it's time to take the next sample
 ```
 ####See also
-  - [rtctime.dsleep_aligned()]
+  - [rtctime.dsleep_aligned()](#rtctimedsleepaligned)
+
+**-**[Back to Index](#index)
