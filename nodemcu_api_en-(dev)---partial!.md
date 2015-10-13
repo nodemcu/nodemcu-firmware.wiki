@@ -77,7 +77,7 @@ Note that while the rtctime module can keep time across deep sleeps, it *will* l
 
 ####See also
   - [rtcmem module]
-  - [sntp module]
+  - [sntp module](#sntp module)
 
 ## rtctime.set
 
