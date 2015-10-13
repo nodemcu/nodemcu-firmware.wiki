@@ -1,12 +1,16 @@
 # **NodeMCU API Instruction** #
 Note: this is partial documentation and applies to the dev Branch ONLY.
 
-### This document, at the moment, describes SNTP, RTCTIME, RTCMEM and RTCFIFO modules in dev branch, and are originally available at https://github.com/DiUS/nodemcu-firmware/wiki.
+### This document, at the moment, describes SNTP, RTCTIME, RTCMEM and RTCFIFO modules in dev branch, and is originally available at https://github.com/DiUS/nodemcu-firmware/wiki.
 
 As more modules are documented, their documentation will also be copied here, but always check the original place to be sure.
 
 ##INDEX
  - [Original SNTP and RTC docs](https://github.com/DiUS/nodemcu-firmware/wiki)
+ - [SNTP module](#sntp-module)
+ - [RTCTIME module](#rtctime-module)
+ - [RTCMEM module](#rtcmem-module)
+ - [RTCFIFO module](#rtcfifo-module)
 
 ##sntp module
  - [sntp.sync()](#sntpsync)
@@ -59,7 +63,6 @@ sntp.sync('192.168.0.1',
  - [rtctime.dsleep()](#rtctimedsleep)
  - [rtctime.dsleep_aligned()](#rtctimedsleepaligned)
 
-#rtctime module
 The rtctime module provides advanced timekeeping support for NodeMCU, including keeping time across deep sleep cycles (provided rtctime.dsleep() is used instead of node.dsleep()). This can be used to significantly extend battery life on battery powered sensor nodes, as it is no longer necessary to fire up the RF module each wake-up in order to obtain an accurate timestamp.
 
 This module is intended for use together with NTP (Network Time Protocol) for keeping highly accurate real time at all times. Timestamps are available with microsecond precision, based on the Unix Epoch (1970/01/01 00:00:00).
