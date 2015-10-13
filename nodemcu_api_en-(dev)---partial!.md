@@ -318,6 +318,7 @@ rtcfifo.put(timestamp, value, neg_e, name)
 - timestamp
 - sample value
 - sample name
+
 The timestamp would typically come from `rtctime.get()`. The effective value stored is `valueE<sup>neg_e</sup>`. Only the first four (ASCII) characters of `name` are used.
 
 Note that if the timestamp delta is too large compared to the previous sample stored, the rtcfifo evicts all earlier samples to store this one. Likewise, if `name` would mean there are more than the `sensor_count` (as specified to `rtcfifo.prepare()`) names in use, the rtcfifo evicts all earlier samples.
@@ -347,6 +348,7 @@ An offset into the rtcfifo may be specified, but by default it reads the first s
 
 ####Returns
 - sample from rtcfifo
+
 If no sample is available (at the specified offset), nothing is returned.
 The values returned match the input arguments used to `rtcfifo.put()`.
 
@@ -369,6 +371,7 @@ rtcfifo.pop()
 
 ####Returns
 - first sample from the rtcfifo
+
 If the rtcfifo is empty, nothing is returned.
 The values returned match the input arguments used to `rtcfifo.put()`.
 
@@ -379,7 +382,7 @@ local timestamp, value, neg_e, name = rtcfifo.pop()
 
 **-**[Back to Index](#index)
 
-## rtcfifo.drop(num)
+## rtcfifo.drop()
 ####Description
 Discards samples from the rtcfifo.
 
@@ -388,6 +391,7 @@ rtcfifo.drop(num)
 
 ####Parameters
 - number of samples to discard
+
  If `num` is greater or equal to the number of samples currently stored, the rtcfifo will be empty on return.
 
 ####Returns
