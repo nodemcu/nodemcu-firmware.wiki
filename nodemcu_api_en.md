@@ -1696,6 +1696,9 @@ true if success, false if fail.
 **-** [Back to Index](#index)
 
 
+
+
+
 ## wifi.sta.getmac()
 ####Description
 get mac address in station mode.
@@ -2181,6 +2184,38 @@ true if success, false if fail.
 **-**   [wifi.ap.setip()](#wifi_ap_setip)
 
 **-** [Back to Index](#index)
+
+
+
+## wifi.ap.getclient()
+####Description
+get table of clients connected to ESP in ap mode.
+
+####Syntax
+table=wifi.ap.getclient()
+
+####Parameters
+nil
+
+####Returns
+table of connected clients
+
+####Example
+```lua
+    table={}
+    table=wifi.ap.getclient()
+    for mac,ip in pairs(table) do
+      print(mac,ip)
+    end
+
+-- or shorter
+    for mac,ip in pairs(wifi.ap.getclient()) do
+      print(mac,ip)
+    end
+
+```
+**-** [Back to Index](#index)
+
 
 
 ## wifi.ap.getbroadcast()
