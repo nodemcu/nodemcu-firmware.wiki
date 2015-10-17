@@ -645,7 +645,7 @@ end
  - [ucg.disp:undoRotate()](https://github.com/olikraus/ucglib/wiki/reference#undorotate)
  - [ucg.disp:undoScale()](https://github.com/olikraus/ucglib/wiki/reference#undoscale)
 
-<a id="u8g_generic_hw_spi"></a>
+<a id="ucg_generic_hw_spi"></a>
 ## ucg.*_hw_spi()
 #### Description
 Initializes a display via Hardware SPI.
