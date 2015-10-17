@@ -591,21 +591,15 @@ end
 
 ## ucg module
 
-## CONSTANT
-ucg.FONT_MODE_TRANSPARENT, ucg.FONT_MODE_SOLID, ucg.DRAW_UPPER_RIGHT,
-ucg.DRAW_UPPER_LEFT, ucg.DRAW_LOWER_RIGHT, ucg.DRAW_LOWER_LEFT, ucg.DRAW_ALL
-
-ucg.font_7x13B_tr, ...
-
 ### Display Drivers
- - [ili9163_18x128x128_hw_spi()](#ucg_generic_hw_spi)
- - [ili9341_18x240x320_hw_spi()](#ucg_generic_hw_spi)
- - [pcf8833_16x132x132_hw_spi()](#ucg_generic_hw_spi)
- - [seps225_16x128x128_univision_hw_spi()](#ucg_generic_hw_spi)
- - [ssd1351_18x128x128_hw_spi()](#ucg_generic_hw_spi)
- - [ssd1351_18x128x128_ft_hw_spi()](#ucg_generic_hw_spi)
- - [ssd1331_18x96x64_univision_hw_spi()](#ucg_generic_hw_spi)
- - [st7735_18x128x160_hw_spi()](#ucg_generic_hw_spi)
+ - [ili9163_18x128x128_hw_spi()](#ucg_hw_spi)
+ - [ili9341_18x240x320_hw_spi()](#ucg_hw_spi)
+ - [pcf8833_16x132x132_hw_spi()](#ucg_hw_spi)
+ - [seps225_16x128x128_univision_hw_spi()](#ucg_hw_spi)
+ - [ssd1351_18x128x128_hw_spi()](#ucg_hw_spi)
+ - [ssd1351_18x128x128_ft_hw_spi()](#ucg_hw_spi)
+ - [ssd1331_18x96x64_univision_hw_spi()](#ucg_hw_spi)
+ - [st7735_18x128x160_hw_spi()](#ucg_hw_spi)
 
 ## ucg.disp sub-module
  - [ucg.disp:begin()](https://github.com/olikraus/ucglib/wiki/reference#begin)
@@ -624,8 +618,8 @@ ucg.font_7x13B_tr, ...
  - [ucg.disp:drawRBox()](https://github.com/olikraus/ucglib/wiki/reference#drawrbox)
  - [ucg.disp:drawRFrame()](https://github.com/olikraus/ucglib/wiki/reference#drawrframe)
  - [ucg.disp:drawString()](https://github.com/olikraus/ucglib/wiki/reference#drawstring)
- - [ucg.disp:drawTetragon()](https://github.com/olikraus/ucglib/wiki/reference#drawretragon)
- - [ucg.disp:drawTriangle()](https://github.com/olikraus/ucglib/wiki/reference#drawrriangle)
+ - [ucg.disp:drawTetragon()](https://github.com/olikraus/ucglib/wiki/reference#drawtetragon)
+ - [ucg.disp:drawTriangle()](https://github.com/olikraus/ucglib/wiki/reference#drawrtiangle)
  - [ucg.disp:drawVLine()](https://github.com/olikraus/ucglib/wiki/reference#drawvline)
  - [ucg.disp:getFontAscent()](https://github.com/olikraus/ucglib/wiki/reference#getfontascent)
  - [ucg.disp:getFontDescent()](https://github.com/olikraus/ucglib/wiki/reference#getfontdescent)
@@ -652,8 +646,14 @@ ucg.font_7x13B_tr, ...
  - [ucg.disp:undoRotate()](https://github.com/olikraus/ucglib/wiki/reference#undorotate)
  - [ucg.disp:undoScale()](https://github.com/olikraus/ucglib/wiki/reference#undoscale)
 
-<a id="ucg_generic_hw_spi"></a>
 ## ucg.*_hw_spi()
+
+## Constants
+ucg.FONT_MODE_TRANSPARENT, ucg.FONT_MODE_SOLID, ucg.DRAW_UPPER_RIGHT,
+ucg.DRAW_UPPER_LEFT, ucg.DRAW_LOWER_RIGHT, ucg.DRAW_LOWER_LEFT, ucg.DRAW_ALL
+
+ucg.font_7x13B_tr, ...
+
 #### Description
 Initializes a display via Hardware SPI.
 
