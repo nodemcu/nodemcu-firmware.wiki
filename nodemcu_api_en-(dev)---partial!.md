@@ -12,6 +12,7 @@ As more modules are documented, their documentation will also be copied here, bu
  - [RTCMEM module](#rtcmem-module)
  - [RTCFIFO module](#rtcfifo-module)
  - [TSL2561 module](#tsl2561-module)
+ - [UCG module](#ucg-module)
 
 ##sntp module
  - [sntp.sync()](#sntpsync)
@@ -585,5 +586,88 @@ if (status == 0) then
   lux = tsl2561.getlux()
   print("Illuminance: "..lux.." lx") 
 end
+```
+**-**[Back to Index](#index)
+
+## ucg module
+### Display Drivers
+ - [ili9163_18x128x128_hw_spi()](#ucg_generic_spi)
+ - [ili9341_18x240x320_hw_spi()](#ucg_generic_spi)
+ - [pcf8833_16x132x132_hw_spi()](#ucg_generic_spi)
+ - [seps225_16x128x128_univision_hw_spi()](#ucg_generic_spi)
+ - [ssd1351_18x128x128_hw_spi()](#ucg_generic_spi)
+ - [ssd1351_18x128x128_ft_hw_spi()](#ucg_generic_spi)
+ - [ssd1331_18x96x64_univision_hw_spi()](#ucg_generic_spi)
+ - [st7735_18x128x160_hw_spi()](#ucg_generic_spi)
+
+## ucg.disp sub-module
+ - [ucg.disp:begin()](https://github.com/olikraus/ucglib/wiki/reference#begin)
+ - [ucg.disp:clearScreen()](https://github.com/olikraus/ucglib/wiki/reference#clearscreen)
+ - [ucg.disp:draw90Line()](https://github.com/olikraus/ucglib/wiki/reference#draw90line)
+ - [ucg.disp:drawBox()](https://github.com/olikraus/ucglib/wiki/reference#drawbox)
+ - [ucg.disp:drawCircle()](https://github.com/olikraus/ucglib/wiki/reference#drawcircle)
+ - [ucg.disp:drawDisc()](https://github.com/olikraus/ucglib/wiki/reference#drawdisc)
+ - [ucg.disp:drawFrame()](https://github.com/olikraus/ucglib/wiki/reference#drawframe)
+ - [ucg.disp:drawGlyph()](https://github.com/olikraus/ucglib/wiki/reference#drawglyph)
+ - [ucg.disp:drawGradientBox()](https://github.com/olikraus/ucglib/wiki/reference#drawgradientbox)
+ - [ucg.disp:drawGradientLine()](https://github.com/olikraus/ucglib/wiki/reference#drawgradientline)
+ - [ucg.disp:drawHLine()](https://github.com/olikraus/ucglib/wiki/reference#drawhline)
+ - [ucg.disp:drawLine()](https://github.com/olikraus/ucglib/wiki/reference#drawline)
+ - [ucg.disp:drawPixel()](https://github.com/olikraus/ucglib/wiki/reference#drawpixel)
+ - [ucg.disp:drawRBox()](https://github.com/olikraus/ucglib/wiki/reference#drawrbox)
+ - [ucg.disp:drawRFrame()](https://github.com/olikraus/ucglib/wiki/reference#drawrframe)
+ - [ucg.disp:drawString()](https://github.com/olikraus/ucglib/wiki/reference#drawstring)
+ - [ucg.disp:drawTetragon()](https://github.com/olikraus/ucglib/wiki/reference#drawretragon)
+ - [ucg.disp:drawTriangle()](https://github.com/olikraus/ucglib/wiki/reference#drawrriangle)
+ - [ucg.disp:drawVLine()](https://github.com/olikraus/ucglib/wiki/reference#drawvline)
+ - [ucg.disp:getFontAscent()](https://github.com/olikraus/ucglib/wiki/reference#getfontascent)
+ - [ucg.disp:getFontDescent()](https://github.com/olikraus/ucglib/wiki/reference#getfontdescent)
+ - [ucg.disp:getHeight()](https://github.com/olikraus/ucglib/wiki/reference#getheight)
+ - [ucg.disp:getStrWidth()](https://github.com/olikraus/ucglib/wiki/reference#getstrwidth)
+ - [ucg.disp:getWidth()](https://github.com/olikraus/ucglib/wiki/reference#getwidth)
+ - [ucg.disp:print()](https://github.com/olikraus/ucglib/wiki/reference#print)
+ - [ucg.disp:setClipRange()](https://github.com/olikraus/ucglib/wiki/reference#setcliprange)
+ - [ucg.disp:setColor()](https://github.com/olikraus/ucglib/wiki/reference#setcolor)
+ - [ucg.disp:setFont()](https://github.com/olikraus/ucglib/wiki/reference#setfont)
+ - [ucg.disp:setFontMode()](https://github.com/olikraus/ucglib/wiki/reference#setfontmode)
+ - [ucg.disp:setFontPosBaseline()](https://github.com/olikraus/ucglib/wiki/reference#setfontposbaseline)
+ - [ucg.disp:setFontPosBottom()](https://github.com/olikraus/ucglib/wiki/reference#setfontposbottom)
+ - [ucg.disp:setFontPosCenter()](https://github.com/olikraus/ucglib/wiki/reference#setfontposcenter)
+ - [ucg.disp:setFontPosTop()](https://github.com/olikraus/ucglib/wiki/reference#setfontpostop)
+ - [ucg.disp:setMaxClipRange()](https://github.com/olikraus/ucglib/wiki/reference#setmaxcliprange)
+ - [ucg.disp:setPrintDir()](https://github.com/olikraus/ucglib/wiki/reference#setprintdir)
+ - [ucg.disp:setPrintPos()](https://github.com/olikraus/ucglib/wiki/reference#setprintpos)
+ - [ucg.disp:setRotate90()](https://github.com/olikraus/ucglib/wiki/reference#setrotate90)
+ - [ucg.disp:setRotate180()](https://github.com/olikraus/ucglib/wiki/reference#setrotate180)
+ - [ucg.disp:setRotate270()](https://github.com/olikraus/ucglib/wiki/reference#setrotate270)
+ - [ucg.disp:setScale2x2()](https://github.com/olikraus/ucglib/wiki/reference#setscale2x2)
+ - [ucg.disp:undoClipRange()](https://github.com/olikraus/ucglib/wiki/reference#undocliprange)
+ - [ucg.disp:undoRotate()](https://github.com/olikraus/ucglib/wiki/reference#undorotate)
+ - [ucg.disp:undoScale()](https://github.com/olikraus/ucglib/wiki/reference#undoscale)
+
+<a id="u8g_generic_hw_spi"></a>
+## ucg.*_hw_spi()
+#### Description
+Initializes a display via Hardware SPI.
+
+#### Syntax
+ucg.st7735_18x128x160_hw_spi(cs, dc, res)
+
+#### Parameters
+cs: GPIO pin for /CS.<br />
+dc: GPIO pin for DC.<br />
+res: GPIO pin for /RES (optional).
+
+#### Returns
+ucg display.
+
+#### Example
+```lua
+spi.setup(1, spi.MASTER, spi.CPOL_LOW, spi.CPHA_LOW, spi.DATABITS_8, 0)
+
+cs  = 8 -- GPIO15, pull-down 10k to GND
+dc  = 4 -- GPIO2
+res = 0 -- GPIO16, RES is optional YMMV
+disp = ucg.st7735_18x128x160_hw_spi(cs, dc, res)
 ```
 **-**[Back to Index](#index)
