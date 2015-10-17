@@ -590,6 +590,13 @@ end
 **-**[Back to Index](#index)
 
 ## ucg module
+
+## CONSTANT
+ucg.FONT_MODE_TRANSPARENT, ucg.FONT_MODE_SOLID, ucg.DRAW_UPPER_RIGHT,
+ucg.DRAW_UPPER_LEFT, ucg.DRAW_LOWER_RIGHT, ucg.DRAW_LOWER_LEFT, ucg.DRAW_ALL
+
+ucg.font_7x13B_tr, ...
+
 ### Display Drivers
  - [ili9163_18x128x128_hw_spi()](#ucg_generic_hw_spi)
  - [ili9341_18x240x320_hw_spi()](#ucg_generic_hw_spi)
