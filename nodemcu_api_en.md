@@ -4118,8 +4118,8 @@ string: string bytes read from spi.
 
 **-** [Back to Index](#index)
 
-## spi.set_mosi()  -- (Only in `dev` branch yet)
-####Description
+## spi.set_mosi()
+####Description  -- (Only in `dev` branch yet)
 Insert data items into MOSI buffer for `spi.transaction()`.
 
 ####Syntax
@@ -4142,12 +4142,12 @@ nil
 **-** [Back to Index](#index)
 
 
-## spi.get_miso()  -- (Only in `dev` branch yet)
-####Description
+## spi.get_miso()
+####Description  -- (Only in `dev` branch yet)
 Extract data items from MISO buffer after `spi.transaction()`.
 
 ####Syntax
-data1[, data2], ... = spi.get_miso( id, offset, bitlen, num )
+data1, [data2], ..., [datan] = spi.get_miso( id, offset, bitlen, num )
 
 ####Parameters
 id: spi id number.<br />
@@ -4156,7 +4156,7 @@ bitlen: bit length of data items.<br />
 num: number of data items to retrieve.
 
 ####Returns
-nil
+num data items.
 
 ####Example
 
@@ -4166,26 +4166,27 @@ nil
 **-** [Back to Index](#index)
 
 
-## spi.transaction()  -- (Only in `dev` branch yet)
-####Description
+## spi.transaction()
+####Description  -- (Only in `dev` branch yet)
 Start an SPI transaction, consisting of up to 5 phases:
-# Command
-# Address
-# MOSI
-# Dummy
-# MISO
+
+1. Command
+2. Address
+3. MOSI
+4. Dummy
+5. MISO
 
 ####Syntax
 spi.transaction( id, cmd_bitlen, cmd_data, addr_bitlen, addr_data, mosi_bitlen, dummy_bitlen, miso_bitlen )
 
 ####Parameters
-cmd_bitlen: bit length of the command phase (0 - 16)
-cmd_data: data for command phase
-addr_bitlen: bit length for address phase (0 - 32)
-addr_data: data for command phase
-mosi_bitlen: bit length of the MOSI phase (0 - 512)
-dummy_bitlen: bit length of the dummy phase (0 - 256)
-miso_bitlen: bit length of the MISO phase (0 - 512)
+cmd_bitlen: bit length of the command phase (0 - 16).<br />
+cmd_data: data for command phase.<br />
+addr_bitlen: bit length for address phase (0 - 32).<br />
+addr_data: data for command phase.<br />
+mosi_bitlen: bit length of the MOSI phase (0 - 512).<br />
+dummy_bitlen: bit length of the dummy phase (0 - 256).<br />
+miso_bitlen: bit length of the MISO phase (0 - 512).<br />
 
 ####Returns
 nil
