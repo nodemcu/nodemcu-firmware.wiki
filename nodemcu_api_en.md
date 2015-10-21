@@ -167,6 +167,9 @@
  - [spi.setup()](#spisetup)
  - [spi.send()](#spisend)
  - [spi.recv()](#spirecv)
+ - [spi.set_mosi()](#spisetmosi)
+ - [spi.get_miso()](#spigetmiso)
+ - [spi.transaction()](#spitransaction)
 
 ###mqtt module
  - [mqtt.Client()](#mqttclient)
@@ -4038,8 +4041,12 @@ boolean: true if the bit at the given position is 0, false othewise.
 
 #spi module
 ##CONSTANT
-MASTER, SLAVE, CPHA_LOW, CPHA_HIGH, CPOL_LOW, CPOL_HIGH, DATABITS_8, DATABITS_16
+MASTER, SLAVE, CPHA_LOW, CPHA_HIGH, CPOL_LOW, CPOL_HIGH
 
+DATABITS_8, DATABITS_16  -- Deprecated
+
+All transactions for sending and receiving are most-significant-bit first and
+least-significant last.
 
 ## spi.setup()
 ####Description
@@ -4053,8 +4060,8 @@ id: spi id number.<br />
 mode: MASTER or SLAVE(not supported yet).<br />
 cpol: CPOL_LOW or CPOL_HIGH, clock polarity.<br />
 cpha: CPHA_HIGH or CPHA_LOW, clock phase.<br />
-databits: DATABITS_8 or DATABITS_16.<br />
-clock_div: spi clock divider, f(SPI) = f(CPU) / clock_div (only in dev branch yet).
+databits: DATABITS_8, 1 - 32 (only in `dev` branch yet)<br />
+clock_div: spi clock divider, f(SPI) = f(CPU) / clock_div (only in `dev` branch yet).
 
 ####Returns
 number: 1.
@@ -4076,7 +4083,8 @@ wrote = spi.send( id, data1, [data2], ..., [datan] )
 
 ####Parameters
 id: spi id number.<br />
-data: data can be either a string, a table or an 8-bit number
+data: data can be either a string, a table or an integer number<br/>
+      Each data item is considered with `databits` number of bits (only in `dev` branch yet).
 
 ####Returns
 number: bytes writen count.
@@ -4109,6 +4117,86 @@ string: string bytes read from spi.
 **-**   []()
 
 **-** [Back to Index](#index)
+
+## spi.set_mosi()  -- (Only in `dev` branch yet)
+####Description
+Insert data items into MOSI buffer for `spi.transaction()`.
+
+####Syntax
+spi.set_mosi( id, offset, bitlen, data1, [data2], ..., [datan] )
+
+####Parameters
+id: spi id number.<br />
+offset: bit offset into MOSI buffer for inserting data1 and subsequent items.<br />
+bitlen: bit length of data1, data2, ...<br />
+data: data items, bitlen number of bits considered for transaction.
+
+####Returns
+nil
+
+####Example
+
+####See also
+**-**   []()
+
+**-** [Back to Index](#index)
+
+
+## spi.get_miso()  -- (Only in `dev` branch yet)
+####Description
+Extract data items from MISO buffer after `spi.transaction()`.
+
+####Syntax
+data1[, data2], ... = spi.get_miso( id, offset, bitlen, num )
+
+####Parameters
+id: spi id number.<br />
+offset: bit offset into MISO buffer for first data item.<br />
+bitlen: bit length of data items.<br />
+num: number of data items to retrieve.
+
+####Returns
+nil
+
+####Example
+
+####See also
+**-**   []()
+
+**-** [Back to Index](#index)
+
+
+## spi.transaction()  -- (Only in `dev` branch yet)
+####Description
+Start an SPI transaction, consisting of up to 5 phases:
+# Command
+# Address
+# MOSI
+# Dummy
+# MISO
+
+####Syntax
+spi.transaction( id, cmd_bitlen, cmd_data, addr_bitlen, addr_data, mosi_bitlen, dummy_bitlen, miso_bitlen )
+
+####Parameters
+cmd_bitlen: bit length of the command phase (0 - 16)
+cmd_data: data for command phase
+addr_bitlen: bit length for address phase (0 - 32)
+addr_data: data for command phase
+mosi_bitlen: bit length of the MOSI phase (0 - 512)
+dummy_bitlen: bit length of the dummy phase (0 - 256)
+miso_bitlen: bit length of the MISO phase (0 - 512)
+
+####Returns
+nil
+
+####Example
+
+####See also
+**-**   []()
+
+**-** [Back to Index](#index)
+
 
 #mqtt module
 ##CONSTANT
