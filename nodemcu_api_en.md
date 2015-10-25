@@ -115,6 +115,11 @@
  - [net.socket:close()](#netsocketclose)
  - [net.socket:dns()](#netsocketdns)
 
+###net.dns sub-module
+ - [net.dns:setdnsserver()](#netdnssetdnsserver)
+ - [net.dns:getdnsserver()](#netdnsgetdnsserver)
+ - [net.dns:resolve()](#netdnsresolve)
+
 ###i2c module
  - [i2c.setup()](#i2csetup)
  - [i2c.start()](#i2cstart)
@@ -3034,6 +3039,63 @@ nil
 
 **-** [Back to Index](#index)
 
+# net.dns module
+## net.dns.setdnsserver()
+####Description
+Sets the IP of the DNS server used to resolve hostnames. Default: resolver1.opendns.com(208.67.222.222). You can specify up to 2 DNS servers.
+####Syntax
+net.dns.setdnsserver(dns_ip_addr,dns_index)
+####Parameters
+dns_ip_addr: The IP address to use as DNS server<br />
+dns_index: (range 0~1) Which DNS server to set. Supports max. 2 DNS servers. 
+####Returns
+nil
+####Example
+See [net.dns:getdnsserver()](#netdnsgetdnsserver)
+####See also
+[net.dns:getdnsserver()](#netdnsgetdnsserver)
+
+## net.dns.getdnsserver()
+####Description
+Gets the IP address of the DNS server used to resolve domain names.
+####Syntax
+net.dns.getdnsserver(dns_index)
+####Parameters
+dns_index: (range 0~1) Which DNS server to set. Supports max. 2 DNS servers. 
+####Returns
+IP address of DNS server
+####Example
+```lua
+print(net.dns.getdnsserver(0)) -- 208.67.222.222
+print(net.dns.getdnsserver(1)) -- nil
+
+net.dns.setdnsserver("8.8.8.8",0)
+net.dns.setdnsserver("192.168.1.252",1)
+
+print(net.dns.getdnsserver(0)) -- 8.8.8.8
+print(net.dns.getdnsserver(1)) -- 192.168.1.252
+```
+####See also
+[net.dns:setdnsserver()](#netdnssetdnsserver)
+
+## net.dns.resolve()
+####Description
+Resolve a hostname to an IP address. Doesn't require a socket like net.socket.dns().
+####Syntax
+net.dns.resolve( domain, function(ip) )
+####Parameters
+domain: Domain name to resolve<br />
+function(sk,ip): Callback called when the name was resolved. Don't use sk, it's a socket used internally to resolve the hostname.
+####Returns
+nil
+####Example
+```lua
+net.dns.resolve("www.google.com", function(sk, ip)
+    if (ip == nil) then print("DNS fail!") else print(ip) end
+end)
+```
+####See also
+[net.socket:dns()](#netsocketdns)
 
 #i2c module
 ##CONSTANT
