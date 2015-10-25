@@ -76,6 +76,11 @@
  - [wifi.ap.getconfig()](#wifiapgetconfig)
  - [wifi.ap.getbroadcast()](#wifiapgetbroadcast)
 
+###wifi.ap.dhcp sub-module
+ - [wifi.ap.dhcp.config()](#wifiapdhcpconfig)
+ - [wifi.ap.dhcp.start()](#wifiapdhcpstart)
+ - [wifi.ap.dhcp.stop()](#wifiapdhcpstop)
+
 ###timer module
  - [tmr.delay()](#tmrdelay)
  - [tmr.now()](#tmrnow)
@@ -2253,11 +2258,43 @@ return nil if ip = "0.0.0.0".
 ####See also
 **-**   [wifi.ap.getip()](#wifi_ap_getip)
 
+**-** [Back to Index](#index)
+# wifi.ap.dhcp submodule
+## wifi.ap.dhcp.config()
+####Description
+Configure the dhcp service. Currently only supports setting the start address of the dhcp address pool.
+####Syntax
+wifi.ap.dhcp.config(dhcp_config)
+####Parameters
+dhcp_config: Table containing the start-IP of the dhcp address pool, eg. "192.168.1.100"
+####Returns
+pool_startip, pool_endip
+####Example
+```lua
+dhcp_config ={}
+dhcp_config.start = "192.168.1.100"
+wifi.ap.dhcp.config(dhcp_config)
+```
+
+## wifi.ap.dhcp.start()
+####Description
+Start the dhcp service
+####Syntax
+wifi.ap.dhcp.start()
+####Returns
+boolean indicating success
+
+## wifi.ap.dhcp.stop()
+####Description
+Stop the dhcp service
+####Syntax
+wifi.ap.dhcp.stop()
+####Returns
+boolean indicating success
 
 **-** [Back to Index](#index)
 
 #timer module
-
 
 ## tmr.delay()
 ####Description
