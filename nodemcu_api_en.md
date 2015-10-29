@@ -4152,15 +4152,16 @@ least-significant last.
 setup spi configuration.<br />
 
 ####Syntax
-spi.setup( id, mode, cpol, cpha, databits, clock_div )
+spi.setup( id, mode, cpol, cpha, databits, clock_div, [duplex_mode] )
 
 ####Parameters
 id: spi id number.<br />
 mode: MASTER or SLAVE(not supported yet).<br />
 cpol: CPOL_LOW or CPOL_HIGH, clock polarity.<br />
 cpha: CPHA_HIGH or CPHA_LOW, clock phase.<br />
-databits: DATABITS_8, 1 - 32 (only in `dev` branch yet)<br />
-clock_div: spi clock divider, f(SPI) = f(CPU) / clock_div (only in `dev` branch yet).
+databits: DATABITS_8, 1 - 32 (only in `dev` branch yet).<br />
+clock_div: spi clock divider, f(SPI) = f(CPU) / clock_div (only in `dev` branch yet).<br />
+duplex_mode: spi.HALFDUPLEX (default), spi.FULLDUPLEX. (only in `dev` branch yet).
 
 ####Returns
 number: 1.
@@ -4175,10 +4176,14 @@ number: 1.
 
 ## spi.send()
 ####Description
-send data to spi.<br />
+send data via SPI in half-duplex mode. send & receive data in full-duplex mode.
 
 ####Syntax
+HALFDUPLEX:<br />
 wrote = spi.send( id, data1, [data2], ..., [datan] )
+
+FULLDUPLEX:<br />
+wrote[, rdata1, ..., [rdatan]] = spi.send( id, data1, [data2], ..., [datan] )
 
 ####Parameters
 id: spi id number.<br />
@@ -4186,7 +4191,9 @@ data: data can be either a string, a table or an integer number<br/>
       Each data item is considered with `databits` number of bits (only in `dev` branch yet).
 
 ####Returns
-number: bytes writen count.
+wrote: bytes writen count.<br />
+rdata: received data when configured with spi.FULLDUPLEX. see [spi.setup()](#spisetup).<br />
+       same data type as correspding data parameter
 
 ####Example
 
@@ -4201,11 +4208,13 @@ number: bytes writen count.
 recv data from spi.<br />
 
 ####Syntax
-read = spi.recv( id, size )
+read = spi.recv( id, size, [default_data] )
 
 ####Parameters
 id: spi id number.<br />
 size: data size want to read.
+default_data: default data being sent on MOSI (all-1 if omitted) (only in
+`dev` branch yet)
 
 ####Returns
 string: string bytes read from spi.
@@ -4285,7 +4294,8 @@ addr_bitlen: bit length for address phase (0 - 32).<br />
 addr_data: data for command phase.<br />
 mosi_bitlen: bit length of the MOSI phase (0 - 512).<br />
 dummy_bitlen: bit length of the dummy phase (0 - 256).<br />
-miso_bitlen: bit length of the MISO phase (0 - 512).<br />
+miso_bitlen: bit length of the MISO phase (0 - 512), half-duplex.<br />
+             full-duplex mode is activated with negative value.
 
 ####Returns
 nil
