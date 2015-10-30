@@ -2,7 +2,7 @@
 
 ###version 0.9.5 build 2015-02-13
 
-
+t
 ##INDEX
  - [Change Log](https://github.com/nodemcu/nodemcu-firmware/wiki)
  - [New GPIO Map](#new_gpio_map)
@@ -2358,9 +2358,9 @@ alarm time.
 tmr.alarm(id, interval, repeat, function do())
 
 ####Parameters
-id: 0~6, alarmer id.
-Interval: alarm time, unit: millisecond<br />
-repeat: 0 - one time alarm, 1 - repeat<br />
+id: 0~6, alarmer id.<br />
+interval: alarm time, unit: millisecond.<br />
+repeat: 0 - one time alarm, 1 - repeat.<br />
 function do(): callback function for alarm timed out
 
 ####Returns
