@@ -1503,7 +1503,7 @@ wifi.sta.config(ssid, password, auto, bssid)<br />
 ####Parameters
 
 - ssid: string which is less than 32 bytes.<br />
-- password: string which is less than 64 bytes.<br />
+- password: string which is 8-64 or 0 bytes. Empty string indicates an open Wifi Access Point.<br />
 - auto: value of 0 or 1 (Default is 1)<br />
   - 0: Disable auto connect and remain disconnected from Access Point <br />
   - 1: Enable auto connect and connect to Access Point.<br />
@@ -1523,6 +1523,9 @@ nil
 ```lua
    --Connect to Access Point automatically when in range
    wifi.sta.config("myssid", "password")
+
+   --Connect to Unsecured Access Point automatically when in range
+   wifi.sta.config("myssid", "")
       
    --Connect to Access Point, User decides when to connect/disconnect to/from AP
    wifi.sta.config("myssid", "mypassword", 0)
