@@ -6,4 +6,17 @@
 
 Esta sección esta dedicada a la traducción de las instrucciones que utiliza el NodeMCU para realizar la programación de este de este dispositivo.
 
- 
+##  Indice
+* Change Log
+* Nuevo Mapa GPIO
+* Antiguo mapa GPIO
+
+Modulo node
+
+* node.restart()
+* node.restart()
+* node.dsleep()
+* node.info()
+* node.chipid()
+* node.flashid()
+* node.heap()
