@@ -681,8 +681,7 @@ disp = ucg.st7735_18x128x160_hw_spi(cs, dc, res)
 
 
 
-#enduser setup
-(#enduser_setup)
+##enduser setup
 This module provides simple way of configuring esp8266 chips without using a serial interface or pre-programming wifi credentials onto the esp.
 
 ![](https://github.com/robertfoss/esp8266_nodemcu_wifi_setup/blob/images/screenshot.png?raw=true)
@@ -690,22 +689,22 @@ This module provides simple way of configuring esp8266 chips without using a ser
 After running enduser_setup.start() a portal like the above can be accessed through a wireless network called SetupGadget_XXXXXX. The portal is used to submit the credentials for the wifi of the enduser.
 After an IP address successfully has been obtained this module will stop as if enduser_setup.stop() had been called.
 
-## enduser_setup.start()
-####Description
+### enduser_setup.start()
+#####Description
 Start the captive portal.
 
-####Syntax
+#####Syntax
 enduser_setup([onConfigured()], [onError(err_num, string)], [onDebug(string)])
 
-####Parameters
+#####Parameters
  - `onConfigured()`, this callback will be fired when an IP-address has been obtained, just before the enduser_setop module will terminate itself.
  - `onError()`, this callback will be fired if an error is encountered. err_num is a number describing the error, and string is a string containing a description of the error.
  - `onDebug()`, this callback is disabled in the default build of the enduser_setup module. It is intended to be used to find internal issues in the module. string is a string containing a description of what is going on.
 
-####Returns
+#####Returns
  - `nil`
 
-####Example
+#####Example
    
 ```lua
 enduser_setup.start(
@@ -718,20 +717,20 @@ enduser_setup.start(
 );
 ```
 
-## enduser_setup.stop()
-####Description
+### enduser_setup.stop()
+#####Description
 Stop the captive portal.
 
-####Syntax
+#####Syntax
 enduser_setup.stop()
 
-####Parameters
+#####Parameters
  - `nil`
 
-####Returns
+#####Returns
  - `nil`
 
-####Example
+#####Example
    
 ```lua
 enduser_setup.stop();
