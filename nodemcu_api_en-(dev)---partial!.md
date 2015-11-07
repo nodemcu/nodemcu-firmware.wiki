@@ -13,7 +13,7 @@ As more modules are documented, their documentation will also be copied here, bu
  - [RTCFIFO module](#rtcfifo-module)
  - [TSL2561 module](#tsl2561-module)
  - [UCG module](#ucg-module)
- - [enduser_setup module](#enduser_setup)
+ - [enduser_setup module](#enduser_setup-module)
 
 ##sntp module
  - [sntp.sync()](#sntpsync)
@@ -681,7 +681,7 @@ disp = ucg.st7735_18x128x160_hw_spi(cs, dc, res)
 
 
 
-##enduser setup
+##enduser_setup module
 This module provides simple way of configuring esp8266 chips without using a serial interface or pre-programming wifi credentials onto the esp.
 
 ![](https://github.com/robertfoss/esp8266_nodemcu_wifi_setup/blob/images/screenshot.png?raw=true)
