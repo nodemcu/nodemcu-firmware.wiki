@@ -681,7 +681,7 @@ disp = ucg.st7735_18x128x160_hw_spi(cs, dc, res)
 
 
 
-#enduser_setup module
+#enduser setup
 (#enduser_setup)
 This module provides simple way of configuring esp8266 chips without using a serial interface or pre-programming wifi credentials onto the esp.
 
