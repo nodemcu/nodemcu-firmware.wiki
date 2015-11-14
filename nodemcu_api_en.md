@@ -2,7 +2,6 @@
 
 ###version 0.9.5 build 2015-02-13
 
-t
 ##INDEX
  - [Change Log](https://github.com/nodemcu/nodemcu-firmware/wiki)
  - [New GPIO Map](#new_gpio_map)
@@ -2602,7 +2601,7 @@ nil
 
 ## pwm.setup()
 ####Description
-set pin to PWM mode. Only 3 pins can be set to PWM mode at the most.
+Set pin to PWM mode. Only 6 pins can be set to PWM mode at the most.
 
 ####Syntax
 pwm.setup(pin, clock, duty)
