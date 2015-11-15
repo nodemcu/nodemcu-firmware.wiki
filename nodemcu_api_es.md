@@ -11,8 +11,8 @@ Esta sección esta dedicada a la traducción de las instrucciones que utiliza el
 * Nuevo Mapa GPIO
 * Antiguo mapa GPIO
 
-#Modulo node
-#Instrucciones que tienen efecto en el dispositivo:
+##Modulo node
+###Instrucciones que tienen efecto en el dispositivo:
 
 * node.restart()
 * node.dsleep()
@@ -29,8 +29,8 @@ Esta sección esta dedicada a la traducción de las instrucciones que utiliza el
 * node.setcpufreq()
 * node.restore() --aggregada en 07/04/2015
 
-#Módulo de archivos
-#Instrucciones para el uso de archivos dentro del almacenamiento del chip.
+##Módulo de archivos
+###Instrucciones para el uso de archivos dentro del almacenamiento del chip.
 
 * file.remove()
 * file.open()
@@ -46,8 +46,8 @@ Esta sección esta dedicada a la traducción de las instrucciones que utiliza el
 * file.rename()
 * file.fsinfo()
 
-#Módulo wifi
-#Instrucciones para el uso de la conexión wifi.
+##Módulo wifi
+###Instrucciones para el uso de la conexión wifi.
 
 * wifi.setmode()
 * wifi.getmode()
@@ -58,8 +58,8 @@ Esta sección esta dedicada a la traducción de las instrucciones que utiliza el
 * wifi.stopsmart()
 * wifi.sleeptype()
 
-#sub módulo wifi.sta 
-#Instrucciones cuando la conexión wifi esta en modo estación o cliente.
+##sub módulo wifi.sta 
+###Instrucciones cuando la conexión wifi esta en modo estación o cliente.
 
 * wifi.sta.getconfig() --agregado en 06/16/2015
 * wifi.sta.config() --actualizado en 06/16/2015
@@ -77,26 +77,26 @@ Esta sección esta dedicada a la traducción de las instrucciones que utiliza el
 * wifi.sta.eventMonStart() --agregado en 07/14/2015
 * wifi.sta.eventMonStop() --agregado en 07/14/2015
  
-#sub módulo wifi.ap
-#Instrucciones cuando la conexión wifi esta en modo punto de acceso (access point)
+##sub módulo wifi.ap
+###Instrucciones cuando la conexión wifi esta en modo punto de acceso (access point)
 
 * wifi.ap.config()
 * wifi.ap.getip()
 * wifi.ap.setip()
 * wifi.ap.getmac()
-* wifi.ap.setmac() --Updated on 06/16/2015
+* wifi.ap.setmac() --Actualizado en 06/16/2015
 * wifi.ap.getclient()
 * wifi.ap.getconfig()
 * wifi.ap.getbroadcast()
  
-#wifi.ap.dhcp sub-module 
+## sub módulo wifi.ap.dhcp  
 
 * wifi.ap.dhcp.config()
 * wifi.ap.dhcp.start()
 * wifi.ap.dhcp.stop()
 
-#timer module
-
+##módulo timer
+### instrucciones para controlar tiempos.
 * tmr.delay()
 * tmr.now()
 * tmr.alarm()
@@ -104,15 +104,15 @@ Esta sección esta dedicada a la traducción de las instrucciones que utiliza el
 * tmr.wdclr()
 * tmr.time()
 
-#gpio module
-
+##módulo gpio 
+###Instrucciones para el uso de los pines de entrada y salida (GPIO)
 * gpio.mode()
 * gpio.read()
 * gpio.write()
 * gpio.trig()
 
-#pwm module
-
+##pwm module
+###instrucciones para el uso de pwm.
 * pwm.setup()
 * pwm.close()
 * pwm.start()
@@ -122,32 +122,33 @@ Esta sección esta dedicada a la traducción de las instrucciones que utiliza el
 * pwm.setduty()
 * pwm.getduty()
 
-#net module
-
+##Módulo net 
+###instrucciones para el uso de redes.
 * net.createServer()
 * net.createConnection()
 
- #net.server sub-module
+## Sub módulo net.server 
+###instrucciones para el uso del servidor.
 
 * net.server:listen()
 * net.server:close()
 
-#net.socket sub-module
-
+## sub modulo net.socket 
+###instrucciones para el uso de sockets.
 * net.socket:connect()
 * net.socket:send()
 * net.socket:on()
 * net.socket:close()
 * net.socket:dns()
 
-#net.dns sub-module
-
+##sub módulo net.dns 
+### instrucciones para el uso o configuración de dns.
 * net.dns:setdnsserver()
 * net.dns:getdnsserver()
 * net.dns:resolve()
 
-#i2c module
-
+## módulo i2c 
+###instrucciones para el uso de dispositivos iic o i2c
 * i2c.setup()
 * i2c.start()
 * i2c.stop()
@@ -155,19 +156,19 @@ Esta sección esta dedicada a la traducción de las instrucciones que utiliza el
 * i2c.write()
 * i2c.read()
 
-#adc module
-
+##módulo adc 
+##instrucciones para el uso de conversores analogico-digital adc
 * adc.read()
 * adc.readvdd33()
 
-#uart module
-
+##módulo uart 
+### instrucciones para el uso y configuracion de comunicacion uart
 * uart.setup()
 * uart.on()
 * uart.write()
 
-#1-wire module
-
+## módulo 1-wire 
+### instrucciones para el uso y configuracion de comunicacion 1 linea.
 * ow.setup()
 * ow.reset()
 * ow.skip()
@@ -184,7 +185,7 @@ Esta sección esta dedicada a la traducción de las instrucciones que utiliza el
 * ow.check_crc16()
 * ow.crc16()
 
-#bit module
+##módulo bit 
 
 * bit.bnot()
 * bit.band()
@@ -199,8 +200,8 @@ Esta sección esta dedicada a la traducción de las instrucciones que utiliza el
 * bit.isset()
 * bit.isclear()
  
-#spi module
-
+##módulo spi 
+###instrucciones para el uso o configuracion de dispositivos y comunicación SPI
 * spi.setup()
 * spi.send()
 * spi.recv()
@@ -208,12 +209,13 @@ Esta sección esta dedicada a la traducción de las instrucciones que utiliza el
 * spi.get_miso()
 * spi.transaction()
 
-#mqtt module
+##módulo mqtt 
+###instrucciones para el uso de protocolo mqtt
 
 * mqtt.Client()
 
-#mqtt.client sub-module
-
+##sub módulo mqtt.client
+### instrucciones para el uso de mqtt
 * mqtt.client:lwt()
 * mqtt.client:connect()
 * mqtt.client:close()
@@ -221,79 +223,79 @@ Esta sección esta dedicada a la traducción de las instrucciones que utiliza el
 * mqtt.client:subscribe()
 * mqtt.client:on()
 
-#WS2801 module
-
+##módulo WS2801 
+### instrucciones para el uso de la tira de leds ws2801
 * ws2801.init()
 * ws2801.write()
 
- #WS2812 module
-
+##módulo WS2812 module
+### instrucciones para el uso de la tira de leds ws2812
 * ws2812.writergb()
 
-#cjson module
-
+##cjson module
+###instrucciones para el uso de Json.
 * cjson.encode()
 * cjson.decode()
 
- #crypto module
-
+##crypto module
+### instrucciones para el uso de criptologia.
 * crypto.hash()
 * crypto.hmac()
 * crypto.mask()
 * crypto.toHex()
 * crypto.toBase64()
 
-#u8g module
-
-#I2C Display Drivers
-
-* u8g.sh1106_128x64_i2c() -- Only in dev branch
+## Módulo u8g 
+###instrucciones para el uso de la libreria u8g
+##controladores de pantallas I2C 
+### instrucciones para los controladores de pantallas IIC o I2C
+* u8g.sh1106_128x64_i2c() -- Solo en el branch dev
 * u8g.ssd1306_128x64_i2c()
-* u8g.ssd1306_64x48_i2c() -- Only in dev branch
-* u8g.ssd1309_128x64_i2c() -- Only in dev branch
-* u8g.ssd1327_96x96_gr_i2c() -- Only in dev branch
-* u8g.uc1611_dogm240_i2c() -- Only in dev branch
-* u8g.uc1611_dogxl240_i2c() -- Only in dev branch
+* u8g.ssd1306_64x48_i2c() -- Solo en el branch dev
+* u8g.ssd1309_128x64_i2c() -- Solo en el branch dev
+* u8g.ssd1327_96x96_gr_i2c() -- Solo en el branch dev
+* u8g.uc1611_dogm240_i2c() -- Solo en el branch dev
+* u8g.uc1611_dogxl240_i2c() --Solo en el branch dev
 
-#SPI Display Drivers
+##Controladores para pantallas SPI
+### instrucciones para los controladores de pantallas SPI
+* u8g.ld7032_60x32_hw_spi() -- Solo en el branch dev
+* u8g.pcd8544_84x48_hw_spi() -- Solo en el branch dev
+* u8g.pcf8812_96x65_hw_spi() -- Solo en el branch dev
+* u8g.sh1106_128x64_hw_spi() -- Cambio en e API branch dev 
+* u8g.ssd1306_128x64_hw_spi() -- Solo en el branch dev
+* u8g.ssd1306_64x48_hw_spi() -- Solo en el branch dev
+* u8g.ssd1309_128x64_hw_spi() -- Solo en el branch dev
+* u8g.ssd1322_nhd31oled_bw_hw_spi() -- OSolo en el branch dev
+* u8g.ssd1322_nhd31oled_gr_hw_spi() -- Solo en el branch dev
+* u8g.ssd1325_nhd27oled_bw_hw_spi() -- Solo en el branch dev
+* u8g.ssd1325_nhd27oled_gr_hw_spi() -- Solo en el branch dev
+* u8g.ssd1327_96x96_gr_hw_spi() -- Solo en el branch dev
+* u8g.ssd1351_128x128_332_hw_spi() -- Solo en el branch dev
+* u8g.ssd1351_128x128gh_332_hw_spi() -- Solo en el branch dev
+* u8g.ssd1351_128x128_hicolor_hw_spi() -- Solo en el branch dev
+* u8g.ssd1351_128x128gh_hicolor_hw_spi() -- Solo en el branch dev
+* u8g.ssd1353_160x128_332_hw_spi() -- Solo en el branch dev
+* u8g.ssd1353_160x128_hicolor_hw_spi() -- Solo en el branch dev
+* u8g.st7565_64128n_hw_spi() -- Solo en el branch dev
+* u8g.st7565_dogm128_hw_spi() -- Solo en el branch dev
+* u8g.st7565_dogm132_hw_spi() -- Solo en el branch dev
+* u8g.st7565_lm6059_hw_spi() -- Solo en el branch dev
+* u8g.st7565_lm6063_hw_spi() -- Solo en el branch dev
+* u8g.st7565_nhd_c12832_hw_spi() -- Solo en el branch dev
+* u8g.st7565_nhd_c12864_hw_spi() -- Solo en el branch dev
+* u8g.uc1601_c128032_hw_spi() -- Solo en el branch dev
+* u8g.uc1608_240x128_hw_spi() -- Solo en el branch dev
+* u8g.uc1608_240x64_hw_spi() -- Solo en el branch dev
+* u8g.uc1610_dogxl160_bw_hw_spi() -- Solo en el branch dev
+* u8g.uc1610_dogxl160_gr_hw_spi() -- Solo en el branch dev
+* u8g.uc1611_dogm240_hw_spi() -- Solo en el branch dev
+* u8g.uc1611_dogxl240_hw_spi() -- Solo en el branch dev
+* u8g.uc1701_dogs102_hw_spi() -- Solo en el branch dev
+* u8g.uc1701_mini12864_hw_spi() -- Solo en el branch dev
 
-* u8g.ld7032_60x32_hw_spi() -- Only in dev branch
-* u8g.pcd8544_84x48_hw_spi() -- Only in dev branch
-* u8g.pcf8812_96x65_hw_spi() -- Only in dev branch
-* u8g.sh1106_128x64_hw_spi() -- API change in dev branch
-* u8g.ssd1306_128x64_hw_spi() -- Only in dev branch
-* u8g.ssd1306_64x48_hw_spi() -- Only in dev branch
-* u8g.ssd1309_128x64_hw_spi() -- Only in dev branch
-* u8g.ssd1322_nhd31oled_bw_hw_spi() -- Only in dev branch
-* u8g.ssd1322_nhd31oled_gr_hw_spi() -- Only in dev branch
-* u8g.ssd1325_nhd27oled_bw_hw_spi() -- Only in dev branch
-* u8g.ssd1325_nhd27oled_gr_hw_spi() -- Only in dev branch
-* u8g.ssd1327_96x96_gr_hw_spi() -- Only in dev branch
-* u8g.ssd1351_128x128_332_hw_spi() -- Only in dev branch
-* u8g.ssd1351_128x128gh_332_hw_spi() -- Only in dev branch
-* u8g.ssd1351_128x128_hicolor_hw_spi() -- Only in dev branch
-* u8g.ssd1351_128x128gh_hicolor_hw_spi() -- Only in dev branch
-* u8g.ssd1353_160x128_332_hw_spi() -- Only in dev branch
-* u8g.ssd1353_160x128_hicolor_hw_spi() -- Only in dev branch
-* u8g.st7565_64128n_hw_spi() -- Only in dev branch
-* u8g.st7565_dogm128_hw_spi() -- Only in dev branch
-* u8g.st7565_dogm132_hw_spi() -- Only in dev branch
-* u8g.st7565_lm6059_hw_spi() -- Only in dev branch
-* u8g.st7565_lm6063_hw_spi() -- Only in dev branch
-* u8g.st7565_nhd_c12832_hw_spi() -- Only in dev branch
-* u8g.st7565_nhd_c12864_hw_spi() -- Only in dev branch
-* u8g.uc1601_c128032_hw_spi() -- Only in dev branch
-* u8g.uc1608_240x128_hw_spi() -- Only in dev branch
-* u8g.uc1608_240x64_hw_spi() -- Only in dev branch
-* u8g.uc1610_dogxl160_bw_hw_spi() -- Only in dev branch
-* u8g.uc1610_dogxl160_gr_hw_spi() -- Only in dev branch
-* u8g.uc1611_dogm240_hw_spi() -- Only in dev branch
-* u8g.uc1611_dogxl240_hw_spi() -- Only in dev branch
-* u8g.uc1701_dogs102_hw_spi() -- Only in dev branch
-* u8g.uc1701_mini12864_hw_spi() -- Only in dev branch
-
-#u8g.disp sub-module
-
+## sub Módulo u8g.disp 
+### instrucciones para manejo de la libreria u8g.
 * u8g.disp:begin()
 * u8g.disp:drawBitmap()
 * u8g.disp:drawBox()
@@ -345,7 +347,8 @@ Esta sección esta dedicada a la traducción de las instrucciones que utiliza el
 * u8g.disp:undoRotation()
 * u8g.disp:undoScale()
 
-#dht module
+##Módulo DHT
+###instrucciones para el uso de sensores DHT.
 
 * dht.read()
 * dht.read11()
