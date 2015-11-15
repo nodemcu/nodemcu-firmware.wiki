@@ -11,8 +11,8 @@ Esta sección esta dedicada a la traducción de las instrucciones que utiliza el
 * Nuevo Mapa GPIO
 * Antiguo mapa GPIO
 
-Modulo node
-Instrucciones para el dispositivo:
+#Modulo node
+#Instrucciones que tienen efecto en el dispositivo:
 
 * node.restart()
 * node.dsleep()
@@ -29,8 +29,8 @@ Instrucciones para el dispositivo:
 * node.setcpufreq()
 * node.restore() --aggregada en 07/04/2015
 
-Módulo de archivos
-Instrucciones para el uso de archivos dentro del almacenamiento del chip.
+#Módulo de archivos
+#Instrucciones para el uso de archivos dentro del almacenamiento del chip.
 
 * file.remove()
 * file.open()
@@ -46,8 +46,8 @@ Instrucciones para el uso de archivos dentro del almacenamiento del chip.
 * file.rename()
 * file.fsinfo()
 
-módulo wifi
-Instrucciones para el uso de la conexión wifi.
+#Módulo wifi
+#Instrucciones para el uso de la conexión wifi.
 
 * wifi.setmode()
 * wifi.getmode()
@@ -58,8 +58,8 @@ Instrucciones para el uso de la conexión wifi.
 * wifi.stopsmart()
 * wifi.sleeptype()
 
-sub modulo wifi.sta 
-Instrucciones cuando la conexión wifi esta en modo estación o cliente.
+#sub módulo wifi.sta 
+#Instrucciones cuando la conexión wifi esta en modo estación o cliente.
 
 * wifi.sta.getconfig() --agregado en 06/16/2015
 * wifi.sta.config() --actualizado en 06/16/2015
@@ -77,8 +77,8 @@ Instrucciones cuando la conexión wifi esta en modo estación o cliente.
 * wifi.sta.eventMonStart() --agregado en 07/14/2015
 * wifi.sta.eventMonStop() --agregado en 07/14/2015
  
-sub modulo wifi.ap
-Instrucciones cuando la conexión wifi esta en modo punto de acceso (access point)
+#sub módulo wifi.ap
+#Instrucciones cuando la conexión wifi esta en modo punto de acceso (access point)
 
 * wifi.ap.config()
 * wifi.ap.getip()
@@ -89,12 +89,13 @@ Instrucciones cuando la conexión wifi esta en modo punto de acceso (access poin
 * wifi.ap.getconfig()
 * wifi.ap.getbroadcast()
  
-wifi.ap.dhcp sub-module 
+#wifi.ap.dhcp sub-module 
 
 * wifi.ap.dhcp.config()
 * wifi.ap.dhcp.start()
 * wifi.ap.dhcp.stop()
-timer module
+
+#timer module
 
 * tmr.delay()
 * tmr.now()
@@ -102,13 +103,15 @@ timer module
 * tmr.stop()
 * tmr.wdclr()
 * tmr.time()
-gpio module
+
+#gpio module
 
 * gpio.mode()
 * gpio.read()
 * gpio.write()
 * gpio.trig()
-pwm module
+
+#pwm module
 
 * pwm.setup()
 * pwm.close()
@@ -118,17 +121,18 @@ pwm module
 * pwm.getclock()
 * pwm.setduty()
 * pwm.getduty()
-net module
+
+#net module
 
 * net.createServer()
 * net.createConnection()
 
- net.server sub-module
+ #net.server sub-module
 
 * net.server:listen()
 * net.server:close()
 
-net.socket sub-module
+#net.socket sub-module
 
 * net.socket:connect()
 * net.socket:send()
@@ -136,13 +140,13 @@ net.socket sub-module
 * net.socket:close()
 * net.socket:dns()
 
-net.dns sub-module
+#net.dns sub-module
 
 * net.dns:setdnsserver()
 * net.dns:getdnsserver()
 * net.dns:resolve()
 
-i2c module
+#i2c module
 
 * i2c.setup()
 * i2c.start()
@@ -151,18 +155,18 @@ i2c module
 * i2c.write()
 * i2c.read()
 
-adc module
+#adc module
 
 * adc.read()
 * adc.readvdd33()
 
-uart module
+#uart module
 
 * uart.setup()
 * uart.on()
 * uart.write()
 
-1-wire module
+#1-wire module
 
 * ow.setup()
 * ow.reset()
@@ -180,7 +184,7 @@ uart module
 * ow.check_crc16()
 * ow.crc16()
 
-bit module
+#bit module
 
 * bit.bnot()
 * bit.band()
@@ -195,7 +199,7 @@ bit module
 * bit.isset()
 * bit.isclear()
  
-spi module
+#spi module
 
 * spi.setup()
 * spi.send()
@@ -204,11 +208,11 @@ spi module
 * spi.get_miso()
 * spi.transaction()
 
-mqtt module
+#mqtt module
 
 * mqtt.Client()
 
-mqtt.client sub-module
+#mqtt.client sub-module
 
 * mqtt.client:lwt()
 * mqtt.client:connect()
@@ -217,21 +221,21 @@ mqtt.client sub-module
 * mqtt.client:subscribe()
 * mqtt.client:on()
 
-WS2801 module
+#WS2801 module
 
 * ws2801.init()
 * ws2801.write()
 
- WS2812 module
+ #WS2812 module
 
 * ws2812.writergb()
 
-cjson module
+#cjson module
 
 * cjson.encode()
 * cjson.decode()
 
- crypto module
+ #crypto module
 
 * crypto.hash()
 * crypto.hmac()
@@ -239,9 +243,9 @@ cjson module
 * crypto.toHex()
 * crypto.toBase64()
 
-u8g module
+#u8g module
 
-I2C Display Drivers
+#I2C Display Drivers
 
 * u8g.sh1106_128x64_i2c() -- Only in dev branch
 * u8g.ssd1306_128x64_i2c()
@@ -251,7 +255,7 @@ I2C Display Drivers
 * u8g.uc1611_dogm240_i2c() -- Only in dev branch
 * u8g.uc1611_dogxl240_i2c() -- Only in dev branch
 
-SPI Display Drivers
+#SPI Display Drivers
 
 * u8g.ld7032_60x32_hw_spi() -- Only in dev branch
 * u8g.pcd8544_84x48_hw_spi() -- Only in dev branch
@@ -288,7 +292,7 @@ SPI Display Drivers
 * u8g.uc1701_dogs102_hw_spi() -- Only in dev branch
 * u8g.uc1701_mini12864_hw_spi() -- Only in dev branch
 
-u8g.disp sub-module
+#u8g.disp sub-module
 
 * u8g.disp:begin()
 * u8g.disp:drawBitmap()
@@ -341,9 +345,9 @@ u8g.disp sub-module
 * u8g.disp:undoRotation()
 * u8g.disp:undoScale()
 
-dht module
+#dht module
 
 * dht.read()
 * dht.read11()
 * dht.readxx()
--Back to Index
+-Regresar al indice
