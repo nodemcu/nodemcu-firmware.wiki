@@ -1,12 +1,24 @@
-Module        | Since         | Origin     | Contributor | Comment
-------------- | :------------- | :---------------| :-------------- | :----
-[cJSON](https://github.com/nodemcu/nodemcu-firmware/tree/dev/app/coap)  | 2015-03-16 | Mark Pulford <mark@kyne.com.au> | [Zeroday](https://github.com/funshine) | 
-[CoAP](https://github.com/nodemcu/nodemcu-firmware/tree/dev/app/coap)  | 2015-02-04 | Toby Jaffey <toby@1248.io> | [Zeroday](https://github.com/funshine) | 
-[crypto](https://github.com/nodemcu/nodemcu-firmware/tree/dev/app/crypto)  | 2015-06-02 | [DiUS](https://github.com/DiUS)/[Johny Mattsson](https://github.com/jmattsson) | [Johny Mattsson](https://github.com/jmattsson) |
-[DHTLib](https://github.com/nodemcu/nodemcu-firmware/tree/dev/app/dhtlib)  | 2015-06-17 | [RobTillaart](https://github.com/RobTillaart/Arduino/tree/master/libraries/DHTlib) | [Vowstar](https://github.com/vowstar) |
-[enduser setup](https://github.com/nodemcu/nodemcu-firmware/blob/dev/app/modules/enduser_setup.c)  | 2015-09-02 | [Robert Foss](https://github.com/robertfoss) | [Robert Foss](https://github.com/robertfoss) |
-[file](https://github.com/nodemcu/nodemcu-firmware/blob/dev/app/modules/file.c)  | 2014-12-22 | [Zeroday](https://github.com/funshine) | [Zeroday](https://github.com/funshine) | 
-[GPIO](https://github.com/nodemcu/nodemcu-firmware/blob/dev/app/modules/gpio.c)  | 2014-12-22 | [Zeroday](https://github.com/funshine) | [Zeroday](https://github.com/funshine) | 
-[HX711](https://github.com/nodemcu/nodemcu-firmware/commits/dev/app/modules/hx711.c)  | 2015-10-09 | [Chris Takahashi](https://github.com/christakahashi) | [Chris Takahashi](https://github.com/christakahashi) | 
-[I²C](https://github.com/nodemcu/nodemcu-firmware/blob/dev/app/modules/i2c.c)  | 2014-12-22 | [Zeroday](https://github.com/funshine) | [Zeroday](https://github.com/funshine) | 
-[MQTT](https://github.com/nodemcu/nodemcu-firmware/tree/dev/app/mqtt)  | 2015-01-23 | Stephen Robinson https://about.me/stephendrobinson ? | [Zeroday](https://github.com/funshine) | 
+Module        | Since         | Origin     | Contributor
+------------- | :------------- | :---------------| :--------------
+[ADC](https://github.com/nodemcu/nodemcu-firmware/blob/dev/app/modules/adc.c)  | 2014-12-24 | Reuben Thomas <rrt@sc3d.org>, https://github.com/LuaDist/bitlib | [Zeroday](https://github.com/funshine)
+[bit](https://github.com/nodemcu/nodemcu-firmware/blob/dev/app/modules/bit.c)  | 2014-12-24 | [Zeroday](https://github.com/funshine) | [Zeroday](https://github.com/funshine)
+[BMP085](https://github.com/nodemcu/nodemcu-firmware/blob/dev/app/modules/bmp085.c)  | 2015-08-03 | [Konrad Beckmann](https://github.com/kbeckmann) | [Konrad Beckmann](https://github.com/kbeckmann)
+[cJSON](https://github.com/nodemcu/nodemcu-firmware/tree/dev/app/coap)  | 2015-03-16 | Mark Pulford <mark@kyne.com.au> | [Zeroday](https://github.com/funshine)
+[CoAP](https://github.com/nodemcu/nodemcu-firmware/tree/dev/app/coap)  | 2015-02-04 | Toby Jaffey <toby@1248.io> | [Zeroday](https://github.com/funshine)
+[crypto](https://github.com/nodemcu/nodemcu-firmware/tree/dev/app/crypto)  | 2015-06-02 | [DiUS](https://github.com/DiUS), [Johny Mattsson](https://github.com/jmattsson) | [Johny Mattsson](https://github.com/jmattsson)
+[DHTLib](https://github.com/nodemcu/nodemcu-firmware/tree/dev/app/dhtlib)  | 2015-06-17 | [RobTillaart](https://github.com/RobTillaart/Arduino/tree/master/libraries/DHTlib) | [Vowstar](https://github.com/vowstar)
+[enduser setup](https://github.com/nodemcu/nodemcu-firmware/blob/dev/app/modules/enduser_setup.c)  | 2015-09-02 | [Robert Foss](https://github.com/robertfoss) | [Robert Foss](https://github.com/robertfoss)
+[file](https://github.com/nodemcu/nodemcu-firmware/blob/dev/app/modules/file.c)  | 2014-12-22 | [Zeroday](https://github.com/funshine) | [Zeroday](https://github.com/funshine)
+[GPIO](https://github.com/nodemcu/nodemcu-firmware/blob/dev/app/modules/gpio.c)  | 2014-12-22 | [Zeroday](https://github.com/funshine) | [Zeroday](https://github.com/funshine)
+[HX711](https://github.com/nodemcu/nodemcu-firmware/commits/dev/app/modules/hx711.c)  | 2015-10-09 | [Chris Takahashi](https://github.com/christakahashi) | [Chris Takahashi](https://github.com/christakahashi)
+[I²C](https://github.com/nodemcu/nodemcu-firmware/blob/dev/app/modules/i2c.c)  | 2014-12-22 | [Zeroday](https://github.com/funshine) | [Zeroday](https://github.com/funshine)
+[MQTT](https://github.com/nodemcu/nodemcu-firmware/tree/dev/app/mqtt)  | 2015-01-23 | Stephen Robinson https://about.me/stephendrobinson ? | [Zeroday](https://github.com/funshine)
+[net](https://github.com/nodemcu/nodemcu-firmware/commits/dev/app/modules/net.c)  | 2014-12-22 | [Zeroday](https://github.com/funshine) | [Zeroday](https://github.com/funshine)
+[node](https://github.com/nodemcu/nodemcu-firmware/commits/dev/app/modules/node.c)  | 2014-12-22 | [Zeroday](https://github.com/funshine) | [Zeroday](https://github.com/funshine)
+[1-Wire](https://github.com/nodemcu/nodemcu-firmware/commits/dev/app/modules/ow.c)  | 2014-12-22 | [Zeroday](https://github.com/funshine) | [Zeroday](https://github.com/funshine)
+[PWM](https://github.com/nodemcu/nodemcu-firmware/commits/dev/app/modules/pwm.c)  | 2014-12-22 | [Zeroday](https://github.com/funshine) | [Zeroday](https://github.com/funshine)
+[RC](https://github.com/nodemcu/nodemcu-firmware/commits/dev/app/modules/rc.c)  | 2015-06-12 | [Mike Wen](https://github.com/mikewen) | [Mike Wen](https://github.com/mikewen)
+[RTC FIFO](https://github.com/nodemcu/nodemcu-firmware/commits/dev/app/modules/rtcfifo.c)  | 2015-06-26 | [DiUS](https://github.com/DiUS), Bernd Meyer <bmeyer@dius.com.au> | [Johny Mattsson](https://github.com/jmattsson)
+[RTC MEM](https://github.com/nodemcu/nodemcu-firmware/commits/dev/app/modules/rtcmem.c)  | 2015-06-25 | [DiUS](https://github.com/DiUS) | [Johny Mattsson](https://github.com/jmattsson)
+[RTC time](https://github.com/nodemcu/nodemcu-firmware/commits/dev/app/modules/rtctime.c)  | 2015-06-25 | [DiUS](https://github.com/DiUS), [Johny Mattsson](https://github.com/jmattsson), Bernd Meyer <bmeyer@dius.com.au> | [Johny Mattsson](https://github.com/jmattsson)
+[SNTP](https://github.com/nodemcu/nodemcu-firmware/commits/dev/app/modules/sntp.c)  | 2015-06-30 | [DiUS](https://github.com/DiUS), [Johny Mattsson](https://github.com/jmattsson) | [Johny Mattsson](https://github.com/jmattsson)
