@@ -12,7 +12,7 @@ Module        | Since         | Origin     | Contributor
 [GPIO](https://github.com/nodemcu/nodemcu-firmware/blob/dev/app/modules/gpio.c)  | 2014&#8209;12&#8209;22 | [Zeroday](https://github.com/funshine) | [Zeroday](https://github.com/funshine)
 [HX711](https://github.com/nodemcu/nodemcu-firmware/commits/dev/app/modules/hx711.c)  | 2015&#8209;10&#8209;09 | [Chris Takahashi](https://github.com/christakahashi) | [Chris Takahashi](https://github.com/christakahashi)
 [I²C](https://github.com/nodemcu/nodemcu-firmware/blob/dev/app/modules/i2c.c)  | 2014&#8209;12&#8209;22 | [Zeroday](https://github.com/funshine) | [Zeroday](https://github.com/funshine)
-[MQTT](https://github.com/nodemcu/nodemcu-firmware/tree/dev/app/mqtt)  | 2015&#8209;01&#8209;23 | Stephen Robinson https://about.me/stephendrobinson ? | [Zeroday](https://github.com/funshine)
+[MQTT](https://github.com/nodemcu/nodemcu-firmware/tree/dev/app/mqtt)  | 2015&#8209;01&#8209;23 | [Stephen Robinson](https://github.com/esar/contiki-mqtt) | [Tuan PM](https://github.com/tuanpmt/esp_mqtt)
 [net](https://github.com/nodemcu/nodemcu-firmware/commits/dev/app/modules/net.c)  | 2014&#8209;12&#8209;22 | [Zeroday](https://github.com/funshine) | [Zeroday](https://github.com/funshine)
 [node](https://github.com/nodemcu/nodemcu-firmware/commits/dev/app/modules/node.c)  | 2014&#8209;12v22 | [Zeroday](https://github.com/funshine) | [Zeroday](https://github.com/funshine)
 [1-Wire](https://github.com/nodemcu/nodemcu-firmware/commits/dev/app/modules/ow.c)  | 2014&#8209;12&#8209;22 | [Zeroday](https://github.com/funshine) | [Zeroday](https://github.com/funshine)
