@@ -192,8 +192,8 @@
  - [mqtt.client:on()](#mqttclienton)
 
 ###WS2801 module
- - [ws2801.init()](#ws2801_init)
- - [ws2801.write()](#ws2801_write)
+ - [ws2801.init()](#ws2801init)
+ - [ws2801.write()](#ws2801write)
 
 ###WS2812 module
  - [ws2812.writergb()](#ws2812writergb)
@@ -4513,7 +4513,6 @@ nil.
 
 #WS2801 Module
 
-<a id="ws2801_init"></a>
 ## ws2801.init()
 ####Description
 Initializes the module and sets the pin configuration.
@@ -4528,7 +4527,7 @@ pin_data = Pin for the data. Supported are GPIO 0, 2, 4, 5<br />
 ####Return
 nil
 
-<a id="ws2801_write"></a>
+
 ## ws2801.write()
 ####Description
 Sends a string of RGB Data in 24bits to WS2801. Don't forget to call ws2801.init() before.
