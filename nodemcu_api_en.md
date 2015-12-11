@@ -4328,7 +4328,7 @@ clientid: the client id.<br />
 keepalive: keepalive second, a number.<br />
 user: user name, a string.<br />
 pass: user password, a string.<br />
-cleansession: clean session ,a number, 0 for false and 1 for true.
+cleansession: clean session ,a number, 0 for false and 1 for true. -- Only in `dev` branch
 
 ####Returns
 mqtt client.
