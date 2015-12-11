@@ -4321,13 +4321,14 @@ The client adheres to version 3.1.1 of the MQTT protocol, make sure that your br
 
 
 ####Syntax
-mqtt.Client(clientid, keepalive, user, pass)
+mqtt.Client(clientid, keepalive, user, pass, cleansession)
 
 ####Parameters
 clientid: the client id.<br />
 keepalive: keepalive second, a number.<br />
 user: user name, a string.<br />
-pass: user password, a string.
+pass: user password, a string.<br />
+cleansession: clean session ,a number, 0 for false and 1 for true.
 
 ####Returns
 mqtt client.
