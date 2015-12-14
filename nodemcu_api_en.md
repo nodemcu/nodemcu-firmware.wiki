@@ -222,8 +222,7 @@
 - [u8g.ld7032_60x32_hw_spi()](#u8g_generic_hw_spi)
 - [u8g.pcd8544_84x48_hw_spi()](#u8g_generic_hw_spi)
 - [u8g.pcf8812_96x65_hw_spi()](#u8g_generic_hw_spi)
-- [u8g.sh1106_128x64_hw_spi()](#u8g_generic_hw_spi)  -- API change in `dev` branch
-- [u8g.ssd1306_128x64_hw_spi()](#u8g_generic_hw_spi)
+- [u8g.sh1106_128x64_hw_spi()](#u8g_generic_hw_spi) [u8g.ssd1306_128x64_hw_spi()](#u8g_generic_hw_spi)
 - [u8g.ssd1306_64x48_hw_spi()](#u8g_generic_hw_spi)
 - [u8g.ssd1309_128x64_hw_spi()](#u8g_generic_hw_spi)
 - [u8g.ssd1322_nhd31oled_bw_hw_spi()](#u8g_generic_hw_spi)
@@ -4172,9 +4171,9 @@ id: spi id number.<br />
 mode: MASTER or SLAVE(not supported yet).<br />
 cpol: CPOL_LOW or CPOL_HIGH, clock polarity.<br />
 cpha: CPHA_HIGH or CPHA_LOW, clock phase.<br />
-databits: DATABITS_8, 1 - 32 (only in `dev` branch yet).<br />
-clock_div: spi clock divider, f(SPI) = f(CPU) / clock_div (only in `dev` branch yet).<br />
-duplex_mode: spi.HALFDUPLEX (default), spi.FULLDUPLEX. (only in `dev` branch yet).
+databits: DATABITS_8, 1 - 32.<br />
+clock_div: spi clock divider, f(SPI) = f(CPU) / clock_div.<br />
+duplex_mode: spi.HALFDUPLEX (default), spi.FULLDUPLEX.
 
 ####Returns
 number: 1.
@@ -4201,7 +4200,7 @@ wrote[, rdata1, ..., [rdatan]] = spi.send( id, data1, [data2], ..., [datan] )
 ####Parameters
 id: spi id number.<br />
 data: data can be either a string, a table or an integer number<br/>
-      Each data item is considered with `databits` number of bits (only in `dev` branch yet).
+      Each data item is considered with `databits` number of bits.
 
 ####Returns
 wrote: bytes writen count.<br />
@@ -4226,8 +4225,7 @@ read = spi.recv( id, size, [default_data] )
 ####Parameters
 id: spi id number.<br />
 size: data size want to read.
-default_data: default data being sent on MOSI (all-1 if omitted) (only in
-`dev` branch yet)
+default_data: default data being sent on MOSI (all-1 if omitted)
 
 ####Returns
 string: string bytes read from spi.
@@ -4240,7 +4238,7 @@ string: string bytes read from spi.
 **-** [Back to Index](#index)
 
 ## spi.set_mosi()
-####Description  -- (Only in `dev` branch yet)
+####Description
 Insert data items into MOSI buffer for `spi.transaction()`.
 
 ####Syntax
@@ -4264,7 +4262,7 @@ nil
 
 
 ## spi.get_miso()
-####Description  -- (Only in `dev` branch yet)
+####Description
 Extract data items from MISO buffer after `spi.transaction()`.
 
 ####Syntax
@@ -4288,7 +4286,7 @@ num data items.
 
 
 ## spi.transaction()
-####Description  -- (Only in `dev` branch yet)
+####Description
 Start an SPI transaction, consisting of up to 5 phases:
 
 1. Command
@@ -4339,7 +4337,7 @@ clientid: the client id.<br />
 keepalive: keepalive second, a number.<br />
 user: user name, a string.<br />
 pass: user password, a string.<br />
-cleansession: clean session ,a number, 0 for false and 1 for true. -- Only in `dev` branch
+cleansession: clean session ,a number, 0 for false and 1 for true.
 
 ####Returns
 mqtt client.
