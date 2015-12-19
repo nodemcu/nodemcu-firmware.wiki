@@ -2062,7 +2062,7 @@ wifi.ap.config(cfg)
  - string: SSID chars 1-32
  - string: pwd chars 8-64
  - int: auth Authentication  AUTH_OPEN | AUTH_WPA_PSK | AUTH_WPA2_PSK | AUTH_WPA_WPA2_PSK default=Open
- - int: channel no. 1-13 default=6
+ - int: channel no. 1-14 default=6
  - int: hidden 0=not hidden 1=hidden default=0
  - int: max maximal connections 1-4 default=4
  - int beacon interval time of beacons value 100-60000 default=100
