@@ -311,8 +311,8 @@
  - [dht.readxx()](#dhtreadxx)
 
 ###enduser_setup
- - [enduser_setup.start()](#enduser_setup_start)
- - [enduser_setup.stop()](#enduser_setup_stop)
+ - [enduser_setup.start()](#enduser-setup-start)
+ - [enduser_setup.stop()](#enduser-setup-stop)
 
 ###Misc
  - [SNTP module](#sntp-module)
@@ -5691,6 +5691,7 @@ res = 0 -- GPIO16, RES is optional YMMV
 disp = ucg.st7735_18x128x160_hw_spi(cs, dc, res)
 ```
 
+<a id="enduser-setup"></a>
 #enduser_setup module
 This module provides simple way of configuring esp8266 chips without using a serial interface or pre-programming wifi credentials onto the esp.
 
@@ -5699,6 +5700,7 @@ This module provides simple way of configuring esp8266 chips without using a ser
 After running enduser_setup.start() a portal like the above can be accessed through a wireless network called SetupGadget_XXXXXX. The portal is used to submit the credentials for the wifi of the enduser.
 After an IP address successfully has been obtained this module will stop as if enduser_setup.stop() had been called.
 
+<a id="enduser-setup-start"></a>
 ## enduser_setup.start()
 ####Description
 Start the captive portal.
@@ -5727,6 +5729,7 @@ enduser_setup.start(
 );
 ```
 
+<a id="enduser-setup-stop"></a>
 ## enduser_setup.stop()
 ####Description
 Stop the captive portal.
