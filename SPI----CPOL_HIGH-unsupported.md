@@ -222,7 +222,8 @@
 - [u8g.ld7032_60x32_hw_spi()](#u8g_generic_hw_spi)
 - [u8g.pcd8544_84x48_hw_spi()](#u8g_generic_hw_spi)
 - [u8g.pcf8812_96x65_hw_spi()](#u8g_generic_hw_spi)
-- [u8g.sh1106_128x64_hw_spi()](#u8g_generic_hw_spi) [u8g.ssd1306_128x64_hw_spi()](#u8g_generic_hw_spi)
+- [u8g.sh1106_128x64_hw_spi()](#u8g_generic_hw_spi)
+- [u8g.ssd1306_128x64_hw_spi()](#u8g_generic_hw_spi)
 - [u8g.ssd1306_64x48_hw_spi()](#u8g_generic_hw_spi)
 - [u8g.ssd1309_128x64_hw_spi()](#u8g_generic_hw_spi)
 - [u8g.ssd1322_nhd31oled_bw_hw_spi()](#u8g_generic_hw_spi)
@@ -4169,7 +4170,7 @@ spi.setup( id, mode, cpol, cpha, databits, clock_div, [duplex_mode] )
 ####Parameters
 id: spi id number.<br />
 mode: MASTER or SLAVE(not supported yet).<br />
-cpol: CPOL_LOW or CPOL_HIGH, clock polarity.<br />
+cpol: CPOL_LOW or CPOL_HIGH, clock polarity. **CPOL_HIGH is not supported currently.**<br />
 cpha: CPHA_HIGH or CPHA_LOW, clock phase.<br />
 databits: DATABITS_8, 1 - 32.<br />
 clock_div: spi clock divider, f(SPI) = f(CPU) / clock_div.<br />
