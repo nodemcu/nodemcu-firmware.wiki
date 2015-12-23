@@ -3149,7 +3149,7 @@ end)
 
 #i2c module
 ##CONSTANT
-i2c.SLOW,  i2c.TRANSMITTER, i2c. RECEIVER.  FAST（400k）is not supported for now.
+i2c.SLOW,  i2c.TRANSMITTER, i2c.RECEIVER.  FAST（400k）is not supported for now.
 
 
 ## i2c.setup()
@@ -3375,8 +3375,7 @@ output
 
 
 ##CONSTANT
-none
-
+uart.STOPBITS_1, uart.STOPBITS_1_5, uart.STOPBITS_2, uart.PARITY_NONE, uart.PARITY_EVEN, uart.PARITY_ODD
 
 ## uart.setup()
 ####Description
@@ -3389,8 +3388,8 @@ uart.setup( id, baud, databits, parity, stopbits, echo )
 id = 0, only 1 uart supported.<br />
 baud = 300, 600, 1200, 2400, 4800, 9600, 19200, 38400, 57600, 74880, 115200, 230400, 460800, 921600, 1843200, 2686400. <br />
 databits = 5, 6, 7, 8. <br />
-parity = 0(none).<br />
-stopbits = 1(1 stopbit), 2(2 stopbit).<br />
+parity = 0(none), PARITY_ODD, PARITY_EVEN.<br />
+stopbits = 1(1 stopbit), STOPBITS_1, STOPBITS_1_5, STOPBITS_2.<br />
 echo = 0(close echo back).
 
 ####Returns
