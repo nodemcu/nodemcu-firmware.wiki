@@ -2995,6 +2995,10 @@ function(sent): callback function for sending string
 ####Returns
 `nil`
 
+#### Note
+
+Multiple consecutive `send()` calls aren't guaranteed to work (and often don't). Instead, subscribe to the "sent" event on the socket and send additional data (or close) in that callback. See [#730](https://github.com/nodemcu/nodemcu-firmware/issues/730#issuecomment-154241161) for an example and explanation.
+
 ####See also
 **-**   [net.socket:on()](#netsocketon)
 
