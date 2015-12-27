@@ -3644,7 +3644,7 @@ ow.write_bytes(pin, buf, power)
 
 ####Parameters
 pin:  1~12, IO index <br />
-buf:  string to be written to salve device <br />
+buf:  string to be written to slave device <br />
 power:  1 for wire being held high for parasitically powered devices.
 
 ####Returns
