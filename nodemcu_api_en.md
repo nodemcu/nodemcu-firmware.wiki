@@ -3454,14 +3454,14 @@ nil
 
 ## uart.write()
 ####Description
-write string to uart.
+write string or byte to uart.
 
 ####Syntax
-uart.write( id, string1, string2... )
+uart.write( id, data1, data2, ... )
 
 ####Parameters
 id = 0, only 1 uart supported.<br />
-string1..n: string write to uart.
+data1..n: string or byte to send via uart.
 
 ####Returns
 nil
