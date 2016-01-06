@@ -2578,7 +2578,7 @@ gpio.trig(pin, type, function(level))
 ####Parameters
 pin: **1~12**, IO index, pin D0 does not support Interrupt.<br />
 type: "up", "down", "both", "low", "high", which represent rising edge, falling edge, both edge, low level, high level trig mode separately.<br />
-function(level): callback function when triggered. The gpio level is the param. Use previous callback function if undefined here.
+function(level): callback function when triggered. The level parameter is the GPIO pin reading soon after the interrupt is triggered. Use previous callback function if undefined here.
 
 ####Returns
 nil
