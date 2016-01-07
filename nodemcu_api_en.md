@@ -139,6 +139,7 @@
  - [uart.setup()](#uartsetup)
  - [uart.on()](#uarton)
  - [uart.write()](#uartwrite)
+ - [uart.alt()](#uartalt)
 
 ###1-wire module
  - [ow.setup()](#owsetup)
