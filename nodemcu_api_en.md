@@ -3472,6 +3472,25 @@ nil
 
 **-** [Back to Index](#index)
 
+## uartalt()
+####Description
+Change uart pins
+
+####Syntax
+uart.alt( on )
+
+####Parameters
+on = 0, use standard pins
+on = 1, use alternate pins GPIO13 and GPIO15<br />
+
+
+####Returns
+nil
+
+####See also
+**-**   []()
+
+**-** [Back to Index](#index)
 
 #onewire module
 
