@@ -11,12 +11,12 @@ Module        | Since         | Origin     | Contributor | Doc Transfer Status
 [file](https://github.com/nodemcu/nodemcu-firmware/blob/dev/app/modules/file.c)  | 2014&#8209;12&#8209;22 | [Zeroday](https://github.com/funshine) | [Zeroday](https://github.com/funshine) | done
 [GPIO](https://github.com/nodemcu/nodemcu-firmware/blob/dev/app/modules/gpio.c)  | 2014&#8209;12&#8209;22 | [Zeroday](https://github.com/funshine) | [Zeroday](https://github.com/funshine) | done
 [HX711](https://github.com/nodemcu/nodemcu-firmware/commits/dev/app/modules/hx711.c)  | 2015&#8209;10&#8209;09 | [Chris Takahashi](https://github.com/christakahashi) | [Chris Takahashi](https://github.com/christakahashi) | **README example**
-[I²C](https://github.com/nodemcu/nodemcu-firmware/blob/dev/app/modules/i2c.c)  | 2014&#8209;12&#8209;22 | [Zeroday](https://github.com/funshine) | [Zeroday](https://github.com/funshine) | open
+[I²C](https://github.com/nodemcu/nodemcu-firmware/blob/dev/app/modules/i2c.c)  | 2014&#8209;12&#8209;22 | [Zeroday](https://github.com/funshine) | [Zeroday](https://github.com/funshine) | WIP by devsaurus
 [MQTT](https://github.com/nodemcu/nodemcu-firmware/tree/dev/app/mqtt)  | 2015&#8209;01&#8209;23 | [Stephen Robinson](https://github.com/esar/contiki-mqtt) | [Tuan PM](https://github.com/tuanpmt/esp_mqtt) | open
 [net](https://github.com/nodemcu/nodemcu-firmware/commits/dev/app/modules/net.c)  | 2014&#8209;12&#8209;22 | [Zeroday](https://github.com/funshine) | [Zeroday](https://github.com/funshine) | open
 [node](https://github.com/nodemcu/nodemcu-firmware/commits/dev/app/modules/node.c)  | 2014&#8209;12v22 | [Zeroday](https://github.com/funshine) | [Zeroday](https://github.com/funshine) | done
 [1-Wire](https://github.com/nodemcu/nodemcu-firmware/commits/dev/app/modules/ow.c)  | 2014&#8209;12&#8209;22 | [Zeroday](https://github.com/funshine) | [Zeroday](https://github.com/funshine) | open
-[PWM](https://github.com/nodemcu/nodemcu-firmware/commits/dev/app/modules/pwm.c)  | 2014&#8209;12&#8209;22 | [Zeroday](https://github.com/funshine) | [Zeroday](https://github.com/funshine) | open
+[PWM](https://github.com/nodemcu/nodemcu-firmware/commits/dev/app/modules/pwm.c)  | 2014&#8209;12&#8209;22 | [Zeroday](https://github.com/funshine) | [Zeroday](https://github.com/funshine) | WIP by devsaurus
 [RC](https://github.com/nodemcu/nodemcu-firmware/commits/dev/app/modules/rc.c)  | 2015&#8209;06&#8209;12 | [Mike Wen](https://github.com/mikewen) | [Mike Wen](https://github.com/mikewen) | **API doc n/a**
 [RTC FIFO](https://github.com/nodemcu/nodemcu-firmware/commits/dev/app/modules/rtcfifo.c)  | 2015&#8209;06&#8209;26 | [DiUS](https://github.com/DiUS), Bernd Meyer <bmeyer@dius.com.au> | [Johny Mattsson](https://github.com/jmattsson) | done
 [RTC MEM](https://github.com/nodemcu/nodemcu-firmware/commits/dev/app/modules/rtcmem.c)  | 2015&#8209;06&#8209;25 | [DiUS](https://github.com/DiUS) | [Johny Mattsson](https://github.com/jmattsson) | done
