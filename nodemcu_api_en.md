@@ -4442,7 +4442,7 @@ mqtt:connect( host, port, secure, function(client) )
 ####Parameters
 host: host domain or ip, string.<br />
 port: number, broker port.<br />
-secure: 0 or 1, default 0.<br />
+secure: 0 or 1, default 0. [As per #539](https://github.com/nodemcu/nodemcu-firmware/issues/539#issuecomment-170298120) secure connections use TLS 1.2.<br />
 function(client): when connected, call this function.
 
 ####Returns
