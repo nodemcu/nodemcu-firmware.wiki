@@ -25,7 +25,7 @@ Module        | Since         | Origin     | Contributor | Doc Transfer Status
 [SPI](https://github.com/nodemcu/nodemcu-firmware/commits/dev/app/modules/spi.c)  | 2015&#8209;01&#8209;16 | [Ibrahim Abd Elkader](https://github.com/iabdalkader) | [Ibrahim Abd Elkader](https://github.com/iabdalkader) | done
 [TM1829](https://github.com/nodemcu/nodemcu-firmware/commits/master/app/modules/tm1829.c)  | 2015&#8209;10&#8209;10 | [Hendrik Langer](https://github.com/h3ndrik) | [Hendrik Langer](https://github.com/h3ndrik) | **API doc n/a**
 [timer](https://github.com/nodemcu/nodemcu-firmware/commits/dev/app/modules/tmr.c)  | 2014&#8209;12&#8209;22 | [Zeroday](https://github.com/funshine) | [Zeroday](https://github.com/funshine) | done
-[TSL2561](https://github.com/nodemcu/nodemcu-firmware/tree/dev/app/tsl2561)  | 2014&#8209;08&#8209;22 | [Michael Lucas](https://github.com/Aeprox) | [Michael Lucas](https://github.com/Aeprox) | **API doc n/a**
+[TSL2561](https://github.com/nodemcu/nodemcu-firmware/tree/dev/app/tsl2561)  | 2014&#8209;08&#8209;22 | [Michael Lucas](https://github.com/Aeprox) | [Michael Lucas](https://github.com/Aeprox) | open
 [U8glib](https://github.com/nodemcu/nodemcu-firmware/tree/dev/app/u8glib)  | 2014&#8209;01&#8209;30 | Oli Kraus, https://github.com/olikraus/u8glib | [Arnim Läuger](https://github.com/devsaurus) | done
 [UART](https://github.com/nodemcu/nodemcu-firmware/commits/dev/app/modules/uart.c)  | 2014&#8209;12&#8209;22 | [Zeroday](https://github.com/funshine) | [Zeroday](https://github.com/funshine) | done
 [Ucglib](https://github.com/nodemcu/nodemcu-firmware/tree/dev/app/ucglib)  | 2014&#8209;08&#8209;05 | Oli Kraus, https://github.com/olikraus/ucglib | [Arnim Läuger](https://github.com/devsaurus) | done
