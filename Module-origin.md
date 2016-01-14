@@ -2,7 +2,7 @@ Module        | Since         | Origin     | Contributor | Doc Transfer Status
 ------------- | :------------ | :----------| :-----------| :-------------------
 [ADC](https://github.com/nodemcu/nodemcu-firmware/blob/dev/app/modules/adc.c)  | 2014&#8209;12&#8209;24 | [Zeroday](https://github.com/funshine) | [Zeroday](https://github.com/funshine) | :white_check_mark:
 [bit](https://github.com/nodemcu/nodemcu-firmware/blob/dev/app/modules/bit.c)  | 2014&#8209;12&#8209;24 | Reuben Thomas <rrt@sc3d.org>, https://github.com/LuaDist/bitlib | [Zeroday](https://github.com/funshine) | :white_check_mark:
-[BMP085](https://github.com/nodemcu/nodemcu-firmware/blob/dev/app/modules/bmp085.c)  | 2015&#8209;08&#8209;03 | [Konrad Beckmann](https://github.com/kbeckmann) | [Konrad Beckmann](https://github.com/kbeckmann) | **API doc n/a**
+[BMP085](https://github.com/nodemcu/nodemcu-firmware/blob/dev/app/modules/bmp085.c)  | 2015&#8209;08&#8209;03 | [Konrad Beckmann](https://github.com/kbeckmann) | [Konrad Beckmann](https://github.com/kbeckmann) | :white_check_mark:
 [cJSON](https://github.com/nodemcu/nodemcu-firmware/tree/dev/app/coap)  | 2015&#8209;03&#8209;16 | Mark Pulford <mark@kyne.com.au>, http://kyne.com.au/~mark/software/lua-cjson.php | [Zeroday](https://github.com/funshine) | :white_check_mark:
 [CoAP](https://github.com/nodemcu/nodemcu-firmware/tree/dev/app/coap)  | 2015&#8209;02&#8209;04 | Toby Jaffey <toby@1248.io> | [Zeroday](https://github.com/funshine) | **README example**
 [crypto](https://github.com/nodemcu/nodemcu-firmware/tree/dev/app/crypto)  | 2015&#8209;06&#8209;02 | [DiUS](https://github.com/DiUS), [Johny Mattsson](https://github.com/jmattsson) | [Johny Mattsson](https://github.com/jmattsson) | :white_check_mark:
