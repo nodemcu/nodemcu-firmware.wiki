@@ -32,3 +32,4 @@ Module        | Since         | Origin     | Contributor | Doc Transfer Status
 [WiFi](https://github.com/nodemcu/nodemcu-firmware/commits/dev/app/modules/wifi.c)  | 2015&#8209;05&#8209;09 | [dnc40085](https://github.com/dnc40085) | [dnc40085](https://github.com/dnc40085) | :white_check_mark:
 [WS2801](https://github.com/nodemcu/nodemcu-firmware/blob/dev/app/modules/ws2801.c)  | 2015&#8209;07&#8209;12 | [Espressif example](https://github.com/CHERTS/esp8266-devkit/blob/master/Espressif/examples/EspLightNode/user/ws2801.c) | [Konrad Beckmann](https://github.com/kbeckmann) | :white_check_mark:
 [WS2812](https://github.com/nodemcu/nodemcu-firmware/blob/dev/app/modules/ws2801.c)  | 2015&#8209;02&#8209;05 | [Till Klocke](https://github.com/dereulenspiegel) | [Till Klocke](https://github.com/dereulenspiegel) | :white_check_mark:
+http| 2016&#8209;01&#8209;15 | Vowstar | [Vowstar](https://github.com/vowstar) | TODO [Johny](https://github.com/jmattsson) |
