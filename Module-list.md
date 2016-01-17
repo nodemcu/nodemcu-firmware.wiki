@@ -1,4 +1,4 @@
-Module        | Since         | Origin     | Contributor | Doc Transfer Status
+Module        | Since         | Origin     | Contributor | Doc Status
 ------------- | :------------ | :----------| :-----------| :-------------------
 [ADC](https://github.com/nodemcu/nodemcu-firmware/blob/dev/app/modules/adc.c)  | 2014&#8209;12&#8209;24 | [Zeroday](https://github.com/funshine) | [Zeroday](https://github.com/funshine) | :white_check_mark:
 [bit](https://github.com/nodemcu/nodemcu-firmware/blob/dev/app/modules/bit.c)  | 2014&#8209;12&#8209;24 | Reuben Thomas <rrt@sc3d.org>, https://github.com/LuaDist/bitlib | [Zeroday](https://github.com/funshine) | :white_check_mark:
