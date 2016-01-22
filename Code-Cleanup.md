@@ -5,7 +5,7 @@ Dir | gnu11 | Wall | Wextra | notes
 app/modules | Johny | | |
 app/user | | | |
 app/platform | devsaurus | | |
-app/driver ||||
+app/driver | devsaurus |||
 app/crypto ||||
 
 Dir | third-party cflags | notes
