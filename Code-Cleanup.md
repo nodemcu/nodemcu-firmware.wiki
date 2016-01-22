@@ -3,7 +3,7 @@ Work In Progress
 Dir | gnu11 | Wall | Wextra | notes
 ----|------|------|----|-----
 app/modules | Johny | | |
-app/user | | | |
+app/user | devsaurus | | |
 app/platform | | | |
 app/driver ||||
 app/crypto ||||
