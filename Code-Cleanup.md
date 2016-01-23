@@ -4,8 +4,8 @@ Dir | gnu11 | Wall | Wextra | notes
 ----|------|------|----|-----
 app/modules | Johny | | |
 app/user | | | |
-app/platform | devsaurus | | |
-app/driver | devsaurus |||
+app/platform | :white_check_mark: | | |
+app/driver | :white_check_mark: |||
 app/crypto ||||
 
 Dir | third-party cflags | notes
