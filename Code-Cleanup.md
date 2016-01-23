@@ -6,11 +6,11 @@ app/modules | Johny | | |
 app/user | | | |
 app/platform | :white_check_mark: | | |
 app/driver | :white_check_mark: |||
-app/crypto ||||
+app/crypto | devsaurus |||
+app/http | devsaurus |||
 
 Dir | third-party cflags | notes
 ----|----|---
-app/http ||
 app/mqtt ||
 app/lua ||
 app/json || (to be removed?)
