@@ -8,10 +8,10 @@ app/platform | :white_check_mark: | | |
 app/driver | :white_check_mark: |||
 app/crypto | devsaurus |||
 app/http | devsaurus |||
+app/mqtt | devsaurus |||
 
 Dir | third-party cflags | notes
 ----|----|---
-app/mqtt ||
 app/lua ||
 app/json || (to be removed?)
 app/tsl2561 ||
