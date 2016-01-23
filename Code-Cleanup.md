@@ -9,10 +9,10 @@ app/driver | :white_check_mark: |||
 app/crypto | devsaurus |||
 app/http | devsaurus |||
 app/mqtt | devsaurus |||
+app/lua | devsaurus |||
 
 Dir | third-party cflags | notes
 ----|----|---
-app/lua ||
 app/json || (to be removed?)
 app/tsl2561 ||
 app/u8glib ||
