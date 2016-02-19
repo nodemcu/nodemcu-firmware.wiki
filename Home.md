@@ -15,4 +15,4 @@
 
 ### change log: 
 
-Changes to the NodeMCU project are made through Pull Requests (PRs) into the project's repository. A list of the completed PRs is [here](https://github.com/nodemcu/nodemcu-firmware/pulls?q=is%3Apr+is%3Aclosed) and click through each PR to read the associated detail, comments and commits.
+Changes to the NodeMCU project are made through Pull Requests (PRs) into the project's repository. A list of the completed PRs is [here](https://github.com/nodemcu/nodemcu-firmware/pulls?q=is%3Apr+is%3Amerged) and click through each PR to read the associated detail, comments and commits.
