@@ -1,18 +1,15 @@
-[中文版本API文档](https://github.com/nodemcu/nodemcu-firmware/wiki/nodemcu_api_cn)<br />
-[API doc English](https://github.com/nodemcu/nodemcu-firmware/wiki/nodemcu_api_en)<br />
-[API - Документация на русском](https://github.com/nodemcu/nodemcu-firmware/wiki/nodemcu_api_ru)
+# NodeMCU Documentation
 
-### Helpful links:
+At the moment the only up-to-date documentation maintained by the current NodeMCU team is in English and hosted at http://nodemcu.readthedocs.org/en/dev/. It is part of the source code repository (`/docs` subfolder), kept in sync with the code and built & published automatically.
 
-* [esptool](https://github.com/themadinventor/esptool) -- an alternative tool for flashing your NodeMCU devkit
-* [SiLabs Drivers](https://www.silabs.com/products/mcu/Pages/USBtoUARTBridgeVCPDrivers.aspx) -- needed to communicate with the devkit
-* [CoolTerm](http://freeware.the-meiers.org/) -- for direct communication with the board
-* [ESPlorer](http://esp8266.ru/esplorer/) -- An IDE for programming your devkit; this [eBook from Rui Santos](http://esp8266.ru/download/esp8266-doc/Getting%20Started%20with%20the%20ESPlorer%20IDE%20-%20Rui%20Santos.pdf) will help you get started
-* [NodeMCU Firmware Releases](https://github.com/nodemcu/nodemcu-firmware/releases) -- Latest release of the NodeMCU firmware
-* [Getting Started on OSX](https://github.com/nodemcu/nodemcu-devkit/wiki/Getting-Started-on-OSX)
-* [A Simple First Script](https://github.com/nodemcu/nodemcu-devkit/wiki/A-Simple-First-Script)
-* [Lua Cheatsheet](http://thomaslauer.com/download/luarefv51.pdf)
+We encourage you to help transferring the outdated translations (see below) into the repository.
 
-### change log: 
+## Outdated And Sparse Documentation
+The following translations are based on outdated documentation, use them with caution.
 
+- Chinese, [中文](../nodemcu_api_cn)
+- Russian, [русский](../nodemcu_api_ru)
+- Spanish, [español](../nodemcu_api_es)
+
+## Change Log: 
 Changes to the NodeMCU project are made through Pull Requests (PRs) into the project's repository. A list of the completed PRs is [here](https://github.com/nodemcu/nodemcu-firmware/pulls?q=is%3Apr+is%3Amerged) and click through each PR to read the associated detail, comments and commits.
