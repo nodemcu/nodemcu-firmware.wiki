@@ -10,12 +10,11 @@ app/crypto | :white_check_mark: |||
 app/http | :white_check_mark: |||
 app/mqtt | :white_check_mark: |||
 app/lua | :white_check_mark: |||
+app/tsl2561 | :white_check_mark: |||
+app/u8glib | :white_check_mark: |||
+app/ucglib | :white_check_mark: |||
 
 Dir | third-party cflags | notes
 ----|----|---
 app/json || (to be removed?)
-app/tsl2561 ||
-app/u8glib ||
-app/ucglib ||
-app/wofs || (to be removed?)
 app/upgrade || (to be removed?)
