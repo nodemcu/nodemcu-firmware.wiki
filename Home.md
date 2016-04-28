@@ -1,6 +1,6 @@
 # NodeMCU Documentation
 
-At the moment the only up-to-date documentation maintained by the current NodeMCU team is in English and hosted at http://nodemcu.readthedocs.org/en/dev/. It is part of the source code repository (`/docs` subfolder), kept in sync with the code and built & published automatically.
+At the moment the only up-to-date documentation maintained by the current NodeMCU team is in English and hosted at http://nodemcu.readthedocs.io/. It is part of the source code repository (`/docs` subfolder), kept in sync with the code and built & published automatically.
 
 We encourage you to help transferring the outdated translations (see below) into the repository.
 
