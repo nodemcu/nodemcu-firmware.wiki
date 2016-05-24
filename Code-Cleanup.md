@@ -17,4 +17,4 @@ app/ucglib | :white_check_mark: |||
 Dir | third-party cflags | notes
 ----|----|---
 app/json || (to be removed?)
-app/upgrade || (to be removed?)
+app/upgrade || removed
