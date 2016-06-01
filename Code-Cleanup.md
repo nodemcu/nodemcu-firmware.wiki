@@ -2,7 +2,7 @@ Work In Progress
 
 Dir | gnu11 | Wall | Wextra | notes
 ----|------|------|----|-----
-app/modules | Johny | | |
+app/modules | :white_check_mark: | | |
 app/user | :white_check_mark: | | |
 app/platform | :white_check_mark: | | |
 app/driver | :white_check_mark: |||
