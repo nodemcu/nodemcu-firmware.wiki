@@ -1,0 +1,40 @@
+# Intro
+With the imminent arrival of the new ESP32 chip to succeed & surpass the ESP8266, work has commenced to get NodeMCU to run on the RTOS-SDK instead of the "non-OS SDK" as it has traditionally done. The reason for this being that on the ESP32 the RTOS-SDK is the only available SDK. Thus getting NodeMCU to run on the ESP8266 under RTOS serves a dual purpose, it both gets us prepared for the new hardware (once available), and (hopefully) gives us a consistent code-base between the ESP8266 and ESP32 versions of NodeMCU. Having to maintain two separate code bases to cater for ESP8266 and ESP32 is not seen as a viable option, so even if we face some feature regressions it may be a necessary evil.
+
+# Work in progress
+The RTOS migration is taking place on the `dev-rtos` branch, which was branched from commit afd974c5e9b942cf1124c9498dc9588ba73679e1 on the `dev` branch. These branches will diverge for a while, until they hopefully are merged back together with full RTOS support in place. During this time the rtos branch is not subject to the usual somewhat stringent PR-based approach of getting code changes in, but a more free-for-all between the committers to try to bang the branch into shape as quickly as possible, before going back to a PR based approach for final polishing. PRs from non-committers who wish to help with the RTOS migration are definitely welcomed too!
+
+# RTOS differences
+The main difference between the non-OS SDK and the RTOS SDK is that the latter implements priority-based preemptive multitasking. What this means is that the network stack is effectively able to interrupt the Lua environment at any point, in order to handle radio communication. This leads to a much more stable network stack, and reduced timing constraints on Lua code. It also provides improved mechanics for low-level drivers to deliver more accurate protocol timings, if implemented to take advantage of the RTOS features. 
+
+Naturally, these features come at a cost in terms of overhead in memory and processor usage, with the former being the far more noticeable. Each RTOS task (not to be confused with a NodeMCU `task/task.h` task) has its own stack that it is executing from, rather than sharing one system-wide stack.
+
+The following RTOS tasks are used (higher priority values indicate higher priority scheduling):
+  - Priority 14, "uiT": SDK task, runs the `user_init()` callback among other things.
+  - Priority 13, "ppT": SDK task, handles the low-level radio etc.
+  - Priority 12, "rtT": SDK task, dispatches real-time timer callbacks (`os_timer_xxx`)
+  - Priority 10, "tiT": SDK task, TCP/IP stack including dispatching sent/recv callbacks.
+  - Priority 3, "nodemcu": runs the Lua VM and supporting modules.
+  - Priority 2, "???": RTOS software timer task.
+  - Priority 0, "???": RTOS idle task.
+
+Contrary to the behavior of SDK callbacks in the non-OS SDK, in the RTOS SDK they must for all intents and purposes be considered to be executing out of an interrupt context, and as such MUST NOT interact with the main `nodemcu` RTOS task other than through well-defined inter-task interfaces such as Queues and Semaphores. Terry summarized it well in saying *"we should be thinking about extending our model for ISRs and adopt an asymmetric Lua-land / other-land approach. We can't use a symmetric mutex approach because of the Lua process's heavy stack use; We can't (at least on the ESP8266) allow multiple tasks to demand a large stack. I feel that we should think in terms of a 1+N structure where the Lua task is "special" and that all callback tasks do a task post which queues a request to the Lua task when they need to xfer control into Lua-land."*
+
+The `sntp` module was the first module to be transitioned to RTOS compatibility, and can be used as a guide on how to approach converting other modules.
+
+To minimize the memory impact of stacks, additional RTOS tasks should not be created lightly, though some drivers *could* find it useful and appropriate to do so. In such case, the stack size should be set to the absolute minimum, and ideally said RTOS task should be a transient task which only exists while the driver is in use.
+
+# Migration status
+The core of NodeMCU has been successfully migrated over to RTOS, but the modules and drivers are an ongoing work. The following table summarized the last-known state of the `dev-rtos` branch in this regard; modules not mentioned here can be assumed to not be RTOS ready.
+
+|Module name|RTOS-safe callbacks/timers|High-prio vs RTOS soft timer|Stack usage limited|Other notes|
+|-----------|-------------------|----------------------------|-------------------|-----------|
+|sntp| :white_check_mark: | high-prio, could be changed to soft timer | :white_check_mark: | |
+|tmr| :white_check_mark: | high-prio, could probably be changed to soft timer | :white_check_mark: | |
+|node| partially | high-prio for legacy keys support | ? | `node.output()` is RTOS ready |
+|adc| :white_check_mark: | n/a | :white_check_mark: | |
+
+# Other notes and references
+  - Under the RTOS SDK NodeMCU uses regular C library functions; the old `c_xxx` functions have been removed (with one or two specific exceptions). Also avoid using `os_xxx` versions of standard C functions, they will if anything be slower than their counterparts.
+  - [FreeRTOS API reference](http://www.freertos.org/a00106.html)
+  - [Issue 1319](https://github.com/nodemcu/nodemcu-firmware/issues/1319) contains additional discussion on the migration effort.
