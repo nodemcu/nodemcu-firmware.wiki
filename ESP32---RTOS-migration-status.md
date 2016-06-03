@@ -36,5 +36,5 @@ The core of NodeMCU has been successfully migrated over to RTOS, but the modules
 
 # Other notes and references
   - Under the RTOS SDK NodeMCU uses regular C library functions; the old `c_xxx` functions have been removed (with one or two specific exceptions). Also avoid using `os_xxx` versions of standard C functions, they will if anything be slower than their counterparts.
-  - [FreeRTOS API reference](http://www.freertos.org/a00106.html)
+  - [FreeRTOS API reference](http://www.freertos.org/a00106.html). Note the ESP8266 version of FreeRTOS is 7.5.2, so some newer features are not available there.
   - [Issue 1319](https://github.com/nodemcu/nodemcu-firmware/issues/1319) contains additional discussion on the migration effort.
