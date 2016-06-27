@@ -4,6 +4,19 @@ With the imminent arrival of the new ESP32 chip to succeed & surpass the ESP8266
 # Work in progress
 The RTOS migration is taking place on the `dev-rtos` branch, which was branched from commit afd974c5e9b942cf1124c9498dc9588ba73679e1 on the `dev` branch. These branches will diverge for a while, until they hopefully are merged back together with full RTOS support in place. During this time the rtos branch is not subject to the usual somewhat stringent PR-based approach of getting code changes in, but a more free-for-all between the committers to try to bang the branch into shape as quickly as possible, before going back to a PR based approach for final polishing. PRs from non-committers who wish to help with the RTOS migration are definitely welcomed too!
 
+# Building the dev-rtos branch
+The `dev-rtos` branch now has a submodule with pre-compiled toolchains for both ESP8266 and ESP32 (Linux x86_64 host). The following steps should be enough to get you started:
+```
+cd /some/where
+git clone -b dev-rtos https://github.com/nodemcu/nodemcu-firmware.git
+cd nodemcu-firmware
+git submodule update --init
+PATH=$PWD/tools/toolchains/esp8266/bin:$PWD/tools/toolchains/esp32/bin:$PATH
+make HW=ESP8266 # or just "make"; ESP8266 is the default
+make HW=ESP32
+```
+You are not forced to use these toolchains, but they are what our automated CI uses and will be what the cloud builder uses as well.
+
 # RTOS differences
 The main difference between the non-OS SDK and the RTOS SDK is that the latter implements priority-based preemptive multitasking. What this means is that the network stack is effectively able to interrupt the Lua environment at any point, in order to handle radio communication. This leads to a much more stable network stack, and reduced timing constraints on Lua code. It also provides improved mechanics for low-level drivers to deliver more accurate protocol timings, if implemented to take advantage of the RTOS features. 
 
