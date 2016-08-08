@@ -58,6 +58,8 @@ The core of NodeMCU has been successfully migrated over to RTOS, but the modules
 |node| partially | ? | | `node.output()` is RTOS ready |
 |adc| :white_check_mark: | :white_check_mark: | | |
 
+Note: jmattsson is currently not making much progress on this branch due to being otherwise distracted at work, and his ESP32 (well, 31B) board mysteriously failing to boot despite the SPI comms probing out okay. May need to wait for a retail sample of the ESP32 to get the momentum back here.
+
 # Other notes and references
   - Under the RTOS SDK NodeMCU uses regular C library functions; the old `c_xxx` functions have been removed (with one or two specific exceptions). Also avoid using `os_xxx` versions of standard C functions, they will if anything be slower than their counterparts.
   - [FreeRTOS API reference](http://www.freertos.org/a00106.html). Note the ESP8266 version of FreeRTOS is 7.5.2, so some newer features are not available there.
