@@ -1,7 +1,5 @@
-Source: https://github.com/nodemcu/nodemcu-firmware/pull/1026
-More inspiration: http://desperate-programmers.com/2016/01/19/creating-a-new-nodemcu-user-module/
-
-This short tutorial will show you how to enhance the NodeMCU firmware with your own module written in C/C++. Bear in mind that most of the times you don't need to do that, as the existing modules may already provide what you need. But if for whatever reason you want to add your C/C++ code, you can.
+This short tutorial will show you how to enhance the NodeMCU firmware with your own module written in C/C++.
+Bear in mind that most of the times you don't need to do that, as the existing modules may already provide what you need. A good reason for a module would be to support another common hardware device or to add support for another protocol that would benefit from being implemented in C. Maybe the Espressif SDK has support for a feature not present in NodeMCU. For whatever reason, you can do it. Please note that it might be useful to create an issue to discuss your implementation approach.
 
 You will need to have a build chain, or you may want to use the docker image, see (https://github.com/nodemcu/nodemcu-firmware#building-the-firmware)
 
@@ -117,25 +115,24 @@ const LUA_REG_TYPE easygpio_map[] =
 {
   { LSTRKEY( "read" ), LFUNCVAL( easygpio_read ) },
   { LSTRKEY( "info" ), LFUNCVAL( easygpio_info ) },
-  { LNILKEY, LNILVAL }
+  { LNILKEY, LNILVAL } // This map must always end like this
 };
 
 NODEMCU_MODULE(EASYGPIO, "easygpio", easygpio_map, NULL);
 ```
 
-As you can notice, the bulk of the library deals with just reading data from the GPIO's - for that, we are calling ESP functions (eg: `platform_gpio_read`). You will have to do little bit of detective work, as the documentation on ESP SDK is not so great. I recommend looking at existing code.
+As you can notice, the bulk of the library deals with just reading data from the GPIO's - for that, we are calling ESP functions (eg: `platform_gpio_read`). You will have to do a little bit of detective work, as the documentation on ESP SDK is not so great. I recommend looking at existing code from other modules.
 
-The second important part of the module is the actual connection between the C code and the Lua. First, we have to let Lua know which methods are accessible. That is done through `const LUA_REG_TYPE easygpio_map[]`. We are exposing two functions, `easygpio_read` and `easygpio_info`. They will be registered when the module is imported - the `NODEMCU_MODULE(EASYGPIO, "easygpio", easygpio_map, NULL)`
+The second important part of the module is the actual connection between the C code and the Lua. First, we have to let Lua know which methods are accessible. That is done through `const LUA_REG_TYPE easygpio_map[]`. We are exposing two functions, `easygpio_read` and `easygpio_info`. They will be registered when the module is imported - the `NODEMCU_MODULE(EASYGPIO, "easygpio", easygpio_map, NULL)`.
 
 The `L` is a Lua State and you can read about it in the [Extending your Application](http://www.lua.org/pil/25.html), [Calling C from Lua](http://www.lua.org/pil/26.html), and [Manual](http://www.lua.org/manual/5.1/manual.html#3).
 
-The connection between the Lua and the C function is nicely visible in the `easygpio_read` function - there, we take get values one by one (Lua State is a stack) and transforme them to the appropriate type before calling the C method. And when we got results, we'll put it back into the stack (Lua State).
+The connection between the Lua and the C function is nicely visible in the `easygpio_read` function - there, we take get values one by one (Lua State is a stack) and transform them to the appropriate type before calling the C method. And when we got results, we'll put it back into the stack (Lua State).
 
-  
 
 ## Integrate the C Module into NodeMCU
 
- When compiled, our module will be part of the `libmodules.a`. But that does not mean it will be automatically included in the generated firmware. That depends on the `app/include/user_modules.h` header. The following declaration will accomplish that:
+When compiled, our module will be part of the `libmodules.a`. But that does not mean it will be automatically included in the generated firmware. That depends on the `app/include/user_modules.h` header. The following declaration will accomplish that:
  
 ```
 #define LUA_USE_MODULES_EASYGPIO
@@ -150,6 +147,16 @@ $ cd nodemcu-firmware
 $ docker run --rm -ti -v `pwd`:/opt/nodemcu-firmware marcelstoer/nodemcu-build
 $ sudo esptool.py --port $usb_port write_flash 0x00000 ./bin/nodemcu_float_master_20160206-0220.bin
 ```
+
+If this step fails, make sure you were able to flash the firmware without the new module you are developing. Read [these](https://nodemcu.readthedocs.io/en/dev/en/flash/) flashing instructions for more help.
+
+### Debugging
+You can add debugging to your module by using the `NODE_DBG()` macro - it works just like `printf`.
+
+To enable debug logging you need to define `DEVELOP_VERSION` in the `include/user_config.h` file. Just uncomment the line that has that definition.
+
+It's also useful to add a debug message with the function name for all your functions - this can make the code easier to follow, if a little too verbose. This is not the only way to know at which function the ESP crashed, but it's the easiest.
+
 
 ## Lua Module
 
@@ -229,3 +236,7 @@ end
 
 return M
 ```
+
+Source: https://github.com/nodemcu/nodemcu-firmware/pull/1026
+
+More inspiration: http://desperate-programmers.com/2016/01/19/creating-a-new-nodemcu-user-module/
