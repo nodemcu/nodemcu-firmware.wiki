@@ -1,3 +1,8 @@
+# !!! Update !!!
+This page largely describes the work done with the ESP31B and ESP8266 RTOS SDK. Many things changed between the ESP31B and the actual ESP32, not the least the SDK, which is now the IDF (IoT Developer Framework). At this point it seems likely that we'll end up with two separate branches for the ESP8266 and the ESP32 rather than a unified branch with everything running on RTOS.
+
+For the most recent ESP32 progress updates, check out [issue 1319](https://github.com/nodemcu/nodemcu-firmware/issues/1319) and the `dev-esp32` branch.
+
 # Intro
 With the imminent arrival of the new ESP32 chip to succeed & surpass the ESP8266, work has commenced to get NodeMCU to run on the RTOS-SDK instead of the "non-OS SDK" as it has traditionally done. The reason for this being that on the ESP32 the RTOS-SDK is the only available SDK. Thus getting NodeMCU to run on the ESP8266 under RTOS serves a dual purpose, it both gets us prepared for the new hardware (once available), and (hopefully) gives us a consistent code-base between the ESP8266 and ESP32 versions of NodeMCU. Having to maintain two separate code bases to cater for ESP8266 and ESP32 is not seen as a viable option, so even if we face some feature regressions it may be a necessary evil.
 
