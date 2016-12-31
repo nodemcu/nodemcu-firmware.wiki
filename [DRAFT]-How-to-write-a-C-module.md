@@ -129,6 +129,29 @@ The `L` is a Lua State and you can read about it in the [Extending your Applicat
 
 The connection between the Lua and the C function is nicely visible in the `easygpio_read` function - there, we take get values one by one (Lua State is a stack) and transform them to the appropriate type before calling the C method. And when we got results, we'll put it back into the stack (Lua State).
 
+### Debug and error messages 
+
+Use the following template in your header or source file to declare debug and error macros (example from [`httpclient.h`] (https://github.com/nodemcu/nodemcu-firmware/blob/master/app/http/httpclient.h#L15-L32)):
+
+```c
+#if defined(DEVELOP_VERSION)
+  #define HTTPCLIENT_DEBUG_ON
+#endif
+#if defined(HTTPCLIENT_DEBUG_ON)
+  #define HTTPCLIENT_DEBUG(format, ...) dbg_printf("%s"format"\n", log_prefix, ##__VA_ARGS__)
+#else
+  #define HTTPCLIENT_DEBUG(...)
+#endif
+#if defined(NODE_ERROR)
+  #define HTTPCLIENT_ERR(format, ...) NODE_ERR("%s"format"\n", log_prefix, ##__VA_ARGS__)
+#else
+  #define HTTPCLIENT_ERR(...)
+#endif
+```
+
+Note that `DEVELOP_VERSION` and `NODE_ERROR` are two global flags from [`user_config.h`](https://github.com/nodemcu/nodemcu-firmware/blob/master/app/include/user_config.h#L25).
+
+Of course you can use the `your-module_DEBUG_ON` flag for other stuff as well as seen in e.g. [`http.c`](https://github.com/nodemcu/nodemcu-firmware/blob/master/app/modules/http.c#L16).
 
 ## Integrate the C Module into NodeMCU
 
