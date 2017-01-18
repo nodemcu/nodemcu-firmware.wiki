@@ -262,4 +262,4 @@ return M
 
 Source: https://github.com/nodemcu/nodemcu-firmware/pull/1026
 
-More inspiration: http://desperate-programmers.com/2016/01/19/creating-a-new-nodemcu-user-module/
+More inspiration: http://desperate-programmers.com/2016/01/19/creating-a-new-nodemcu-user-module/, http://blog.mclemon.io/esp8266-contributing-to-the-nodemcu-ecosystem
