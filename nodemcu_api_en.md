@@ -1,3 +1,3 @@
 # **NodeMCU API** #
 
-See http://nodemcu.readthedocs.io/
+See https://nodemcu.readthedocs.io/
