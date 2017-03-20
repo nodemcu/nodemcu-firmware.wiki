@@ -87,6 +87,11 @@
  - [gpio.write()](#gpiowrite)
  - [gpio.trig()](#gpiotrig)
 
+###dht
+ - [dht.read()]
+ - [dht.read11()]
+ - [dht.readxx()]
+
 ###pwm ШИМ
 - [pwm.setup()](#pwmsetup)
 - [pwm.close()](#pwmclose)
