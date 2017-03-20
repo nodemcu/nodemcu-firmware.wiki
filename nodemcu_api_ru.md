@@ -323,7 +323,7 @@ number:chip ID
 
 ####Пример
 
-```lua
+```
     id = node.chipid();
 ```
 
@@ -3333,6 +3333,7 @@ The client adheres to version 3.1.1 of the MQTT protocol, make sure that your br
 mqtt client.
 
 ####Пример
+
 ``
 -- init mqtt client with keepalive timer 120sec
 m = mqtt.Client("clientid", 120, "user", "password")
@@ -3365,6 +3366,7 @@ m:publish("/topic","hello",0,0, function(conn) print("sent") end)
 m:close();
 -- you can call m:connect again
 ``
+
 ####Смотрите также
 **-**   []()
 
