@@ -1602,891 +1602,879 @@ broadcast адрес как строка, например:"192.168.0.255"<br />
 
 
 ## tmr.delay()
-`####Описание`
-`Задержка в микросекундах`
+####Описание`
+Задержка в микросекундах`
 
-`####Синтаксис`
+####Синтаксис`
 `tmr.delay(us)`
 
-`####Параметры`
-`us: задержка в микросекундах`
+####Параметры`
+us: задержка в микросекундах`
 
-`####Возвращаемые значения`
+####Возвращаемые значения`
 `nil`
 
-`####Пример`
+####Пример`
 
-````lua`
-    `-- delay 100us`
-    `tmr.delay(100)`
-`````
+```lua`
+    -- delay 100us`
+    tmr.delay(100)`
+````
 
-`####Смотрите также`
-`**-**   [tmr.now()](#tmrnow)`
-
-
-`**-** [Содержание](#index)`
+####Смотрите также`
+**-**   [tmr.now()](#tmrnow)`
 
 
-`## tmr.now()`
-`####Описание`
-`возвращает текущее значение счетчика времени: uint31, в микросекундах`
+**-** [Содержание](#index)`
 
-`####Синтаксис`
+
+## tmr.now()`
+####Описание`
+возвращает текущее значение счетчика времени: uint31, в микросекундах`
+
+####Синтаксис`
 `tmr.now()`
 
-`####Параметры`
+####Параметры`
 `nil`
 
-`####Возвращаемые значения`
-`uint31: значение в микросекундах`
+####Возвращаемые значения`
+uint31: значение в микросекундах`
 
-`####Пример`
+####Пример`
 
-````lua`
-    `-- print current value of counter`
-    `print(tmr.now())`
-`````
+```lua`
+    -- print current value of counter`
+    print(tmr.now())`
+````
 
-`####Смотрите также`
-`**-**   [tmr.delay()](#tmrdelay)`
-
-
-`**-** [Содержание](#index)`
+####Смотрите также`
+**-**   [tmr.delay()](#tmrdelay)`
 
 
-`## tmr.alarm()`
-`####Описание`
-`Задает выполнение функции по расписанию`
+**-** [Содержание](#index)`
 
-`####Синтаксис`
+
+## tmr.alarm()`
+####Описание`
+Задает выполнение функции по расписанию`
+
+####Синтаксис`
 `tmr.alarm(id, interval, repeat, function do())`
 
-`####Параметры`
-`id: 0~6, идентификатор события`
-`Interval: время в микросекундах<br />`
-`repeat: 0 - однократное выполнение, 1 - многократное выполнение<br />`
-`function do(): выполняемая функция`
+####Параметры`
+id: 0~6, идентификатор события`
+Interval: время в микросекундах<br />`
+repeat: 0 - однократное выполнение, 1 - многократное выполнение<br />`
+function do(): выполняемая функция`
 
-`####Возвращаемые значения`
+####Возвращаемые значения`
 `nil`
 
-`####Пример`
+####Пример`
 
-````lua`
-    `-- print "hello world" every 1000ms`
-    `tmr.alarm(0, 1000, 1, function() print("hello world") end )`
-`````
+```lua`
+    -- print "hello world" every 1000ms`
+    tmr.alarm(0, 1000, 1, function() print("hello world") end )`
+````
 
-`####Смотрите также`
-`**-**   [tmr.now()](#tmrnow)`
-
-
-`**-** [Содержание](#index)`
+####Смотрите также`
+**-**   [tmr.now()](#tmrnow)`
 
 
-`## tmr.stop()`
-`####Описание`
+**-** [Содержание](#index)`
 
-`Отмена выполнения функции по расписанию<br />`
 
-`####Синтаксис`
+## tmr.stop()`
+####Описание`
+
+Отмена выполнения функции по расписанию<br />`
+
+####Синтаксис`
 `tmr.stop(id)`
 
-`####Параметры`
-`id: 0~6, идентификатор события`
+####Параметры`
+id: 0~6, идентификатор события`
 
-`####Возвращаемые значения`
+####Возвращаемые значения`
 `nil`
 
-`####Пример`
+####Пример`
 
-````lua`
-    `-- print "hello world" every 1000ms`
-    `tmr.alarm(1, 1000, 1, function() print("hello world") end )`
+```lua`
+    -- print "hello world" every 1000ms`
+    tmr.alarm(1, 1000, 1, function() print("hello world") end )`
 
-    `-- something else`
+    -- something else`
 
-    `-- stop alarm`
-    `tmr.stop(1)`
-`````
+    -- stop alarm`
+    tmr.stop(1)`
+````
 
-`####Смотрите также`
-`**-**   [tmr.now()](#tmrnow)`
-
-
-`**-** [Содержание](#index)`
+####Смотрите также`
+**-**   [tmr.now()](#tmrnow)`
 
 
-`## tmr.wdclr()`
-`####Описание`
-`Сброс системного сторожевого таймера<br />`
+**-** [Содержание](#index)`
 
-`####Синтаксис`
+
+## tmr.wdclr()`
+####Описание`
+Сброс системного сторожевого таймера<br />`
+
+####Синтаксис`
 `tmr.wdclr()`
 
-`####Параметры`
+####Параметры`
 `nil.`
 
-`####Возвращаемые значения`
+####Возвращаемые значения`
 `nil`
 
-`####Пример`
+####Пример`
 
-````lua`
-    `for i=1,10000 do `
-      `print(i)`
-      `tmr.wdclr()   -- should call tmr.wdclr() in a long loop to avoid hardware reset caused by watchdog.`
-    `end `
-`````
+```lua`
+    for i=1,10000 do `
+      print(i)`
+      tmr.wdclr()   -- should call tmr.wdclr() in a long loop to avoid hardware reset caused by watchdog.`
+    end `
+````
 
-`####Смотрите также`
-`**-**   [tmr.delay()](#tmrdelay)`
+####Смотрите также`
+**-**   [tmr.delay()](#tmrdelay)`
 
-`**-** [Содержание](#index)`
+**-** [Содержание](#index)`
 
 
-`## tmr.time()`
-`####Описание`
-`Возвращает значение часов реального времени с момента запуска чипа в секундах, uint31 <br />`
+## tmr.time()`
+####Описание`
+Возвращает значение часов реального времени с момента запуска чипа в секундах, uint31 <br />`
 
-`####Синтаксис`
+####Синтаксис`
 `tmr.time()`
 
-`####Параметры`
+####Параметры`
 `nil.`
 
-`####Возвращаемые значения`
-`number - значение в секундах`
+####Возвращаемые значения`
+number - значение в секундах`
 
-`####Пример`
+####Пример`
 
-`####Смотрите также`
-`**-**   [tmr.now()](#tmrnow)`
+####Смотрите также`
+**-**   [tmr.now()](#tmrnow)`
 
-`**-** [Содержание](#index)`
-
-
-`#GPIO module`
-`##CONSTANT`
-`gpio.OUTPUT, gpio.INPUT, gpio.INT, gpio.HIGH, gpio.LOW`
+**-** [Содержание](#index)`
 
 
-`## gpio.mode()`
-`####Описание`
-`Переключение GPIO на вход/выход, управление внутренним подтягивающим резистором`
+#GPIO module`
+##CONSTANT`
+gpio.OUTPUT, gpio.INPUT, gpio.INT, gpio.HIGH, gpio.LOW`
 
-`####Синтаксис`
+
+## gpio.mode()`
+####Описание`
+Переключение GPIO на вход/выход, управление внутренним подтягивающим резистором`
+
+####Синтаксис`
 `gpio.mode(pin, mode, pullup)`
 
-`####Параметры`
-`pin: 0~12, IO индекс из таблицы в начале этого руководства<br />`
-`mode: gpio.OUTPUT или gpio.INPUT, или gpio.INT(interrupt mode)`
-`pullup: gpio.PULLUP or gpio.FLOAT, default: gpio.FLOAT.`
+####Параметры`
+pin: 0~12, IO индекс из таблицы в начале этого руководства<br />`
+mode: gpio.OUTPUT или gpio.INPUT, или gpio.INT(interrupt mode)`
+pullup: gpio.PULLUP or gpio.FLOAT, default: gpio.FLOAT.`
 
-`####Возвращаемые значения`
+####Возвращаемые значения`
 `nil`
 
-`####Пример`
+####Пример`
 
-````lua`
-    `-- set gpio 0 as output.`
-    `gpio.mode(0, gpio.OUTPUT)`
+```lua`
+    -- set gpio 0 as output.`
+    gpio.mode(0, gpio.OUTPUT)`
 
-`````
+````
 
-`####Смотрите также`
-`**-**   [gpio.read()](#gpioread)`
-
-
-`**-** [Содержание](#index)`
+####Смотрите также`
+**-**   [gpio.read()](#gpioread)`
 
 
-`## gpio.read()`
-`####Описание`
-`Чтение состояния GPIO`
+**-** [Содержание](#index)`
 
-`####Синтаксис`
+
+## gpio.read()`
+####Описание`
+Чтение состояния GPIO`
+
+####Синтаксис`
 `gpio.read(pin)`
 
-`####Параметры`
-`pin: 0~12, IO индекс из таблицы в начале этого руководства`
+####Параметры`
+pin: 0~12, IO индекс из таблицы в начале этого руководства`
 
-`####Возвращаемые значения`
-`number:0 - низкий уровень, 1 - высокий`
+####Возвращаемые значения`
+number:0 - низкий уровень, 1 - высокий`
 
-`####Пример`
+####Пример`
 
-````lua`
-    `-- read value of gpio 0.`
-    `gpio.read(0)`
-`````
+```lua`
+    -- read value of gpio 0.`
+    gpio.read(0)`
+````
 
-`####Смотрите также`
-`**-**   [gpio.mode()](#gpiomode)`
-
-
-`**-** [Содержание](#index)`
+####Смотрите также`
+**-**   [gpio.mode()](#gpiomode)`
 
 
-`## gpio.write()`
-`####Описание`
-`Установка состояния GPIO`
+**-** [Содержание](#index)`
 
-`####Синтаксис`
+
+## gpio.write()`
+####Описание`
+Установка состояния GPIO`
+
+####Синтаксис`
 `gpio.write(pin)`
 
-`####Параметры`
-`pin: 0~12, IO индекс из таблицы в начале этого руководства<br />`
-`level: gpio.HIGH or gpio.LOW`
+####Параметры`
+pin: 0~12, IO индекс из таблицы в начале этого руководства<br />`
+level: gpio.HIGH or gpio.LOW`
 
-`####Возвращаемые значения`
+####Возвращаемые значения`
 `nil`
 
-`####Пример`
+####Пример`
 
-````lua`
-    `-- set pin index 1 to GPIO mode, and set the pin to high.`
-    `pin=1`
-    `gpio.mode(pin, gpio.OUTPUT)`
-    `gpio.write(pin, gpio.HIGH)`
-`````
+```lua`
+    -- set pin index 1 to GPIO mode, and set the pin to high.`
+    pin=1`
+    gpio.mode(pin, gpio.OUTPUT)`
+    gpio.write(pin, gpio.HIGH)`
+````
 
-`####Смотрите также`
-`**-**   [gpio.mode()](#gpiomode)<br />`
-`**-**   [gpio.read()](#gpioread)`
-
-
-`**-** [Содержание](#index)`
+####Смотрите также`
+**-**   [gpio.mode()](#gpiomode)<br />`
+**-**   [gpio.read()](#gpioread)`
 
 
-`## gpio.trig()`
-`####Описание`
-`Назначение функции, выполняемой при изменении состояния GPIO`
+**-** [Содержание](#index)`
 
-`####Синтаксис`
+
+## gpio.trig()`
+####Описание`
+Назначение функции, выполняемой при изменении состояния GPIO`
+
+####Синтаксис`
 `gpio.trig(pin, type, function(level))`
 
-`####Параметры`
-`pin: **1~12**, IO индекс из таблицы в начале этого руководства, пин D0 не поддерживает прерывания<br />`
-`type: "up", "down", "both", "low", "high", соответственно передний фронт, задний фронт, оба, низкий уровень, высокий уровень<br />`
-`function(level): вызываемой функции передается состояние GPIO как параметр.`
+####Параметры`
+pin: **1~12**, IO индекс из таблицы в начале этого руководства, пин D0 не поддерживает прерывания<br />`
+type: "up", "down", "both", "low", "high", соответственно передний фронт, задний фронт, оба, низкий уровень, высокий уровень<br />`
+function(level): вызываемой функции передается состояние GPIO как параметр.`
 
-`####Возвращаемые значения`
+####Возвращаемые значения`
 `nil`
 
-`####Пример`
+####Пример`
 
-````lua`
-    `-- use pin 0 as the input pulse width counter`
-    `pulse1 = 0`
-    `du = 0`
-    `gpio.mode(1,gpio.INT)`
-    `function pin1cb(level)`
-     `du = tmr.now() – pulse1`
-     `print(du)`
-     `pulse1 = tmr.now()`
-     `if level == 1 then gpio.trig(1, "down") else gpio.trig(1, "up") end`
-    `end`
-    `gpio.trig(1, "down",pin1cb)`
+```lua`
+    -- use pin 0 as the input pulse width counter`
+    pulse1 = 0`
+    du = 0`
+    gpio.mode(1,gpio.INT)`
+    function pin1cb(level)`
+     du = tmr.now() – pulse1`
+     print(du)`
+     pulse1 = tmr.now()`
+     if level == 1 then gpio.trig(1, "down") else gpio.trig(1, "up") end`
+    end`
+    gpio.trig(1, "down",pin1cb)`
 
-`````
+````
 
-`####Смотрите также`
-`**-**   [gpio.mode()](#gpiomode)<br />`
-`**-**   [gpio.write()](#gpiowrite)`
+####Смотрите также`
+**-**   [gpio.mode()](#gpiomode)<br />`
+**-**   [gpio.write()](#gpiowrite)`
 
-`**-** [Содержание](#index)`
-
-
-`#PWM module`
+**-** [Содержание](#index)`
 
 
-`## pwm.setup()`
-`####Описание`
-`Задает ШИМ на GPIO. Только 3 пина могут находится в состоянии ШИМ`
+#PWM module`
 
-`####Синтаксис`
+
+## pwm.setup()`
+####Описание`
+Задает ШИМ на GPIO. Только 3 пина могут находится в состоянии ШИМ`
+
+####Синтаксис`
 `pwm.setup(pin, clock, duty)`
 
-`####Параметры`
-`pin: 1~12, IO индекс из таблицы в начале этого руководства<br />`
-`clock: 1~1000, частота ШИМ<br />`
-`duty: 0~1023, ШИМ коэффициент заполнения, максимально 1023(10бит)`
+####Параметры`
+pin: 1~12, IO индекс из таблицы в начале этого руководства<br />`
+clock: 1~1000, частота ШИМ<br />`
+duty: 0~1023, ШИМ коэффициент заполнения, максимально 1023(10бит)`
 
-`####Возвращаемые значения`
+####Возвращаемые значения`
 `nil`
 
-`####Пример`
+####Пример`
 
-````lua`
-    `-- set pin index 1 as pwm output, frequency is 100Hz, duty cycle is half.`
-    `pwm.setup(1, 100, 512)`
-`````
+```lua`
+    -- set pin index 1 as pwm output, frequency is 100Hz, duty cycle is half.`
+    pwm.setup(1, 100, 512)`
+````
 
-`####Смотрите также`
-`**-**   [pwm.start()](#pwmstart)`
-
-
-`**-** [Содержание](#index)`
+####Смотрите также`
+**-**   [pwm.start()](#pwmstart)`
 
 
-`## pwm.close()`
-`####Описание`
-`Отключение режима ШИМ для GPIO`
+**-** [Содержание](#index)`
 
-`####Синтаксис`
+
+## pwm.close()`
+####Описание`
+Отключение режима ШИМ для GPIO`
+
+####Синтаксис`
 `pwm.close(pin)`
 
-`####Параметры`
-`pin: 1~12, IO индекс из таблицы в начале этого руководства`
+####Параметры`
+pin: 1~12, IO индекс из таблицы в начале этого руководства`
 
-`####Возвращаемые значения`
+####Возвращаемые значения`
 `nil`
 
-`####Пример`
+####Пример`
 
-````lua`
-    `pwm.close(1)`
-`````
+```lua`
+    pwm.close(1)`
+````
 
-`####Смотрите также`
-`**-**   [pwm.start()](#pwmstart)`
-
-
-`**-** [Содержание](#index)`
+####Смотрите также`
+**-**   [pwm.start()](#pwmstart)`
 
 
-`## pwm.start()`
-`####Описание`
-`Включение режима ШИМ для GPIO`
+**-** [Содержание](#index)`
 
-`####Синтаксис`
+
+## pwm.start()`
+####Описание`
+Включение режима ШИМ для GPIO`
+
+####Синтаксис`
 `pwm.start(pin)`
 
-`####Параметры`
-`pin: 1~12, IO индекс из таблицы в начале этого руководства`
+####Параметры`
+pin: 1~12, IO индекс из таблицы в начале этого руководства`
 
-`####Возвращаемые значения`
+####Возвращаемые значения`
 `nil`
 
-`####Пример`
+####Пример`
 
-````lua`
-    `pwm.start(1)`
-`````
+```lua`
+    pwm.start(1)`
+````
 
-`####Смотрите также`
-`**-**   [pwm.stop()](#pwmstop)`
-
-
-`**-** [Содержание](#index)`
+####Смотрите также`
+**-**   [pwm.stop()](#pwmstop)`
 
 
-`## pwm.stop()`
-`####Описание`
-`Приостановка ШИМ для GPIO`
+**-** [Содержание](#index)`
 
-`####Синтаксис`
+
+## pwm.stop()`
+####Описание`
+Приостановка ШИМ для GPIO`
+
+####Синтаксис`
 `pwm.stop(pin)`
 
-`####Параметры`
-`pin: 1~12, IO индекс из таблицы в начале этого руководства`
+####Параметры`
+pin: 1~12, IO индекс из таблицы в начале этого руководства`
 
-`####Возвращаемые значения`
+####Возвращаемые значения`
 `nil`
 
-`####Пример`
+####Пример`
 
-````lua`
-    `pwm.stop(1)`
-`````
+```lua`
+    pwm.stop(1)`
+````
 
-`####Смотрите также`
-`**-**   [pwm.start()](#pwmstart)`
-
-
-`**-** [Содержание](#index)`
+####Смотрите также`
+**-**   [pwm.start()](#pwmstart)`
 
 
-`## pwm.setclock()`
-`####Описание`
+**-** [Содержание](#index)`
 
-`Задание частоты ШИМ<br />`
-`**-Примечание:** Доступна только одна частота для чипа, при изменении на одном из пинов происходит синхронное изменение и на остальных`
 
-`####Синтаксис`
+## pwm.setclock()`
+####Описание`
+
+Задание частоты ШИМ<br />`
+**-Примечание:** Доступна только одна частота для чипа, при изменении на одном из пинов происходит синхронное изменение и на остальных`
+
+####Синтаксис`
 `pwm.setclock(pin, clock)`
 
-`####Параметры`
-`pin: 1~12, IO индекс из таблицы в начале этого руководства<br />`
-`clock: 1~1000, частота ШИМ`
+####Параметры`
+pin: 1~12, IO индекс из таблицы в начале этого руководства<br />`
+clock: 1~1000, частота ШИМ`
 
-`####Возвращаемые значения`
+####Возвращаемые значения`
 `nil`
 
-`####Пример`
+####Пример`
 
-````lua`
-    `pwm.setclock(1, 100)`
-`````
+```lua`
+    pwm.setclock(1, 100)`
+````
 
-`####Смотрите также`
-`**-**   [pwm.getclock()](#pwmgetclock)`
-
-
-`**-** [Содержание](#index)`
+####Смотрите также`
+**-**   [pwm.getclock()](#pwmgetclock)`
 
 
-`## pwm.getclock()`
-`####Описание`
-`Получение текущей частоты ШИМ`
+**-** [Содержание](#index)`
 
-`####Синтаксис`
+
+## pwm.getclock()`
+####Описание`
+Получение текущей частоты ШИМ`
+
+####Синтаксис`
 `pwm.getclock(pin)`
 
-`####Параметры`
-`pin: 1~12, IO индекс из таблицы в начале этого руководства`
+####Параметры`
+pin: 1~12, IO индекс из таблицы в начале этого руководства`
 
-`####Возвращаемые значения`
-`number: частота ШИМ`
+####Возвращаемые значения`
+number: частота ШИМ`
 
-`####Пример`
+####Пример`
 
-````lua`
-    `print(pwm.getclock(1))`
-`````
+```lua`
+    print(pwm.getclock(1))`
+````
 
-`####Смотрите также`
-`**-**   [pwm.setclock()](#pwmsetclock)`
-
-
-`**-** [Содержание](#index)`
+####Смотрите также`
+**-**   [pwm.setclock()](#pwmsetclock)`
 
 
-`## pwm.setduty()`
-`####Описание`
-`Установка ШИМ коэффициента заполнения (duty cycle) для GPIO`
+**-** [Содержание](#index)`
 
-`####Синтаксис`
+
+## pwm.setduty()`
+####Описание`
+Установка ШИМ коэффициента заполнения (duty cycle) для GPIO`
+
+####Синтаксис`
 `pwm.setduty(pin, duty)`
 
-`####Параметры`
-`pin: 1~12, IO индекс из таблицы в начале этого руководства<br />`
-`duty: 0~1023, ШИМ коэффициента заполнения (duty cycle), максимально 1023(10bit).`
+####Параметры`
+pin: 1~12, IO индекс из таблицы в начале этого руководства<br />`
+duty: 0~1023, ШИМ коэффициента заполнения (duty cycle), максимально 1023(10bit).`
 
-`####Возвращаемые значения`
+####Возвращаемые значения`
 `nil`
 
-`####Пример`
+####Пример`
 
-````lua`
-    `pwm.setduty(1, 512)`
-`````
+```lua`
+    pwm.setduty(1, 512)`
+````
 
-`####Смотрите также`
-`**-**   [pwm.getduty()](#pwmgetduty)`
-
-
-`**-** [Содержание](#index)`
+####Смотрите также`
+**-**   [pwm.getduty()](#pwmgetduty)`
 
 
-`## pwm.getduty()`
-`####Описание`
-`Получение ШИМ коэффициента заполнения (duty cycle) для GPIO`
+**-** [Содержание](#index)`
 
-`####Синтаксис`
+
+## pwm.getduty()`
+####Описание`
+Получение ШИМ коэффициента заполнения (duty cycle) для GPIO`
+
+####Синтаксис`
 `pwm.getduty(pin)`
 
-`####Параметры`
-`pin: 1~12, IO индекс из таблицы в начале этого руководства`
+####Параметры`
+pin: 1~12, IO индекс из таблицы в начале этого руководства`
 
-`####Возвращаемые значения`
-`number: ШИМ коэффициента заполнения, максимально 1023.`
+####Возвращаемые значения`
+number: ШИМ коэффициента заполнения, максимально 1023.`
 
-`####Пример`
+####Пример`
 
-````lua`
-    `-- D1 is connected to green led`
-    `-- D2 is connected to blue led`
-    `-- D3 is connected to red led`
-    `pwm.setup(1,500,512)`
-    `pwm.setup(2,500,512)`
-    `pwm.setup(3,500,512)`
-    `pwm.start(1)`
-    `pwm.start(2)`
-    `pwm.start(3)`
-    `function led(r,g,b)`
-      `pwm.setduty(1,g)`
-      `pwm.setduty(2,b)`
-      `pwm.setduty(3,r)`
-    `end`
-    `led(512,0,0) --  set led to red`
-    `led(0,0,512) -- set led to blue.`
+```lua`
+    -- D1 is connected to green led`
+    -- D2 is connected to blue led`
+    -- D3 is connected to red led`
+    pwm.setup(1,500,512)`
+    pwm.setup(2,500,512)`
+    pwm.setup(3,500,512)`
+    pwm.start(1)`
+    pwm.start(2)`
+    pwm.start(3)`
+    function led(r,g,b)`
+      pwm.setduty(1,g)`
+      pwm.setduty(2,b)`
+      pwm.setduty(3,r)`
+    end`
+    led(512,0,0) --  set led to red`
+    led(0,0,512) -- set led to blue.`
 
-`````
+````
 
-`####Смотрите также`
-`**-**   [pwm.setduty()](#pwmsetduty)`
+####Смотрите также`
+**-**   [pwm.setduty()](#pwmsetduty)`
 
-`**-** [Содержание](#index)`
+**-** [Содержание](#index)`
 
 
-`#net`
-`##Константы`
+#net`
+##Константы`
 `net.TCP, net.UDP`
 
 
-`## net.createServer()`
-`####Описание`
-`Запускает TCP сервер`
+## net.createServer()`
+####Описание`
+Запускает TCP сервер`
 
-`####Синтаксис`
+####Синтаксис`
 `net.createServer(type, timeout)`
 
-`####Параметры`
-`type: net.TCP or net.UDP<br />`
-`timeout: для TCP сервера, таймаут 1~28800 сек для отключения неактивных клиентов`
+####Параметры`
+type: net.TCP or net.UDP<br />`
+timeout: для TCP сервера, таймаут 1~28800 сек для отключения неактивных клиентов`
 
-`####Возвращаемые значения`
-`ссылка на net.server sub module`
+####Возвращаемые значения`
+ссылка на net.server sub module`
 
-`####Пример`
+####Пример`
 
-````lua`
-    `net.createServer(net.TCP, 30) -- 30s timeout`
-`````
+```lua`
+    net.createServer(net.TCP, 30) -- 30s timeout`
+````
 
-`####Смотрите также`
-`**-** [net.createConnection()](#netcreateconnection)`
+####Смотрите также`
+**-** [net.createConnection()](#netcreateconnection)`
 
-`**-** [Содержание](#index)`
+**-** [Содержание](#index)`
 
 
-`## net.createConnection()`
-`####Описание`
-`Запускает TCP клиент`
+## net.createConnection()`
+####Описание`
+Запускает TCP клиент`
 
-`####Синтаксис`
+####Синтаксис`
 `net.createConnection(type, secure)`
 
-`####Параметры`
-`type: net.TCP or net.UDP<br />`
-`secure: 1 or 0, 1 для ssl соединения, 0 для обычного`
+####Параметры`
+type: net.TCP or net.UDP<br />`
+secure: 1 or 0, 1 для ssl соединения, 0 для обычного`
 
-`####Возвращаемые значения`
-`ссылка на net.socket sub module`
+####Возвращаемые значения`
+ссылка на net.socket sub module`
 
-`####Пример`
+####Пример`
 
-````lua`
-    `net.createConnection(net.UDP, 0)`
-`````
+```lua`
+    net.createConnection(net.UDP, 0)`
+````
 
-`####Смотрите также`
-`**-** [net.createServer()](#netcreateserver)`
+####Смотрите также`
+**-** [net.createServer()](#netcreateserver)`
 
-`**-** [Содержание](#index)`
-
-
-`#net.server module`
+**-** [Содержание](#index)`
 
 
-`## net.server:listen()`
-`####Описание`
-`Задает порт и адрес для входящих подключений на TCP сервере`
+#net.server module`
 
-`####Синтаксис`
+
+## net.server:listen()`
+####Описание`
+Задает порт и адрес для входящих подключений на TCP сервере`
+
+####Синтаксис`
 `net.server.listen(port,[ip],function(net.socket))`
 
-`####Параметры`
-`port: порт<br />`
-`ip:ip адрес, как строка (необязательный параметр)<br />`
-`function(net.socket): функция, получающая как параметр сокет при успешном соединении`
+####Параметры`
+port: порт<br />`
+ip:ip адрес, как строка (необязательный параметр)<br />`
+function(net.socket): функция, получающая как параметр сокет при успешном соединении`
 
-`####Возвращаемые значения`
+####Возвращаемые значения`
 `nil`
 
-`####Пример`
+####Пример`
 
-````lua`
-    `-- create a server`
-    `sv=net.createServer(net.TCP, 30)    -- 30s time out for a inactive client`
-    `-- server listen on 80, if data received, print data to console, and send "hello world" to remote.`
-    `sv:listen(80,function(c)`
-      `c:on("receive", function(c, pl) print(pl) end)`
-      `c:send("hello world")`
-      `end)`
-`````
+```lua`
+    -- create a server`
+    sv=net.createServer(net.TCP, 30)    -- 30s time out for a inactive client`
+    -- server listen on 80, if data received, print data to console, and send "hello world" to remote.`
+    sv:listen(80,function(c)`
+      c:on("receive", function(c, pl) print(pl) end)`
+      c:send("hello world")`
+      end)`
+````
 
-`####Смотрите также`
-`**-**   [net.createServer()](#netcreateserver)`
-
-
-`**-** [Содержание](#index)`
+####Смотрите также`
+**-**   [net.createServer()](#netcreateserver)`
 
 
-`## net.server:close()`
-`####Описание`
-`Остановка TCP сервера`
+**-** [Содержание](#index)`
 
-`####Синтаксис`
+
+## net.server:close()`
+####Описание`
+Остановка TCP сервера`
+
+####Синтаксис`
 `net.server.close()`
 
-`####Параметры`
+####Параметры`
 `nil`
 
-`####Возвращаемые значения`
+####Возвращаемые значения`
 `nil`
 
-`####Пример`
+####Пример`
 
-````lua`
-    `-- create a server`
-    `sv=net.createServer(net.TCP, 30)`
-    `-- close server`
-    `sv:close()`
-`````
+```lua`
+    -- create a server`
+    sv=net.createServer(net.TCP, 30)`
+    -- close server`
+    sv:close()`
+````
 
-`####Смотрите также`
-`**-**   [net.createServer()](#netcreateserver)`
+####Смотрите также`
+**-**   [net.createServer()](#netcreateserver)`
 
-`**-** [Содержание](#index)`
+**-** [Содержание](#index)`
 
 
-`#net.socket module`
-`## net.socket:connect()`
-`####Описание`
-`Установка соединения с удаленным хостом`
+#net.socket module`
+## net.socket:connect()`
+####Описание`
+Установка соединения с удаленным хостом`
 
-`####Синтаксис`
+####Синтаксис`
 `connect(port, ip/domain)`
 
-`####Параметры`
-`port: номер порта<br />`
-`ip: ip адрес или доменное имя удаленного хоста`
+####Параметры`
+port: номер порта<br />`
+ip: ip адрес или доменное имя удаленного хоста`
 
-`####Возвращаемые значения`
-
+####Возвращаемые значения`
 `nil`
 
-`####Смотрите также`
+####Смотрите также`
 
-`**-** [net.socket:on()](#netsocketon)`
-`**-** [Содержание](#index)`
+**-** [net.socket:on()](#netsocketon)`
+**-** [Содержание](#index)`
 
-`## net.socket:send()`
-`####Описание`
+## net.socket:send()`
+####Описание`
+Отправка данных в сокет удаленному хосту`
 
-`Отправка данных в сокет удаленному хосту`
-
-`####Синтаксис`
-
+####Синтаксис`
 `send(string, function(sent))`
 
-`####Параметры`
+####Параметры`
+string: данные для отправки<br />`
+function(sent): вызываемая функция `
 
-`string: данные для отправки<br />`
-`function(sent): вызываемая функция `
+####Возвращаемые значения`
+`nil``
 
-`####Возвращаемые значения`
+####Пример`
+```lua`
+   srv = net.createServer(net.TCP)`
 
-``nil``
+   function receiver(sck, data)`
+     local response = {}`
 
-`####Пример`
+     -- если вы отправляете HTML-код по HTTP, вам понадобится нечто подобное `
+     -- local response = {"HTTP/1.0 200 OK\r\nServer: NodeMCU on ESP8266\r\nContent-Type: text/html\r\n\r\n"}`
 
-````lua`
-   `srv = net.createServer(net.TCP)`
+     response[#response + 1] = "lots of data"`
+     response[#response + 1] = "even more data"`
+     response[#response + 1] = "e.g. content read from a file"`
 
-   `function receiver(sck, data)`
-     `local response = {}`
+     -- отправляет и удаляет первый элемент из таблицы ответов`
+     local function send(localSocket)`
+        if #response > 0 then`
+           localSocket:send(table.remove(response, 1))`
+        else`
+           localSocket:close()`
+           response = nil`
+        end`
+     end`
 
-     `-- если вы отправляете HTML-код по HTTP, вам понадобится нечто подобное `
-     `-- local response = {"HTTP/1.0 200 OK\r\nServer: NodeMCU on ESP8266\r\nContent-Type: text/html\r\n\r\n"}`
+     -- снова вызывает функцию send () после отправки первого фрагмента данных`
+     sck:on("sent", send)`
 
-     `response[#response + 1] = "lots of data"`
-     `response[#response + 1] = "even more data"`
-     `response[#response + 1] = "e.g. content read from a file"`
+     send(sck)`
+   end`
 
-     `-- отправляет и удаляет первый элемент из таблицы ответов`
-     `local function send(localSocket)`
-        `if #response > 0 then`
-           `localSocket:send(table.remove(response, 1))`
-        `else`
-           `localSocket:close()`
-           `response = nil`
-        `end`
-     `end`
+   srv:listen(80, function(conn)`
+     conn:on("receive", receiver)`
+   end)`
+````
 
-     `-- снова вызывает функцию send () после отправки первого фрагмента данных`
-     `sck:on("sent", send)`
-
-     `send(sck)`
-   `end`
-
-   `srv:listen(80, function(conn)`
-     `conn:on("receive", receiver)`
-   `end)`
-`````
-
-`####Смотрите также`
-`**-**   [net.socket:on()](#netsocketon)`
+####Смотрите также`
+**-**   [net.socket:on()](#netsocketon)`
 
 
-`**-** [Содержание](#index)`
+**-** [Содержание](#index)`
 
 
-`<a id="nk_on"></a>`
+<a id="nk_on"></a>`
 
 
-`## net.socket:on()`
-`####Описание`
-`Назначение функции для выполнения по событию`
+## net.socket:on()`
+####Описание`
+Назначение функции для выполнения по событию`
 
-`####Синтаксис`
+####Синтаксис`
 `on(event, function cb())`
 
-`####Параметры`
-``event`: событие, одно из: "connection", "reconnection", "disconnection", "receive", "sent"<br />`
-``function cb(net.socket, [string])`: функция, первый параметр - сокет<br />`
-`Если событие "receive",  вторым параметром функция получает строку данных, полученных через сокет`
+####Параметры`
+`event`: событие, одно из: "connection", "reconnection", "disconnection", "receive", "sent"<br />
+function cb(net.socket, [string])`: функция, первый параметр - сокет<br />
+Если событие "receive",  вторым параметром функция получает строку данных, полученных через сокет
 
-`####Возвращаемые значения`
-``nil``
+####Возвращаемые значения`
+`nil``
 
-`####Пример`
+####Пример`
 
-````lua`
-    `sk=net.createConnection(net.TCP, 0)`
-    `sk:on("receive", function(sck, c) print(c) end )`
-    `sk:connect(80,"192.168.0.66")`
-    `sk:send("GET / HTTP/1.1\r\nHost: 192.168.0.66\r\nConnection: keep-alive\r\nAccept: */*\r\n\r\n")`
-`````
+```lua`
+    sk=net.createConnection(net.TCP, 0)`
+    sk:on("receive", function(sck, c) print(c) end )`
+    sk:connect(80,"192.168.0.66")`
+    sk:send("GET / HTTP/1.1\r\nHost: 192.168.0.66\r\nConnection: keep-alive\r\nAccept: */*\r\n\r\n")`
+````
 
-`####Смотрите также`
-`**-**   [net.createServer()](#netcreateserver)`
+####Смотрите также`
+**-**   [net.createServer()](#netcreateserver)`
 
+**-** [Содержание](#index)`
 
-`**-** [Содержание](#index)`
-
-
-`<a id="nk_close"></a>`
+<a id="nk_close"></a>`
 
 
-`## net.socket:close()`
-`####Описание`
-`Закрытие сокета`
+## net.socket:close()`
+####Описание`
+Закрытие сокета`
 
-`####Синтаксис`
+####Синтаксис`
 `close()`
 
-`####Параметры`
+####Параметры`
 `nil`
 
-`####Возвращаемые значения`
+####Возвращаемые значения`
 `nil`
 
-`####Смотрите также`
-`**-**   [net.createServer()](#netcreateserver)`
+####Смотрите также`
+**-**   [net.createServer()](#netcreateserver)`
 
+**-** [Содержание](#index)`
 
-`**-** [Содержание](#index)`
+## net.socket:dns()`
+####Описание`
+Получение IP адреса хоста по доменному имени`
 
-
-`## net.socket:dns()`
-`####Описание`
-`Получение IP адреса хоста по доменному имени`
-
-`####Синтаксис`
+####Синтаксис`
 `dns(domain, function(net.socket, ip))`
 
-`####Параметры`
-`domain: доменное имя, например "www.esp8266.ru"<br />`
-`function (net.socket, ip): вызываемая функция. Первый параметр сокет, второй IP адрес, как строка`
+####Параметры`
+domain: доменное имя, например "www.esp8266.ru"<br />`
+function (net.socket, ip): вызываемая функция. Первый параметр сокет, второй IP адрес, как строка`
 
-`####Возвращаемые значения`
+####Возвращаемые значения`
 `nil`
 
-`####Пример`
+####Пример`
 
-````lua`
-    `sk=net.createConnection(net.TCP, 0)`
-    `sk:dns("www.nodemcu.com",function(conn,ip) print(ip) end)`
-    `sk = nil`
-`````
+```lua`
+    sk=net.createConnection(net.TCP, 0)`
+    sk:dns("www.nodemcu.com",function(conn,ip) print(ip) end)`
+    sk = nil`
+````
 
-`####Смотрите также`
-`**-**   [net.createServer()](#netcreateserver)`
+####Смотрите также`
+**-**   [net.createServer()](#netcreateserver)`
 
-`**-** [Содержание](#index)`
-
-
-`#i2c module`
-`##Константы`
-`i2c.SLOW,  i2c.TRANSMITTER, i2c. RECEIVER.  FAST（400k） в настоящее время не поддерживается`
+**-** [Содержание](#index)`
 
 
-`## i2c.setup()`
-`####Описание`
-`Инициализация i2c.`
+#i2c module`
+##Константы`
+i2c.SLOW,  i2c.TRANSMITTER, i2c. RECEIVER.  FAST（400k） в настоящее время не поддерживается`
 
-`####Синтаксис`
+
+## i2c.setup()`
+####Описание`
+Инициализация i2c.`
+
+####Синтаксис`
 `i2c.setup(id, pinSDA, pinSCL, speed)`
 
-`####Параметры`
-`id = 0<br />`
-`pinSDA: 1~12, IO index<br />`
-`pinSCL: 1~12, IO index<br />`
-`speed:  i2c.SLOW`
+####Параметры`
+id = 0<br />`
+pinSDA: 1~12, IO index<br />`
+pinSCL: 1~12, IO index<br />`
+speed:  i2c.SLOW`
 
-`####Возвращаемые значения`
-`speed: установленная скорость.`
+####Возвращаемые значения`
+speed: установленная скорость.`
 
-`####Смотрите также`
-`**-**   [i2c.read()](#i2cread)`
-
-
-`**-** [Содержание](#index)`
+####Смотрите также`
+**-**   [i2c.read()](#i2cread)`
 
 
-`## i2c.start()`
-`####Описание`
-`Старт i2c `
+**-** [Содержание](#index)`
 
-`####Синтаксис`
+
+## i2c.start()`
+####Описание`
+Старт i2c `
+
+####Синтаксис`
 `i2c.start(id)`
 
-`####Параметры`
+####Параметры`
 `id = 0`
 
-`####Возвращаемые значения`
+####Возвращаемые значения`
 `nil`
 
-`####Смотрите также`
-`**-**   [i2c.read()](#i2cread)`
+####Смотрите также`
+**-**   [i2c.read()](#i2cread)`
 
+**-** [Содержание](#index)`
 
-`**-** [Содержание](#index)`
+## i2c.stop()`
+####Описание`
+Остановка i2c`
 
-
-`## i2c.stop()`
-`####Описание`
-`Остановка i2c`
-
-`####Синтаксис`
+####Синтаксис`
 `i2c.stop(id)`
 
-`####Параметры`
+####Параметры`
 `id = 0`
 
-`####Возвращаемые значения`
+####Возвращаемые значения`
 `nil`
 
-`####Смотрите также`
-`**-**   [i2c.read()](#i2cread)`
+####Смотрите также`
+**-**   [i2c.read()](#i2cread)`
 
 
-`**-** [Содержание](#index)`
+**-** [Содержание](#index)`
 
 
 `## i2c.address()`
