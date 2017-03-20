@@ -339,7 +339,7 @@ number:chip ID
 `node.flashid()`
 
 ####Параметры
--`nil`
+- `nil`
 
 ####Возвращает<br />
 `number:flash ID`
