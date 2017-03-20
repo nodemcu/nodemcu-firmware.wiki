@@ -3333,7 +3333,7 @@ The client adheres to version 3.1.1 of the MQTT protocol, make sure that your br
 mqtt client.
 
 ####Пример
-``lua
+``
 -- init mqtt client with keepalive timer 120sec
 m = mqtt.Client("clientid", 120, "user", "password")
 
@@ -3406,7 +3406,7 @@ Connects to the broker specified by the given host, port, and secure options
 
 ####Параметры<br />
 - host: host domain or ip, string.<br />
-- port: number, broker port.<br />`
+- port: number, broker port.<br />
 - secure: 0 or 1, default 0.<br />
 - function(client): when connected, call this function.
 
