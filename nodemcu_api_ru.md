@@ -3334,7 +3334,7 @@ mqtt client.
 
 ####Пример
 
-``
+```
 -- init mqtt client with keepalive timer 120sec
 m = mqtt.Client("clientid", 120, "user", "password")
 
@@ -3365,7 +3365,7 @@ m:publish("/topic","hello",0,0, function(conn) print("sent") end)
 
 m:close();
 -- you can call m:connect again
-``
+```
 
 ####Смотрите также
 **-**   []()
