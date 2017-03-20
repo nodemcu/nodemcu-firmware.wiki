@@ -1,3669 +1,3669 @@
-# **Описание NodeMCU API** #
-Перевод 4refr0nt [esp8266.ru](http://esp8266.ru)<br />
-[Обсуждение перевода](http://esp8266.ru/forum/threads/russkij-perevod-nodemcu-api.138/)
-###Версия перевода 
-09.03.2015
+`# **Описание NodeMCU API** #`
+`Перевод 4refr0nt [esp8266.ru](http://esp8266.ru)<br />`
+`[Обсуждение перевода](http://esp8266.ru/forum/threads/russkij-perevod-nodemcu-api.138/)`
+`###Версия перевода `
+`09.03.2015`
 
-###TODO
+`###TODO`
 
-Перевод команд onewire, bit и spi<br />
+`Перевод команд onewire, bit и spi<br />`
 
-###NodeMCU version 0.9.5 build 2015-02-13
+`###NodeMCU version 0.9.5 build 2015-02-13`
 
 
-##INDEX
- - [Change Log](https://github.com/nodemcu/nodemcu-firmware/wiki)
- - [New GPIO Map](#new_gpio_map)
- - [Old GPIO Map](#old_gpio_map)
+`##INDEX`
+ `- [Change Log](https://github.com/nodemcu/nodemcu-firmware/wiki)`
+ `- [New GPIO Map](#new_gpio_map)`
+ `- [Old GPIO Map](#old_gpio_map)`
 
-###Команды node
- - [node.restart()](#noderestart)
- - [node.dsleep()](#nodedsleep)
- - [node.info()](#nodeinfo)
- - [node.chipid()](#nodechipid)
- - [node.flashid()](#nodeflashid)
- - [node.heap()](#nodeheap)
- - [node.key()](#nodekey) --deprecated
- - [node.led()](#nodeled) --deprecated
- - [node.input()](#nodeinput)
- - [node.output()](#nodeoutput)
- - [node.readvdd33()](#nodereadvdd33)
- - [node.compile()](#nodecompile)
+`###Команды node`
+ `- [node.restart()](#noderestart)`
+ `- [node.dsleep()](#nodedsleep)`
+ `- [node.info()](#nodeinfo)`
+ `- [node.chipid()](#nodechipid)`
+ `- [node.flashid()](#nodeflashid)`
+ `- [node.heap()](#nodeheap)`
+ `- [node.key()](#nodekey) --deprecated`
+ `- [node.led()](#nodeled) --deprecated`
+ `- [node.input()](#nodeinput)`
+ `- [node.output()](#nodeoutput)`
+ `- [node.readvdd33()](#nodereadvdd33)`
+ `- [node.compile()](#nodecompile)`
 
-###Файловая система
- - [file.remove()](#fileremove)
- - [file.open()](#fileopen)
- - [file.close()](#fileclose)
- - [file.readline()](#filereadline)
- - [file.writeline()](#filewriteline)
- - [file.read()](#fileread)
- - [file.write()](#filewrite)
- - [file.flush()](#fileflush)
- - [file.seek()](#fileseek)
- - [file.list()](#filelist)
- - [file.format()](#fileformat)
- - [file.rename()](#filerename)
+`###Файловая система`
+ `- [file.remove()](#fileremove)`
+ `- [file.open()](#fileopen)`
+ `- [file.close()](#fileclose)`
+ `- [file.readline()](#filereadline)`
+ `- [file.writeline()](#filewriteline)`
+ `- [file.read()](#fileread)`
+ `- [file.write()](#filewrite)`
+ `- [file.flush()](#fileflush)`
+ `- [file.seek()](#fileseek)`
+ `- [file.list()](#filelist)`
+ `- [file.format()](#fileformat)`
+ `- [file.rename()](#filerename)`
 
-###wifi
- - [wifi.setmode(mode)](#wifisetmode)
- - [wifi.getmode(mode)](#wifigetmode)
- - [wifi.startsmart()](#wifistartsmart)
- - [wifi.stopsmart()](#wifistopsmart)
- - [wifi.sleeptype()](#wifisleeptype)
+`###wifi`
+ `- [wifi.setmode(mode)](#wifisetmode)`
+ `- [wifi.getmode(mode)](#wifigetmode)`
+ `- [wifi.startsmart()](#wifistartsmart)`
+ `- [wifi.stopsmart()](#wifistopsmart)`
+ `- [wifi.sleeptype()](#wifisleeptype)`
 
-###wifi.sta клиент
- - [wifi.sta.config()](#wifistaconfig)
- - [wifi.sta.connect()](#wifistaconnect)
- - [wifi.sta.disconnect()](#wifistadisconnect)
- - [wifi.sta.autoconnect()](#wifistaautoconnect)
- - [wifi.sta.getip()](#wifistagetip)
- - [wifi.sta.setip()](#wifistasetip)
- - [wifi.sta.getmac()](#wifistagetmac)
- - [wifi.sta.setmac()](#wifistasetmac)
- - [wifi.sta.getap()](#wifistagetap)
- - [wifi.sta.status()](#wifistastatus)
- - [wifi.sta.getbroadcast()](#wifistagetbroadcast)
+`###wifi.sta клиент`
+ `- [wifi.sta.config()](#wifistaconfig)`
+ `- [wifi.sta.connect()](#wifistaconnect)`
+ `- [wifi.sta.disconnect()](#wifistadisconnect)`
+ `- [wifi.sta.autoconnect()](#wifistaautoconnect)`
+ `- [wifi.sta.getip()](#wifistagetip)`
+ `- [wifi.sta.setip()](#wifistasetip)`
+ `- [wifi.sta.getmac()](#wifistagetmac)`
+ `- [wifi.sta.setmac()](#wifistasetmac)`
+ `- [wifi.sta.getap()](#wifistagetap)`
+ `- [wifi.sta.status()](#wifistastatus)`
+ `- [wifi.sta.getbroadcast()](#wifistagetbroadcast)`
  
-###wifi.ap точка доступа
- - [wifi.ap.config()](#wifiapconfig)
- - [wifi.ap.getip()](#wifiapgetip)
- - [wifi.ap.setip()](#wifiapsetip)
- - [wifi.ap.getmac()](#wifiapgetmac)
- - [wifi.ap.setmac()](#wifiapsetmac)
- - [wifi.ap.getbroadcast()](#wifiapgetbroadcast)
+`###wifi.ap точка доступа`
+ `- [wifi.ap.config()](#wifiapconfig)`
+ `- [wifi.ap.getip()](#wifiapgetip)`
+ `- [wifi.ap.setip()](#wifiapsetip)`
+ `- [wifi.ap.getmac()](#wifiapgetmac)`
+ `- [wifi.ap.setmac()](#wifiapsetmac)`
+ `- [wifi.ap.getbroadcast()](#wifiapgetbroadcast)`
 
-###timer 
- - [tmr.delay()](#tmrdelay)
- - [tmr.now()](#tmrnow)
- - [tmr.alarm()](#tmralarm)
- - [tmr.stop()](#tmrstop)
- - [tmr.wdclr()](#tmrwdclr)
- - [tmr.time()](#tmrtime)
+`###timer `
+ `- [tmr.delay()](#tmrdelay)`
+ `- [tmr.now()](#tmrnow)`
+ `- [tmr.alarm()](#tmralarm)`
+ `- [tmr.stop()](#tmrstop)`
+ `- [tmr.wdclr()](#tmrwdclr)`
+ `- [tmr.time()](#tmrtime)`
 
-###gpio
- - [gpio.mode()](#gpiomode)
- - [gpio.read()](#gpioread)
- - [gpio.write()](#gpiowrite)
- - [gpio.trig()](#gpiotrig)
+`###gpio`
+ `- [gpio.mode()](#gpiomode)`
+ `- [gpio.read()](#gpioread)`
+ `- [gpio.write()](#gpiowrite)`
+ `- [gpio.trig()](#gpiotrig)`
 
-###pwm ШИМ
-- [pwm.setup()](#pwmsetup)
-- [pwm.close()](#pwmclose)
-- [pwm.start()](#pwmstart)
-- [pwm.stop()](#pwmstop)
-- [pwm.setclock()](#pwmsetclock)
-- [pwm.getclock()](#pwmgetclock)
-- [pwm.setduty()](#pwmsetduty)
-- [pwm.getduty()](#pwmgetduty)
+`###pwm ШИМ`
+`- [pwm.setup()](#pwmsetup)`
+`- [pwm.close()](#pwmclose)`
+`- [pwm.start()](#pwmstart)`
+`- [pwm.stop()](#pwmstop)`
+`- [pwm.setclock()](#pwmsetclock)`
+`- [pwm.getclock()](#pwmgetclock)`
+`- [pwm.setduty()](#pwmsetduty)`
+`- [pwm.getduty()](#pwmgetduty)`
 
-###net module
- - [net.createServer()](#netcreateserver)
- - [net.createConnection()](#netcreateconnection)
+`###net module`
+ `- [net.createServer()](#netcreateserver)`
+ `- [net.createConnection()](#netcreateconnection)`
 
-###net.server sub-module
- - [net.server:listen()](#netserverlisten)
- - [net.server:close()](#netserverclose)
+`###net.server sub-module`
+ `- [net.server:listen()](#netserverlisten)`
+ `- [net.server:close()](#netserverclose)`
 
-###net.socket sub-module
- - [net.socket:connect()](#netsocketconnect)
- - [net.socket:send()](#netsocketsend)
- - [net.socket:on()](#netsocketon)
- - [net.socket:close()](#netsocketclose)
- - [net.socket:dns()](#netsocketdns)
+`###net.socket sub-module`
+ `- [net.socket:connect()](#netsocketconnect)`
+ `- [net.socket:send()](#netsocketsend)`
+ `- [net.socket:on()](#netsocketon)`
+ `- [net.socket:close()](#netsocketclose)`
+ `- [net.socket:dns()](#netsocketdns)`
 
-###i2c module
- - [i2c.setup()](#i2csetup)
- - [i2c.start()](#i2cstart)
- - [i2c.stop()](#i2cstop)
- - [i2c.address()](#i2caddress)
- - [i2c.write()](#i2cwrite)
- - [i2c.read()](#i2cread)
+`###i2c module`
+ `- [i2c.setup()](#i2csetup)`
+ `- [i2c.start()](#i2cstart)`
+ `- [i2c.stop()](#i2cstop)`
+ `- [i2c.address()](#i2caddress)`
+ `- [i2c.write()](#i2cwrite)`
+ `- [i2c.read()](#i2cread)`
 
-###adc module
- - [adc.read()](#adcread)
+`###adc module`
+ `- [adc.read()](#adcread)`
 
-###uart module
- - [uart.setup()](#uartsetup)
- - [uart.on()](#uarton)
- - [uart.write()](#uartwrite)
+`###uart module`
+ `- [uart.setup()](#uartsetup)`
+ `- [uart.on()](#uarton)`
+ `- [uart.write()](#uartwrite)`
 
-###1-wire module
- - [ow.setup()](#owsetup)
- - [ow.reset()](#owreset)
- - [ow.skip()](#owskip)
- - [ow.select()](#owselect)
- - [ow.write()](#owwrite)
- - [ow.write_bytes()](#owwritebytes)
- - [ow.read()](#owread)
- - [ow.read_bytes()](#owreadbytes)
- - [ow.depower()](#owdepower)
- - [ow.reset_search()](#owresetsearch)
- - [ow.target_search()](#owtargetsearch)
- - [ow.search()](#owsearch)
- - [ow.crc8()](#owcrc8)
- - [ow.check_crc16()](#owcheckcrc16)
- - [ow.crc16()](#owcrc16)
+`###1-wire module`
+ `- [ow.setup()](#owsetup)`
+ `- [ow.reset()](#owreset)`
+ `- [ow.skip()](#owskip)`
+ `- [ow.select()](#owselect)`
+ `- [ow.write()](#owwrite)`
+ `- [ow.write_bytes()](#owwritebytes)`
+ `- [ow.read()](#owread)`
+ `- [ow.read_bytes()](#owreadbytes)`
+ `- [ow.depower()](#owdepower)`
+ `- [ow.reset_search()](#owresetsearch)`
+ `- [ow.target_search()](#owtargetsearch)`
+ `- [ow.search()](#owsearch)`
+ `- [ow.crc8()](#owcrc8)`
+ `- [ow.check_crc16()](#owcheckcrc16)`
+ `- [ow.crc16()](#owcrc16)`
 
-###bit module
- - [bit.bnot()](#bitbnot)
- - [bit.band()](#bitband)
- - [bit.bor()](#bitbor)
- - [bit.bxor()](#bitbxor)
- - [bit.lshift()](#bitlshift)
- - [bit.rshift()](#bitrshift)
- - [bit.arshift()](#bitarshift)
- - [bit.bit()](#bitbit)
- - [bit.set()](#bitset)
- - [bit.clear()](#bitclear)
- - [bit.isset()](#bitisset)
- - [bit.isclear()](#bitisclear)
+`###bit module`
+ `- [bit.bnot()](#bitbnot)`
+ `- [bit.band()](#bitband)`
+ `- [bit.bor()](#bitbor)`
+ `- [bit.bxor()](#bitbxor)`
+ `- [bit.lshift()](#bitlshift)`
+ `- [bit.rshift()](#bitrshift)`
+ `- [bit.arshift()](#bitarshift)`
+ `- [bit.bit()](#bitbit)`
+ `- [bit.set()](#bitset)`
+ `- [bit.clear()](#bitclear)`
+ `- [bit.isset()](#bitisset)`
+ `- [bit.isclear()](#bitisclear)`
 
-###spi module
- - [spi.setup()](#spisetup)
- - [spi.send()](#spisend)
- - [spi.recv()](#spirecv)
+`###spi module`
+ `- [spi.setup()](#spisetup)`
+ `- [spi.send()](#spisend)`
+ `- [spi.recv()](#spirecv)`
 
-###mqtt module
- - [mqtt.Client()](#mqttclient)
+`###mqtt module`
+ `- [mqtt.Client()](#mqttclient)`
 
-###mqtt.client sub-module
- - [mqtt.client:lwt()](#mqttclientlwt)
- - [mqtt.client:connect()](#mqttclientconnect)
- - [mqtt.client:close()](#mqttclientclose)
- - [mqtt.client:publish()](#mqttclientpublish)
- - [mqtt.client:subscribe()](#mqttclientsubscribe)
- - [mqtt.client:on()](#mqttclienton)
+`###mqtt.client sub-module`
+ `- [mqtt.client:lwt()](#mqttclientlwt)`
+ `- [mqtt.client:connect()](#mqttclientconnect)`
+ `- [mqtt.client:close()](#mqttclientclose)`
+ `- [mqtt.client:publish()](#mqttclientpublish)`
+ `- [mqtt.client:subscribe()](#mqttclientsubscribe)`
+ `- [mqtt.client:on()](#mqttclienton)`
 
-**-**[Содержание](#index)
+`**-**[Содержание](#index)`
 
-##Новая таблица GPIO (начиная с версии 20141219 и более поздние)
+`##Новая таблица GPIO (начиная с версии 20141219 и более поздние)`
 
-##new_gpio_map
+`##new_gpio_map`
 
-| IO индекс| ESP8266 пин | IO индекс| ESP8266 пин |
-|---------:|:------------|---------:|:------------|
-|    0 [*] | GPIO16      |        7 | GPIO13      |        
-|        1 | GPIO5       |        8 | GPIO15      |
-|        2 | GPIO4       |        9 | GPIO3       |
-|        3 | GPIO0       |       10 | GPIO1       |
-|        4 | GPIO2       |       11 | GPIO9       |
-|        5 | GPIO14      |       12 | GPIO10      |
-|        6 | GPIO12      |          |             |
+`| IO индекс| ESP8266 пин | IO индекс| ESP8266 пин |`
+`|---------:|:------------|---------:|:------------|`
+`|    0 [*] | GPIO16      |        7 | GPIO13      |        `
+`|        1 | GPIO5       |        8 | GPIO15      |`
+`|        2 | GPIO4       |        9 | GPIO3       |`
+`|        3 | GPIO0       |       10 | GPIO1       |`
+`|        4 | GPIO2       |       11 | GPIO9       |`
+`|        5 | GPIO14      |       12 | GPIO10      |`
+`|        6 | GPIO12      |          |             |`
 
 
-** [*] D0(GPIO16) может быть использован только как gpio чтение/запись. Нет поддержки прерываний. Нет pwm/i2c/ow **
+`** [*] D0(GPIO16) может быть использован только как gpio чтение/запись. Нет поддержки прерываний. Нет pwm/i2c/ow **`
 
-**-**[Содержание](#index)
+`**-**[Содержание](#index)`
 
-##Старая таблица GPIO (до версии 20141212)
+`##Старая таблица GPIO (до версии 20141212)`
 
-##old_gpio_map
-| IO индекс| ESP8266 пин | IO индекс| ESP8266 пин |
-|---------:|:------------|---------:|:------------|
-|        0 | GPIO12      |        6 | GPIO9       |
-|        1 | GPIO13      |        7 | GPIO10      |
-|        2 | GPIO14      |        8 | GPIO0       |
-|        3 | GPIO15      |        9 | GPIO2       |
-|        4 | GPIO3       |       10 | GPIO4       |
-|        5 | GPIO1       |       11 | GPIO5       |
+`##old_gpio_map`
+`| IO индекс| ESP8266 пин | IO индекс| ESP8266 пин |`
+`|---------:|:------------|---------:|:------------|`
+`|        0 | GPIO12      |        6 | GPIO9       |`
+`|        1 | GPIO13      |        7 | GPIO10      |`
+`|        2 | GPIO14      |        8 | GPIO0       |`
+`|        3 | GPIO15      |        9 | GPIO2       |`
+`|        4 | GPIO3       |       10 | GPIO4       |`
+`|        5 | GPIO1       |       11 | GPIO5       |`
   
-**-**[Содержание](#index)
+`**-**[Содержание](#index)`
 
-#Как прошить NodeMCU
-###Адрес
+`#Как прошить NodeMCU`
+`###Адрес`
 
-nodemcu_512k.bin: 0x00000<br />
-Используйте NodeMCU flash tool:<br />
-[nodemcu-flasher](https://github.com/nodemcu/nodemcu-flasher)
-или любую другую программу
+`nodemcu_512k.bin: 0x00000<br />`
+`Используйте NodeMCU flash tool:<br />`
+`[nodemcu-flasher](https://github.com/nodemcu/nodemcu-flasher)`
+`или любую другую программу`
 
-#node
-## node.restart()
-####Описание
-Перезагрузка устройства
+`#node`
+`## node.restart()`
+`####Описание``
+`Перезагрузка устройства`
 
-####Синтакс
-node.restart()
+`####Синтакс`
+`node.restart()`
 
-####Параметры
- - `nil`
+`####Параметры`
+ `- `nil``
 
-####Возвращаемые значения
- - `nil`
+`####Возвращаемые значения`
+ `- `nil``
 
-####Пример
+`####Пример`
    
-```lua
-    node.restart();
-```
+````lua`
+    `node.restart();`
+`````
 
-####Смотри также
- - [Содержание](#index)
+`####Смотри также`
+ `- [Содержание](#index)`
 
 
-## node.dsleep()
-####Описание
-Переход в режим глубокого сна, просыпается по таймауту
+`## node.dsleep()`
+`####Описание`
+`Переход в режим глубокого сна, просыпается по таймауту`
 
-####Синтаксис
-`node.dsleep(us, option)`
+`####Синтаксис`
+``node.dsleep(us, option)``
 
-**Примечание:** Эта функция может быть использована только тогда, когда esp8266 PIN32(RST) и PIN8(XPD_DCDC aka GPIO16) соединены вместе.
+`**Примечание:** Эта функция может быть использована только тогда, когда esp8266 PIN32(RST) и PIN8(XPD_DCDC aka GPIO16) соединены вместе.`
 
-####Параметры
- - `us`: number(Integer) или nil, время в микросекундах. Если us = 0, то засыпает "навсегда". Если us = nil, время сна не будет установлено.
+`####Параметры`
+ `- `us`: number(Integer) или nil, время в микросекундах. Если us = 0, то засыпает "навсегда". Если us = nil, время сна не будет установлено.`
 
- - `option`: number(Integer) or nil. Если option = nil, будет установлено предыдущее значение по умолчанию.
+ `- `option`: number(Integer) or nil. Если option = nil, будет установлено предыдущее значение по умолчанию.`
 
-####Возвращает
-- `nil`
+`####Возвращает`
+`- `nil``
 
-####Пример
+`####Пример`
 
-```lua
-    --do nothing
-    node.dsleep()
-    --sleep μs
-    node.dsleep(1000000)
-    --set sleep option, then sleep μs
-    node.dsleep(1000000, 4)
-    --set sleep option only
-    node.dsleep(nil,4)
-```
+````lua`
+    `--do nothing`
+    `node.dsleep()`
+    `--sleep μs`
+    `node.dsleep(1000000)`
+    `--set sleep option, then sleep μs`
+    `node.dsleep(1000000, 4)`
+    `--set sleep option only`
+    `node.dsleep(nil,4)`
+`````
 
-####Смотри также
-**-** [Содержание](#index)
+`####Смотри также`
+`**-** [Содержание](#index)`
 
 
-## node.info()
-####Описание
-Возвращает версию NodeMCU, chipid, flashid, размер flash, режим flash, скорость flash.
+`## node.info()`
+`####Описание`
+`Возвращает версию NodeMCU, chipid, flashid, размер flash, режим flash, скорость flash.`
 
-####Синтаксис
-`node.info()`
+`####Синтаксис`
+``node.info()``
 
-####Параметры
- - `nil`
+`####Параметры`
+ `- `nil``
 
-####Возвращает
- - `majorVer` (number)
- - `minorVer` (number)
- - `devVer` (number)
- - `chipid` (number)
- - `flashid` (number)
- - `flashsize` (number)
- - `flashmode` (number)
- - `flashspeed` (number)
+`####Возвращает`
+ `- `majorVer` (number)`
+ `- `minorVer` (number)`
+ `- `devVer` (number)`
+ `- `chipid` (number)`
+ `- `flashid` (number)`
+ `- `flashsize` (number)`
+ `- `flashmode` (number)`
+ `- `flashspeed` (number)`
 
-####Пример
+`####Пример`
 
-```lua
-    majorVer, minorVer, devVer, chipid, flashid, flashsize, flashmode, flashspeed = node.info();
-    print("NodeMCU "..majorVer.."."..minorVer.."."..devVer)
-```
+````lua`
+    `majorVer, minorVer, devVer, chipid, flashid, flashsize, flashmode, flashspeed = node.info();`
+    `print("NodeMCU "..majorVer.."."..minorVer.."."..devVer)`
+`````
 
-####Смотри также
-**-** [Содержание](#index)
+`####Смотри также`
+`**-** [Содержание](#index)`
 
 
-## node.chipid()
-####Описание
-Возвращает chip ID
+`## node.chipid()`
+`####Описание`
+`Возвращает chip ID`
 
-####Синтаксис
-node.chipid()
+`####Синтаксис`
+`node.chipid()`
 
-####Параметры
-nil
+`####Параметры`
+`nil`
 
-####Возвращает
-number:chip ID
+`####Возвращает`
+`number:chip ID`
 
-####Пример
+`####Пример`
 
-```lua
-    id = node.chipid();
-```
+````lua`
+    `id = node.chipid();`
+`````
 
-####Смотри также
-**-** [Содержание](#index)
+`####Смотри также`
+`**-** [Содержание](#index)`
 
 
-## node.flashid()
-####Описание
-Возвращает flashid ID
+`## node.flashid()`
+`####Описание`
+`Возвращает flashid ID`
 
-####Синтаксис
-node.flashid()
+`####Синтаксис`
+`node.flashid()`
 
-####Параметры
-nil
+`####Параметры`
+`nil`
 
-####Возвращает
-number:flash ID
+`####Возвращает`
+`number:flash ID`
 
-####Пример
+`####Пример`
 
-```lua
-    flashid = node.flashid();
-```
+````lua`
+    `flashid = node.flashid();`
+`````
 
-####Смотри также
-**-** [Содержание](#index)
+`####Смотри также`
+`**-** [Содержание](#index)`
 
 
-## node.heap()
-####Описание
-Возвращает размер свободной памяти в байтах
+`## node.heap()`
+`####Описание`
+`Возвращает размер свободной памяти в байтах`
 
-####Синтаксис
-node.heap()
+`####Синтаксис`
+`node.heap()`
 
-####Параметры
-nil
+`####Параметры`
+`nil`
 
-####Возвращает
-number: размер свободной памяти в байтах
+`####Возвращает`
+`number: размер свободной памяти в байтах`
 
-####Пример
+`####Пример`
 
-```lua
-    heap_size = node.heap();
-```
+````lua`
+    `heap_size = node.heap();`
+`````
 
-####Смотри также
-**-** [Содержание](#index)
+`####Смотри также`
+`**-** [Содержание](#index)`
 
 
-## node.key()
-####Описание
-Задает функцию, вызываемую при нажатии ключа, ключ подключен к GPIO16.
+`## node.key()`
+`####Описание`
+`Задает функцию, вызываемую при нажатии ключа, ключ подключен к GPIO16.`
 
-####Синтаксис
-node.key(type, function())
+`####Синтаксис`
+`node.key(type, function())`
 
-####Параметры
-type: тип нажатия, строка "long" или "short". long: нажать и удерживать более 3 сек, short: короткое нажатие(менее 3 сек)<br />
-function(): пользовательская функция, которая будет выполнена при нажатии ключа. Если nil, отменяет вызов функции по нажатию.<br />
-Действие по умолчанию: long: изменяет частоту мерцания светодиода,  short: сброс чипа
+`####Параметры`
+`type: тип нажатия, строка "long" или "short". long: нажать и удерживать более 3 сек, short: короткое нажатие(менее 3 сек)<br />`
+`function(): пользовательская функция, которая будет выполнена при нажатии ключа. Если nil, отменяет вызов функции по нажатию.<br />`
+`Действие по умолчанию: long: изменяет частоту мерцания светодиода,  short: сброс чипа`
 
-####Возвращаемые значения
-nil
+`####Возвращаемые значения`
+`nil`
 
-####Пример    
-```lua
-    node.key("long", function() print('hello world') end)
-```
+`####Пример    `
+````lua`
+    `node.key("long", function() print('hello world') end)`
+`````
 
-####Смотрите также
-**-** [node.led](#nodeled)
+`####Смотрите также`
+`**-** [node.led](#nodeled)`
 
-**-** [Содержание](#index)
+`**-** [Содержание](#index)`
 
 
-## node.led()
-####Описание
-Задает время включения/выключения светодиода, подключенного к GPIO16, аналогично node.key()
+`## node.led()`
+`####Описание`
+`Задает время включения/выключения светодиода, подключенного к GPIO16, аналогично node.key()`
 
-####Синтаксис
-node.led(low, high)
+`####Синтаксис`
+`node.led(low, high)`
 
-####Параметры
-Low: время нахождения светодиода в ВЫКЛЮЧЕННОМ состоянии, При low=0 светодио включен всегда. Время задается в миллисекундах, разрешение: 80~100мс<br />
-High: время нахождения светодиода в ВКЛЮЧЕННОМ состоянии. Время задается в миллисекундах, разрешение: 80~100мс
+`####Параметры`
+`Low: время нахождения светодиода в ВЫКЛЮЧЕННОМ состоянии, При low=0 светодио включен всегда. Время задается в миллисекундах, разрешение: 80~100мс<br />`
+`High: время нахождения светодиода в ВКЛЮЧЕННОМ состоянии. Время задается в миллисекундах, разрешение: 80~100мс`
 
-####Возвращаемые значения
-nil
+`####Возвращаемые значения`
+`nil`
 
-####Пример
+`####Пример`
 
-```lua
-    -- светодиод включен постоянно
-    node.led(0);
-```
+````lua`
+    `-- светодиод включен постоянно`
+    `node.led(0);`
+`````
 
-####Смотрите также
-**-** [node.key](#nodekey)
+`####Смотрите также`
+`**-** [node.key](#nodekey)`
 
-**-** [Содержание](#index)
+`**-** [Содержание](#index)`
 
 
-## node.input()
-####Описание
-Принимает строку и передает ее на выполнение в Lua интепретатор.<br />
-Аналогично pcall(loadstring(str)), но поддерживает значения, состоящие из нескольких строк.
+`## node.input()`
+`####Описание`
+`Принимает строку и передает ее на выполнение в Lua интепретатор.<br />`
+`Аналогично pcall(loadstring(str)), но поддерживает значения, состоящие из нескольких строк.`
 
-####Синтаксис
-node.input(str)
+`####Синтаксис`
+`node.input(str)`
 
-####Параметры
-str: Lua порция, чанк (chunk)
+`####Параметры`
+`str: Lua порция, чанк (chunk)`
 
-####Возвращаемые значения
-nil
+`####Возвращаемые значения`
+`nil`
 
-####Пример
+`####Пример`
 
-```lua
-    -- never use node.input() in console. no effect.
-    sk:on("receive", function(conn, payload) node.input(payload) end)
-```
+````lua`
+    `-- never use node.input() in console. no effect.`
+    `sk:on("receive", function(conn, payload) node.input(payload) end)`
+`````
 
-####Смотрите также
-**-**   []()
+`####Смотрите также`
+`**-**   []()`
 
-**-** [Содержание](#index)
+`**-** [Содержание](#index)`
 
 
-## node.output()
-####Описание
-Прямой вывод из lua интерпретатора в функцию
+`## node.output()`
+`####Описание`
+`Прямой вывод из lua интерпретатора в функцию`
 
-####Синтаксис
-node.output(function(str), serial_debug)
+`####Синтаксис`
+`node.output(function(str), serial_debug)`
 
-####Параметры
-function(str): функция, принимающая str (может передать данные в сокет).<br />
-serial_debug: 1 вывод также в последовательный порт. 0: без вывода в последовательный порт
+`####Параметры`
+`function(str): функция, принимающая str (может передать данные в сокет).<br />`
+`serial_debug: 1 вывод также в последовательный порт. 0: без вывода в последовательный порт`
 
-####Возвращаемые значения
-nil
+`####Возвращаемые значения`
+`nil`
 
-####Пример
+`####Пример`
 
-```lua
-    function tonet(str)
-      sk:send(str)
-      -- print(str) WRONG!!! never ever print something in this function
-      -- because this will cause a recursive function call!!!
-    end
-    node.ouput(tonet, 1)  -- serial also get the lua output.
-```
+````lua`
+    `function tonet(str)`
+      `sk:send(str)`
+      `-- print(str) WRONG!!! never ever print something in this function`
+      `-- because this will cause a recursive function call!!!`
+    `end`
+    `node.ouput(tonet, 1)  -- serial also get the lua output.`
+`````
 
-```lua
-    -- a simple telnet server
-    s=net.createServer(net.TCP) 
-    s:listen(2323,function(c) 
-       con_std = c 
-       function s_output(str) 
-          if(con_std~=nil) 
-             then con_std:send(str) 
-          end 
-       end 
-       node.output(s_output, 0)   -- re-direct output to function s_ouput.
-       c:on("receive",function(c,l) 
-          node.input(l)           -- works like pcall(loadstring(l)) but support multiple separate line
-       end) 
-       c:on("disconnection",function(c) 
-          con_std = nil 
-          node.output(nil)        -- un-regist the redirect output function, output goes to serial
-       end) 
-    end)
-```
+````lua`
+    `-- a simple telnet server`
+    `s=net.createServer(net.TCP) `
+    `s:listen(2323,function(c) `
+       `con_std = c `
+       `function s_output(str) `
+          `if(con_std~=nil) `
+             `then con_std:send(str) `
+          `end `
+       `end `
+       `node.output(s_output, 0)   -- re-direct output to function s_ouput.`
+       `c:on("receive",function(c,l) `
+          `node.input(l)           -- works like pcall(loadstring(l)) but support multiple separate line`
+       `end) `
+       `c:on("disconnection",function(c) `
+          `con_std = nil `
+          `node.output(nil)        -- un-regist the redirect output function, output goes to serial`
+       `end) `
+    `end)`
+`````
 
-####Смотрите также
-**-**   []()
+`####Смотрите также`
+`**-**   []()`
 
-**-** [Содержание](#index)
+`**-** [Содержание](#index)`
 
 
-## node.readvdd33()
-####Описание
-Считывает значение напряжения на пине vdd33
+`## node.readvdd33()`
+`####Описание`
+`Считывает значение напряжения на пине vdd33`
 
-####Синтаксис
-node.readvdd33()
+`####Синтаксис`
+`node.readvdd33()`
 
-####Параметры
-нет
-####Возвращаемые значения
-mV
+`####Параметры`
+`нет`
+`####Возвращаемые значения`
+`mV`
 
-####Пример
+`####Пример`
 
-```lua
-    print(node.readvdd33())
-```
-output
->3345
+````lua`
+    `print(node.readvdd33())`
+`````
+`output`
+`>3345`
 
-```lua
-    v = node.readvdd33() / 1000
-    print(v)
-    v=nil
-```
-output
->3.315
+````lua`
+    `v = node.readvdd33() / 1000`
+    `print(v)`
+    `v=nil`
+`````
+`output`
+`>3.315`
 
-####Смотрите также
-**-**   []()
+`####Смотрите также`
+`**-**   []()`
 
-**-** [Содержание](#index)
+`**-** [Содержание](#index)`
 
-## node.compile()
-####Описание
-Компилирует lua текстовый файл в бинарный lua файл и сохраняет его с расширением .lc
+`## node.compile()`
+`####Описание`
+`Компилирует lua текстовый файл в бинарный lua файл и сохраняет его с расширением .lc`
 
-####Синтаксис
-node.compile("file.lua")
+`####Синтаксис`
+`node.compile("file.lua")`
 
-####Параметры
-lua текстовый файл с расширением ".lua"
-####Возвращаемые значения
-nil
+`####Параметры`
+`lua текстовый файл с расширением ".lua"`
+`####Возвращаемые значения`
+`nil`
 
-####Пример
+`####Пример`
 
-```lua
-  file.open("hello.lua","w+")
-  file.writeline([[print("hello nodemcu")]])
-  file.writeline([[print(node.heap())]])
-  file.close()
+````lua`
+  `file.open("hello.lua","w+")`
+  `file.writeline([[print("hello nodemcu")]])`
+  `file.writeline([[print(node.heap())]])`
+  `file.close()`
 
-  node.compile("hello.lua")
-  dofile("hello.lua")
-  dofile("hello.lc")
-```
+  `node.compile("hello.lua")`
+  `dofile("hello.lua")`
+  `dofile("hello.lc")`
+`````
 
-####Смотрите также
-**-**   []()
+`####Смотрите также`
+`**-**   []()`
 
-**-** [Содержание](#index)
+`**-** [Содержание](#index)`
 
 
-#file module
-## file.remove()
-####Описание
-Удаляет файл из файловой системы
+`#file module`
+`## file.remove()`
+`####Описание`
+`Удаляет файл из файловой системы`
 
-####Синтаксис
-file.remove(filename)
+`####Синтаксис`
+`file.remove(filename)`
 
-####Параметры
-filename: имя файла для удаления
+`####Параметры`
+`filename: имя файла для удаления`
 
-####Возвращаемые значения
-nil
+`####Возвращаемые значения`
+`nil`
 
-####Пример
+`####Пример`
 
-```lua
-    -- remove "foo.lua" from file system.
-    file.remove("foo.lua")
-```
+````lua`
+    `-- remove "foo.lua" from file system.`
+    `file.remove("foo.lua")`
+`````
 
-####Смотрите также
-**-**   [file.open()](#file_open)<br />
-**-**   [file.close()](#file_close)
+`####Смотрите также`
+`**-**   [file.open()](#file_open)<br />`
+`**-**   [file.close()](#file_close)`
 
-**-** [Содержание](#index)
+`**-** [Содержание](#index)`
 
 
-## file.open()
-####Описание
-Открывает файл для чтения/записи
+`## file.open()`
+`####Описание`
+`Открывает файл для чтения/записи`
 
-####Синтаксис
-file.open(filename, mode)
+`####Синтаксис`
+`file.open(filename, mode)`
 
-####Параметры
-filename: имя файла, папки/каталоги не поддерживаются<br />
-режим:<br />
-   "r": чтение (по умолчанию)<br />
-   "w": запись<br />
-   "a": добавление<br />
-   "r+": обновление, все предыдущие данные сохраняются<br />
-   "w+": обновление, все предыдущие данные удаляются<br />
-   "a+": добавление c обновлением, предыдущие данные сохраняются, запись доступна только в конец файла
+`####Параметры`
+`filename: имя файла, папки/каталоги не поддерживаются<br />`
+`режим:<br />`
+   `"r": чтение (по умолчанию)<br />`
+   `"w": запись<br />`
+   `"a": добавление<br />`
+   `"r+": обновление, все предыдущие данные сохраняются<br />`
+   `"w+": обновление, все предыдущие данные удаляются<br />`
+   `"a+": добавление c обновлением, предыдущие данные сохраняются, запись доступна только в конец файла`
 
-####Возвращаемые значения
-nil: файл не существует или не может быть открыт
-true: успешное открытие файла
+`####Возвращаемые значения`
+`nil: файл не существует или не может быть открыт`
+`true: успешное открытие файла`
 
-####Пример
+`####Пример`
 
-```lua
-    -- open 'init.lua', print the first line.
-    file.open("init.lua", "r")
-    print(file.readline())
-    file.close()
-```
+````lua`
+    `-- open 'init.lua', print the first line.`
+    `file.open("init.lua", "r")`
+    `print(file.readline())`
+    `file.close()`
+`````
 
-####Смотрите также
-**-**   [file.close()](#file_close)<br />
-**-**   [file.readline()](#file_readline)
+`####Смотрите также`
+`**-**   [file.close()](#file_close)<br />`
+`**-**   [file.readline()](#file_readline)`
 
-**-** [Содержание](#index)
+`**-** [Содержание](#index)`
 
 
-## file.close()
-####Описание
-Закрывает открытый ранее файл
+`## file.close()`
+`####Описание`
+`Закрывает открытый ранее файл`
 
-####Синтаксис
-file.close()
+`####Синтаксис`
+`file.close()`
 
-####Параметры
-nil
+`####Параметры`
+`nil`
 
-####Возвращаемые значения
-nil
+`####Возвращаемые значения`
+`nil`
 
-####Пример
+`####Пример`
 
-```lua
-    -- open 'init.lua', print the first line.
-    file.open("init.lua", "r")
-    print(file.readline())
-    file.close()
-```
+````lua`
+    `-- open 'init.lua', print the first line.`
+    `file.open("init.lua", "r")`
+    `print(file.readline())`
+    `file.close()`
+`````
 
-####Смотрите также
-**-**   [file.open()](#file_open)<br />
-**-**   [file.readline()](#file_readline)
+`####Смотрите также`
+`**-**   [file.open()](#file_open)<br />`
+`**-**   [file.readline()](#file_readline)`
 
-**-** [Содержание](#index)
+`**-** [Содержание](#index)`
 
 
-## file.readline()
-####Описание
-Считывает одну строку из ранее открытого файла
+`## file.readline()`
+`####Описание`
+`Считывает одну строку из ранее открытого файла`
 
-####Синтаксис
-file.readline()
+`####Синтаксис`
+`file.readline()`
 
-####Параметры
-nil
+`####Параметры`
+`nil`
 
-####Возвращаемые значения
-Содержимое файла, строка за строкой, включая символ конца строки EOL('\n')<br />
-Возвращает nil при достижении конца файла (EOF).
+`####Возвращаемые значения`
+`Содержимое файла, строка за строкой, включая символ конца строки EOL('\n')<br />`
+`Возвращает nil при достижении конца файла (EOF).`
 
-####Пример
+`####Пример`
 
-```lua
-    -- print the first line of 'init.lua'
-    file.open("init.lua", "r")
-    print(file.readline())
-    file.close()
-```
+````lua`
+    `-- print the first line of 'init.lua'`
+    `file.open("init.lua", "r")`
+    `print(file.readline())`
+    `file.close()`
+`````
 
-####Смотрите также
-**-**   [file.open()](#file_open)<br />
-**-**   [file.close()](#file_close)
+`####Смотрите также`
+`**-**   [file.open()](#file_open)<br />`
+`**-**   [file.close()](#file_close)`
 
-**-** [Содержание](#index)
+`**-** [Содержание](#index)`
 
 
-## file.writeline()
-####Описание
-Записывает строку в ранее открытый файл добавляя в ее конец символ конца строки '\n'.
+`## file.writeline()`
+`####Описание`
+`Записывает строку в ранее открытый файл добавляя в ее конец символ конца строки '\n'.`
 
-####Синтаксис
-file.writeline(string)
+`####Синтаксис`
+`file.writeline(string)`
 
-####Параметры
-string: строка для записи в файл
+`####Параметры`
+`string: строка для записи в файл`
 
-####Возвращаемые значения
-true: успех
-nil: ошибка
+`####Возвращаемые значения`
+`true: успех`
+`nil: ошибка`
 
-####Пример
+`####Пример`
 
-```lua
-    -- open 'init.lua' in 'a+' mode
-    file.open("init.lua", "a+")
-    -- write 'foo bar' to the end of the file
-    file.writeline('foo bar')
-    file.close()
-```
+````lua`
+    `-- open 'init.lua' in 'a+' mode`
+    `file.open("init.lua", "a+")`
+    `-- write 'foo bar' to the end of the file`
+    `file.writeline('foo bar')`
+    `file.close()`
+`````
 
-####Смотрите также
-**-**   [file.open()](#file_open)<br />
-**-**   [file.write()](#file_write)
+`####Смотрите также`
+`**-**   [file.open()](#file_open)<br />`
+`**-**   [file.write()](#file_write)`
 
-**-** [Содержание](#index)
+`**-** [Содержание](#index)`
 
 
-## file.read()
-####Описание
-Чтение содержимого ранее открытого файла
+`## file.read()`
+`####Описание`
+`Чтение содержимого ранее открытого файла`
 
-####Синтаксис
-file.read()
+`####Синтаксис`
+`file.read()`
 
-####Параметры
-Если параметры не указаны, то возвращает все содержимое файла
-Если указано целое число n, то происходит чтение только n байт из файла, или меньше, если обнаружен конец файла EOF
-Если указана строка "q", то происходит чтение из файла до тех пор, пока не встретится 'q' или обнаружен конец файла EOF
+`####Параметры`
+`Если параметры не указаны, то возвращает все содержимое файла`
+`Если указано целое число n, то происходит чтение только n байт из файла, или меньше, если обнаружен конец файла EOF`
+`Если указана строка "q", то происходит чтение из файла до тех пор, пока не встретится 'q' или обнаружен конец файла EOF`
 
-####Возвращаемые значения
-Содержимое файла в виде строки<br />
-Возвращает nil если обнаружен конец файла EOF
+`####Возвращаемые значения`
+`Содержимое файла в виде строки<br />`
+`Возвращает nil если обнаружен конец файла EOF`
 
-####Пример
+`####Пример`
 
-```lua
-    -- print the first line of 'init.lua'
-    file.open("init.lua", "r")
-    print(file.read('\r'))
-    file.close()
+````lua`
+    `-- print the first line of 'init.lua'`
+    `file.open("init.lua", "r")`
+    `print(file.read('\r'))`
+    `file.close()`
 
-    -- print the first 5 byte of 'init.lua'
-    file.open("init.lua", "r")
-    print(file.read(5))
-    file.close()
-```
+    `-- print the first 5 byte of 'init.lua'`
+    `file.open("init.lua", "r")`
+    `print(file.read(5))`
+    `file.close()`
+`````
 
-####Смотрите также
-**-**   [file.open()](#file_open)<br />
-**-**   [file.close()](#file_close)
+`####Смотрите также`
+`**-**   [file.open()](#file_open)<br />`
+`**-**   [file.close()](#file_close)`
 
-**-** [Содержание](#index)
+`**-** [Содержание](#index)`
 
 
-## file.write()
-####Описание
-Запись в файл
+`## file.write()`
+`####Описание`
+`Запись в файл`
 
-####Синтаксис
-file.write(string)
+`####Синтаксис`
+`file.write(string)`
 
-####Параметры
-string: содержимое для записи в файл
+`####Параметры`
+`string: содержимое для записи в файл`
 
-####Возвращаемые значения
-true: успех
-nil: ошибка
+`####Возвращаемые значения`
+`true: успех`
+`nil: ошибка`
 
-####Пример
+`####Пример`
 
-```lua
-    -- open 'init.lua' in 'a+' mode
-    file.open("init.lua", "a+")
-    -- write 'foo bar' to the end of the file
-    file.write('foo bar')
-    file.close()
-```
+````lua`
+    `-- open 'init.lua' in 'a+' mode`
+    `file.open("init.lua", "a+")`
+    `-- write 'foo bar' to the end of the file`
+    `file.write('foo bar')`
+    `file.close()`
+`````
 
-####Смотрите также
-**-**   [file.open()](#file_open)<br />
-**-**   [file.writeline()](#file_writeline)
+`####Смотрите также`
+`**-**   [file.open()](#file_open)<br />`
+`**-**   [file.writeline()](#file_writeline)`
 
-**-** [Содержание](#index)
+`**-** [Содержание](#index)`
 
 
-## file.flush()
-####Описание
-Сохраняет все данные, записанные в файл
+`## file.flush()`
+`####Описание`
+`Сохраняет все данные, записанные в файл`
 
-####Синтаксис
-file.flush()
+`####Синтаксис`
+`file.flush()`
 
-####Параметры
-nil
+`####Параметры`
+`nil`
 
-####Возвращаемые значения
-nil
+`####Возвращаемые значения`
+`nil`
 
-####Пример
+`####Пример`
 
-```lua
-    -- open 'init.lua' in 'a+' mode
-    file.open("init.lua", "a+")
-    -- write 'foo bar' to the end of the file
-    file.write('foo bar')
-    file.flush()
-    file.close()
-```
+````lua`
+    `-- open 'init.lua' in 'a+' mode`
+    `file.open("init.lua", "a+")`
+    `-- write 'foo bar' to the end of the file`
+    `file.write('foo bar')`
+    `file.flush()`
+    `file.close()`
+`````
 
-####Смотрите также
-**-**   [file.open()](#file_open)<br />
-**-**   [file.writeline()](#file_writeline)
+`####Смотрите также`
+`**-**   [file.open()](#file_open)<br />`
+`**-**   [file.writeline()](#file_writeline)`
 
-**-** [Содержание](#index)
+`**-** [Содержание](#index)`
 
 
-## file.seek()
-####Описание
-Управляет позицией указателя в файле, отсчет идет от начала файла, к позиции со смещением плюс база, задаваемая строкой whence.
+`## file.seek()`
+`####Описание`
+`Управляет позицией указателя в файле, отсчет идет от начала файла, к позиции со смещением плюс база, задаваемая строкой whence.`
 
-####Синтаксис
-file.seek(whence, offset)
+`####Синтаксис`
+`file.seek(whence, offset)`
 
-####Параметры
-whence:<br />
-"set": базовая позиция 0 (начало файла);<br />
-"cur": считать базовой текущую позицию;(по умолчанию)<br />
-"end": базовая позиция конец файла EOF;<br />
-offset: смещение, по умолчанию 0
+`####Параметры`
+`whence:<br />`
+`"set": базовая позиция 0 (начало файла);<br />`
+`"cur": считать базовой текущую позицию;(по умолчанию)<br />`
+`"end": базовая позиция конец файла EOF;<br />`
+`offset: смещение, по умолчанию 0`
 
-####Возвращаемые значения
-успех: возвращает позицию в файле после выполнения операции<br />
-ошибка: возвращает nil
+`####Возвращаемые значения`
+`успех: возвращает позицию в файле после выполнения операции<br />`
+`ошибка: возвращает nil`
 
-####Пример
+`####Пример`
 
-```lua
-    -- open 'init.lua' in 'a+' mode
-    file.open("init.lua", "a+")
-    -- write 'foo bar' to the end of the file
-    file.write('foo bar')
-    file.flush()
-    file.seek("set")
-    print(file.readline())
-    file.close()
-```
+````lua`
+    `-- open 'init.lua' in 'a+' mode`
+    `file.open("init.lua", "a+")`
+    `-- write 'foo bar' to the end of the file`
+    `file.write('foo bar')`
+    `file.flush()`
+    `file.seek("set")`
+    `print(file.readline())`
+    `file.close()`
+`````
 
-####Смотрите также
-**-**   [file.open()](#file_open)<br />
-**-**   [file.writeline()](#file_writeline)
+`####Смотрите также`
+`**-**   [file.open()](#file_open)<br />`
+`**-**   [file.writeline()](#file_writeline)`
 
-**-** [Содержание](#index)
+`**-** [Содержание](#index)`
 
 
-## file.list()
-####Описание
-Список всех файлов
+`## file.list()`
+`####Описание`
+`Список всех файлов`
 
-####Синтаксис
-file.list()
+`####Синтаксис`
+`file.list()`
 
-####Параметры
-nil
+`####Параметры`
+`nil`
 
-####Возвращаемые значения
-таблица lua со структурой {file name: file size}
+`####Возвращаемые значения`
+`таблица lua со структурой {file name: file size}`
 
-####Пример
+`####Пример`
 
-```lua
-    l = file.list();
-    for k,v in pairs(l) do
-      print("name:"..k..", size:"..v)
-    end
-```
+````lua`
+    `l = file.list();`
+    `for k,v in pairs(l) do`
+      `print("name:"..k..", size:"..v)`
+    `end`
+`````
 
-####Смотрите также
-**-**   [file.remove()](#file_remove)
+`####Смотрите также`
+`**-**   [file.remove()](#file_remove)`
 
-**-** [Содержание](#index)
+`**-** [Содержание](#index)`
 
 
-## file.format()
-####Описание
-Форматирование файловой системы
+`## file.format()`
+`####Описание`
+`Форматирование файловой системы`
 
-####Синтаксис
-file.format()
+`####Синтаксис`
+`file.format()`
 
-####Параметры
-nil
+`####Параметры`
+`nil`
 
-####Возвращаемые значения
-nil
+`####Возвращаемые значения`
+`nil`
 
-####Пример
+`####Пример`
 
-```lua
-    file.format()
-```
+````lua`
+    `file.format()`
+`````
 
-####Смотрите также
-**-**   [file.remove()](#file_remove)
+`####Смотрите также`
+`**-**   [file.remove()](#file_remove)`
 
-**-** [Содержание](#index)
+`**-** [Содержание](#index)`
 
-## file.rename()
-####Описание
-Переименование файла. **Примечание:** если файл был открыт ранее, то происходит закрытие файла
+`## file.rename()`
+`####Описание`
+`Переименование файла. **Примечание:** если файл был открыт ранее, то происходит закрытие файла`
 
-####Синтаксис
-file.rename(oldname, newname)
+`####Синтаксис`
+`file.rename(oldname, newname)`
 
-####Параметры
-oldname: старое имя файла, директории/папки/каталоги не поддерживаются<br />
-newname: новое имя файла, директории/папки/каталоги не поддерживаются<br />
+`####Параметры`
+`oldname: старое имя файла, директории/папки/каталоги не поддерживаются<br />`
+`newname: новое имя файла, директории/папки/каталоги не поддерживаются<br />`
 
-####Возвращаемые значения
-false: ошибка
-true: успех
+`####Возвращаемые значения`
+`false: ошибка`
+`true: успех`
 
-####Пример
+`####Пример`
 
-```lua
-    -- rename file 'temp.lua' to 'init.lua'.
-    file.rename("temp.lua","init.lua")
-```
+````lua`
+    `-- rename file 'temp.lua' to 'init.lua'.`
+    `file.rename("temp.lua","init.lua")`
+`````
 
-####Смотрите также
-**-**   [file.close()](#file_close)<br />
+`####Смотрите также`
+`**-**   [file.close()](#file_close)<br />`
 
-**-** [Содержание](#index)
+`**-** [Содержание](#index)`
 
 
-#wifi
-##Константы
-wifi.STATION, wifi.SOFTAP, wifi.STATIONAP
+`#wifi`
+`##Константы`
+`wifi.STATION, wifi.SOFTAP, wifi.STATIONAP`
 
 
-## wifi.setmode()
-####Описание
-Устанавливает режим wifi клиента и/или точки доступа (mode)
+`## wifi.setmode()`
+`####Описание`
+`Устанавливает режим wifi клиента и/или точки доступа (mode)`
 
-####Синтаксис
-wifi.setmode(mode)
+`####Синтаксис`
+`wifi.setmode(mode)`
 
-####Параметры
-mode: одна из констант: wifi.STATION, wifi.SOFTAP or wifi.STATIONAP
+`####Параметры`
+`mode: одна из констант: wifi.STATION, wifi.SOFTAP or wifi.STATIONAP`
 
-####Возвращаемые значения
-Текущий режим после выполнения команды
+`####Возвращаемые значения`
+`Текущий режим после выполнения команды`
 
-####Пример
+`####Пример`
 
-```lua
-    wifi.setmode(wifi.STATION)
-```
+````lua`
+    `wifi.setmode(wifi.STATION)`
+`````
 
-####Смотрите также
-**-**   [wifi.getmode()](#wifi_getmode)
+`####Смотрите также`
+`**-**   [wifi.getmode()](#wifi_getmode)`
 
 
-**-** [Содержание](#index)
+`**-** [Содержание](#index)`
 
 
-## wifi.getmode()
-####Описание
-Позволяет получить текущий режим wifi.
+`## wifi.getmode()`
+`####Описание`
+`Позволяет получить текущий режим wifi.`
 
-####Синтаксис
-wifi.getmode()
+`####Синтаксис`
+`wifi.getmode()`
 
-####Параметры
-nil
+`####Параметры`
+`nil`
 
-####Возвращаемые значения
-wifi режим
+`####Возвращаемые значения`
+`wifi режим`
 
-####Пример
+`####Пример`
 
-```lua
-    print(wifi.getmode())
-```
+````lua`
+    `print(wifi.getmode())`
+`````
 
-####Смотрите также
-**-**   [wifi.setmode()](#wifi_setmode)
+`####Смотрите также`
+`**-**   [wifi.setmode()](#wifi_setmode)`
 
 
-**-** [Содержание](#index)
+`**-** [Содержание](#index)`
 
 
-## wifi.startsmart()
-####Описание
-Запускает процесс автоконфигурации, если успешно, то устанавливает ssid и пароль
+`## wifi.startsmart()`
+`####Описание`
+`Запускает процесс автоконфигурации, если успешно, то устанавливает ssid и пароль`
 
-####Синтаксис
-wifi.startsmart(channel, function succeed_callback())
+`####Синтаксис`
+`wifi.startsmart(channel, function succeed_callback())`
 
-####Параметры
+`####Параметры`
 
-channel: 1~13, стартовый канал для поиска, если nil, то 6 по умолчанию.  20 сек на каждый канал.<br />
-succeed_callback: функция, которая вызывается после успешного выполнения команды и подключения к точке доступа
+`channel: 1~13, стартовый канал для поиска, если nil, то 6 по умолчанию.  20 сек на каждый канал.<br />`
+`succeed_callback: функция, которая вызывается после успешного выполнения команды и подключения к точке доступа`
 
-####Возвращаемые значения
-nil
+`####Возвращаемые значения`
+`nil`
 
-####Пример
+`####Пример`
 
-```lua
-    wifi.startsmart(6, function() end)
-```
+````lua`
+    `wifi.startsmart(6, function() end)`
+`````
 
-####Смотрите также
-**-**   [wifi.stopsmart()](#wifi_stopsmart)
+`####Смотрите также`
+`**-**   [wifi.stopsmart()](#wifi_stopsmart)`
 
 
-**-** [Содержание](#index)
+`**-** [Содержание](#index)`
 
 
-## wifi.stopsmart()
-####Описание
-Остановка процесса автоконфигурации
+`## wifi.stopsmart()`
+`####Описание`
+`Остановка процесса автоконфигурации`
 
-####Синтаксис
-wifi.stopsmart()
+`####Синтаксис`
+`wifi.stopsmart()`
 
-####Параметры
-nil
+`####Параметры`
+`nil`
 
-####Возвращаемые значения
-nil
+`####Возвращаемые значения`
+`nil`
 
-####Пример
+`####Пример`
 
-```lua
-    wifi.stopsmart()
-```
+````lua`
+    `wifi.stopsmart()`
+`````
 
-####Смотрите также
-**-**   [wifi.startsmart()](#wifi_startsmart)
+`####Смотрите также`
+`**-**   [wifi.startsmart()](#wifi_startsmart)`
 
-**-** [Содержание](#index)
+`**-** [Содержание](#index)`
 
 
-## wifi.sleeptype()
-####Описание
-Задает режим сна для wifi модема
+`## wifi.sleeptype()`
+`####Описание`
+`Задает режим сна для wifi модема`
 
-####Синтаксис
-type_actual = wifi.sleeptype(type_need)
+`####Синтаксис`
+`type_actual = wifi.sleeptype(type_need)`
 
-####Параметры
-type_need:<br />
-wifi.NONE_SLEEP, wifi.LIGHT_SLEEP, wifi.MODEM_SLEEP
+`####Параметры`
+`type_need:<br />`
+`wifi.NONE_SLEEP, wifi.LIGHT_SLEEP, wifi.MODEM_SLEEP`
 
-####Возвращаемые значения
-type_actual:<br />
-wifi.NONE_SLEEP, wifi.LIGHT_SLEEP, wifi.MODEM_SLEEP
+`####Возвращаемые значения`
+`type_actual:<br />`
+`wifi.NONE_SLEEP, wifi.LIGHT_SLEEP, wifi.MODEM_SLEEP`
 
-####Пример
+`####Пример`
 
-```lua
-    realtype = wifi.sleeptype(wifi.MODEM_SLEEP)
-```
+````lua`
+    `realtype = wifi.sleeptype(wifi.MODEM_SLEEP)`
+`````
 
-####Смотрите также
-**-**   [node.dsleep()](#node_dsleep)
+`####Смотрите также`
+`**-**   [node.dsleep()](#node_dsleep)`
 
-**-** [Содержание](#index)
+`**-** [Содержание](#index)`
 
 
-#wifi.sta module
+`#wifi.sta module`
 
 
-## wifi.sta.config()
-####Описание
-Задает ssid и пароль роутера, к которому подключаемся в режиме wifi клиента
+`## wifi.sta.config()`
+`####Описание`
+`Задает ssid и пароль роутера, к которому подключаемся в режиме wifi клиента`
 
-####Синтаксис
-wifi.sta.config(ssid, password)
+`####Синтаксис`
+`wifi.sta.config(ssid, password)`
 
-####Параметры
+`####Параметры`
 
-ssid: строка длинной менее 32 байт.<br />
-password: строка длинной менее 64 байт.
+`ssid: строка длинной менее 32 байт.<br />`
+`password: строка длинной менее 64 байт.`
 
-####Возвращаемые значения
-nil
+`####Возвращаемые значения`
+`nil`
 
-####Пример
+`####Пример`
 
-```lua
-    wifi.sta.config("myssid","mypassword")
-```
+````lua`
+    `wifi.sta.config("myssid","mypassword")`
+`````
 
-####Смотрите также
-**-**   [wifi.sta.connect()](#wifi_sta_connect)<br />
-**-**   [wifi.sta.disconnect()](#wifi_sta_disconnect)
+`####Смотрите также`
+`**-**   [wifi.sta.connect()](#wifi_sta_connect)<br />`
+`**-**   [wifi.sta.disconnect()](#wifi_sta_disconnect)`
 
 
-**-** [Содержание](#index)
+`**-** [Содержание](#index)`
 
 
-## wifi.sta.connect()
-####Описание
-Подключается к wifi точке доступа (режим wifi клиента)
+`## wifi.sta.connect()`
+`####Описание`
+`Подключается к wifi точке доступа (режим wifi клиента)`
 
-####Синтаксис
-wifi.sta.connect()
+`####Синтаксис`
+`wifi.sta.connect()`
 
-####Параметры
-nil
+`####Параметры`
+`nil`
 
 
-####Возвращаемые значения
-nil
+`####Возвращаемые значения`
+`nil`
 
-####Пример
+`####Пример`
 
-```lua
-    wifi.sta.connect()
-```
+````lua`
+    `wifi.sta.connect()`
+`````
 
-####Смотрите также
-**-**   [wifi.sta.disconnect()](#wifi_sta_disconnect)<br />
-**-**   [wifi.sta.config()](#wifi_sta_config)
+`####Смотрите также`
+`**-**   [wifi.sta.disconnect()](#wifi_sta_disconnect)<br />`
+`**-**   [wifi.sta.config()](#wifi_sta_config)`
 
 
-**-** [Содержание](#index)
+`**-** [Содержание](#index)`
 
 
-## wifi.sta.disconnect()
-####Описание
-Отключается от wifi точки доступа (режим wifi клиента)
+`## wifi.sta.disconnect()`
+`####Описание`
+`Отключается от wifi точки доступа (режим wifi клиента)`
 
-####Синтаксис
-wifi.sta.disconnect()
+`####Синтаксис`
+`wifi.sta.disconnect()`
 
-####Параметры
-nil
+`####Параметры`
+`nil`
 
 
-####Возвращаемые значения
-nil
+`####Возвращаемые значения`
+`nil`
 
-####Пример
+`####Пример`
 
-```lua
-    wifi.sta.disconnect()
-```
+````lua`
+    `wifi.sta.disconnect()`
+`````
 
-####Смотрите также
-**-**   [wifi.sta.config()](#wifi_sta_config)<br />
-**-**   [wifi.sta.connect()](#wifi_sta_connect)
+`####Смотрите также`
+`**-**   [wifi.sta.config()](#wifi_sta_config)<br />`
+`**-**   [wifi.sta.connect()](#wifi_sta_connect)`
 
 
-**-** [Содержание](#index)
+`**-** [Содержание](#index)`
 
 
-## wifi.sta.autoconnect()
-####Описание
-Задает автоподключение к wifi точке доступа (режим wifi клиента)
-auto connect to AP in station mode.
+`## wifi.sta.autoconnect()`
+`####Описание`
+`Задает автоподключение к wifi точке доступа (режим wifi клиента)`
+`auto connect to AP in station mode.`
 
-####Синтаксис
-wifi.sta.autoconnect(auto)
+`####Синтаксис`
+`wifi.sta.autoconnect(auto)`
 
-####Параметры
-auto: 0 отключить автоподключение. 1 включить автоподключение
+`####Параметры`
+`auto: 0 отключить автоподключение. 1 включить автоподключение`
 
 
-####Возвращаемые значения
-nil
+`####Возвращаемые значения`
+`nil`
 
-####Пример
+`####Пример`
 
-```lua
-    wifi.sta.autoconnect()
-```
+````lua`
+    `wifi.sta.autoconnect()`
+`````
 
-####Смотрите также
-**-**   [wifi.sta.config()](#wifi_sta_config)<br />
-**-**   [wifi.sta.connect()](#wifi_sta_connect)<br />
-**-**   [wifi.sta.disconnect()](#wifi_sta_disconnect)
+`####Смотрите также`
+`**-**   [wifi.sta.config()](#wifi_sta_config)<br />`
+`**-**   [wifi.sta.connect()](#wifi_sta_connect)<br />`
+`**-**   [wifi.sta.disconnect()](#wifi_sta_disconnect)`
 
 
-**-** [Содержание](#index)
+`**-** [Содержание](#index)`
 
 
-## wifi.sta.getip()
-####Описание
-Позволяет получить ip адрес, маску, шлюз по умолчанию (режим wifi клиента)
+`## wifi.sta.getip()`
+`####Описание`
+`Позволяет получить ip адрес, маску, шлюз по умолчанию (режим wifi клиента)`
 
-####Синтаксис
-wifi.sta.getip()
+`####Синтаксис`
+`wifi.sta.getip()`
 
-####Параметры
-nil
+`####Параметры`
+`nil`
 
 
-####Возвращаемые значения
-ip адрес, маска, шлюз (строка, например:"192.168.0.111")<br />
-nil если ip = "0.0.0.0".
+`####Возвращаемые значения`
+`ip адрес, маска, шлюз (строка, например:"192.168.0.111")<br />`
+`nil если ip = "0.0.0.0".`
 
-####Пример
+`####Пример`
 
-```lua
-    -- print current ip, netmask, gateway
-    print(wifi.sta.getip())
-    -- 192.168.0.111  255.255.255.0  192.168.0.1
-    ip = wifi.sta.getip()
-    print(ip)
-    -- 192.168.0.111
-    ip, nm = wifi.sta.getip()
-    print(nm)
-    -- 255.255.255.0
+````lua`
+    `-- print current ip, netmask, gateway`
+    `print(wifi.sta.getip())`
+    `-- 192.168.0.111  255.255.255.0  192.168.0.1`
+    `ip = wifi.sta.getip()`
+    `print(ip)`
+    `-- 192.168.0.111`
+    `ip, nm = wifi.sta.getip()`
+    `print(nm)`
+    `-- 255.255.255.0`
 
-```
+`````
 
-####Смотрите также
-**-**   [wifi.sta.getmac()](#wifi_sta_getmac)
+`####Смотрите также`
+`**-**   [wifi.sta.getmac()](#wifi_sta_getmac)`
 
 
-**-** [Содержание](#index)
+`**-** [Содержание](#index)`
 
 
-## wifi.sta.setip()
-####Описание
-Задает статический ip адрес, маску и шлюз по умолчанию (режим wifi клиента)
+`## wifi.sta.setip()`
+`####Описание`
+`Задает статический ip адрес, маску и шлюз по умолчанию (режим wifi клиента)`
 
-####Синтаксис
-wifi.sta.setip(cfg)
+`####Синтаксис`
+`wifi.sta.setip(cfg)`
 
-####Параметры
-cfg: таблица, содержащая ip, маску и шлюз<br />
-```lua
-{
-  "ip":"192.168.0.111",
-  "netmask":"255.255.255.0",
-  "gateway":"192.168.0.1"
-}
-```
+`####Параметры`
+`cfg: таблица, содержащая ip, маску и шлюз<br />`
+````lua`
+`{`
+  `"ip":"192.168.0.111",`
+  `"netmask":"255.255.255.0",`
+  `"gateway":"192.168.0.1"`
+`}`
+`````
 
-####Возвращаемые значения
-true если успешно<br />
-false если ошибка
+`####Возвращаемые значения`
+`true если успешно<br />`
+`false если ошибка`
 
-####Пример
+`####Пример`
 
-```lua
-  cfg =
-  {
-    "ip":"192.168.0.111",
-    "netmask":"255.255.255.0",
-    "gateway":"192.168.0.1"
-  }
-  wifi.sta.setip(cfg)
+````lua`
+  `cfg =`
+  `{`
+    `"ip":"192.168.0.111",`
+    `"netmask":"255.255.255.0",`
+    `"gateway":"192.168.0.1"`
+  `}`
+  `wifi.sta.setip(cfg)`
 
-```
+`````
 
-####Смотрите также
-**-**   [wifi.sta.setmac()](#wifi_sta_setmac)
+`####Смотрите также`
+`**-**   [wifi.sta.setmac()](#wifi_sta_setmac)`
 
-**-** [Содержание](#index)
+`**-** [Содержание](#index)`
 
 
-## wifi.sta.getmac()
-####Описание
-Позволяет получить MAC адрес (режим wifi клиента)
+`## wifi.sta.getmac()`
+`####Описание`
+`Позволяет получить MAC адрес (режим wifi клиента)`
 
-####Синтаксис
-wifi.sta.getmac()
+`####Синтаксис`
+`wifi.sta.getmac()`
 
-####Параметры
-nil
+`####Параметры`
+`nil`
 
 
-####Возвращаемые значения
-mac адрес как строка, например:"18-33-44-FE-55-BB"
+`####Возвращаемые значения`
+`mac адрес как строка, например:"18-33-44-FE-55-BB"`
 
-####Пример
+`####Пример`
 
-```lua
-    -- print current mac address
-    print(wifi.sta.getmac())
-```
+````lua`
+    `-- print current mac address`
+    `print(wifi.sta.getmac())`
+`````
 
-####Смотрите также
-**-**   [wifi.sta.getip()](#wifi_sta_getip)
+`####Смотрите также`
+`**-**   [wifi.sta.getip()](#wifi_sta_getip)`
 
-**-** [Содержание](#index)
+`**-** [Содержание](#index)`
 
 
-## wifi.sta.setmac()
-####Описание
-Позволяет задать MAC адрес (режим wifi клиента)
+`## wifi.sta.setmac()`
+`####Описание`
+`Позволяет задать MAC адрес (режим wifi клиента)`
 
-####Синтаксис
-wifi.sta.setmac(mac)
+`####Синтаксис`
+`wifi.sta.setmac(mac)`
 
-####Параметры
-mac адрес как строка байт, например:"\024\024\024\024\024\024"
+`####Параметры`
+`mac адрес как строка байт, например:"\024\024\024\024\024\024"`
 
-####Возвращаемые значения
-true успех, false если ошибка
+`####Возвращаемые значения`
+`true успех, false если ошибка`
 
-####Пример
-```lua
-    print(wifi.sta.setmac("\024\024\024\024\024\024"))
-```
+`####Пример`
+````lua`
+    `print(wifi.sta.setmac("\024\024\024\024\024\024"))`
+`````
 
-####Смотрите также
-**-**   [wifi.sta.setip()](#wifi_sta_setip)
+`####Смотрите также`
+`**-**   [wifi.sta.setip()](#wifi_sta_setip)`
 
-**-** [Содержание](#index)
+`**-** [Содержание](#index)`
 
 
-## wifi.sta.getap()
-####Описание
-Сканирует wifi сеть и передает список доступных точек доступа lua таблицей в функцию
+`## wifi.sta.getap()`
+`####Описание`
+`Сканирует wifi сеть и передает список доступных точек доступа lua таблицей в функцию`
 
-####Синтаксис
-wifi.sta.getap(function(table))
+`####Синтаксис`
+`wifi.sta.getap(function(table))`
 
-####Параметры
-function(table): функция, которая вызывается по окончании сканирования сети<br />
-эта функция получает таблицу, с ключевым полем ssid, другие значения: authmode,rssi,bssid,channel
+`####Параметры`
+`function(table): функция, которая вызывается по окончании сканирования сети<br />`
+`эта функция получает таблицу, с ключевым полем ssid, другие значения: authmode,rssi,bssid,channel`
 
 
-####Возвращаемые значения
-nil
+`####Возвращаемые значения`
+`nil`
 
-####Пример
+`####Пример`
 
-```lua
-    -- print ap list
-    function listap(t)
-      for k,v in pairs(t) do
-        print(k.." : "..v)
-      end
-    end
-    wifi.sta.getap(listap)
-```
+````lua`
+    `-- print ap list`
+    `function listap(t)`
+      `for k,v in pairs(t) do`
+        `print(k.." : "..v)`
+      `end`
+    `end`
+    `wifi.sta.getap(listap)`
+`````
 
-####Смотрите также
-**-**   [wifi.sta.getip()](#wifi_sta_getip)
+`####Смотрите также`
+`**-**   [wifi.sta.getip()](#wifi_sta_getip)`
 
-**-** [Содержание](#index)
+`**-** [Содержание](#index)`
 
 
-## wifi.sta.status()
-####Описание
-Позволяет получить текущий статус
+`## wifi.sta.status()`
+`####Описание`
+`Позволяет получить текущий статус`
 
-####Синтаксис
-wifi.sta.status()
+`####Синтаксис`
+`wifi.sta.status()`
 
-####Параметры
-nil
+`####Параметры`
+`nil`
 
-####Возвращаемые значения
-number： 0~5
-0: STATION_IDLE,
-1: STATION_CONNECTING,
-2: STATION_WRONG_PASSWORD,
-3: STATION_NO_AP_FOUND,
-4: STATION_CONNECT_FAIL,
-5: STATION_GOT_IP.
+`####Возвращаемые значения`
+`number： 0~5`
+`0: STATION_IDLE,`
+`1: STATION_CONNECTING,`
+`2: STATION_WRONG_PASSWORD,`
+`3: STATION_NO_AP_FOUND,`
+`4: STATION_CONNECT_FAIL,`
+`5: STATION_GOT_IP.`
 
-####Смотрите также
-**-**   []()
+`####Смотрите также`
+`**-**   []()`
 
-**-** [Содержание](#index)
+`**-** [Содержание](#index)`
 
 
-## wifi.sta.getbroadcast()
-####Описание
-Позволяет получить broadcast адрес подсети
+`## wifi.sta.getbroadcast()`
+`####Описание`
+`Позволяет получить broadcast адрес подсети`
 
-####Синтаксис
-wifi.sta.getbroadcast()
+`####Синтаксис`
+`wifi.sta.getbroadcast()`
 
-####Параметры
-nil
+`####Параметры`
+`nil`
 
 
-####Возвращаемые значения
-getbroadcast address строка, например:"192.168.0.255"<br />
-возвращает nil если ip = "0.0.0.0".
+`####Возвращаемые значения`
+`getbroadcast address строка, например:"192.168.0.255"<br />`
+`возвращает nil если ip = "0.0.0.0".`
 
-####Пример
+`####Пример`
 
-```lua
-    bc = wifi.sta.getbroadcast()
-    print(bc)
-    -- 192.168.0.255
+````lua`
+    `bc = wifi.sta.getbroadcast()`
+    `print(bc)`
+    `-- 192.168.0.255`
 
-```
+`````
 
-####Смотрите также
-**-**   [wifi.sta.getip()](#wifi_sta_getip)
+`####Смотрите также`
+`**-**   [wifi.sta.getip()](#wifi_sta_getip)`
 
 
-**-** [Содержание](#index)
+`**-** [Содержание](#index)`
 
 
-#wifi.ap
+`#wifi.ap`
 
 
-## wifi.ap.config()
-####Описание
-Задает ssid и пароль сети в режиме точки доступа
+`## wifi.ap.config()`
+`####Описание`
+`Задает ssid и пароль сети в режиме точки доступа`
 
-####Синтаксис
-wifi.ap.config(cfg)
+`####Синтаксис`
+`wifi.ap.config(cfg)`
 
-####Параметры
-cfg: lua таблица параметров
+`####Параметры`
+`cfg: lua таблица параметров`
 
-####Пример:
+`####Пример:`
 
-```lua
-     cfg={}
-     cfg.ssid="myssid"
-     cfg.pwd="mypwd"
-     wifi.ap.config(cfg)
-```
+````lua`
+     `cfg={}`
+     `cfg.ssid="myssid"`
+     `cfg.pwd="mypwd"`
+     `wifi.ap.config(cfg)`
+`````
 
-####Возвращаемые значения
-nil
+`####Возвращаемые значения`
+`nil`
 
-####Смотрите также
-**-**    []()
+`####Смотрите также`
+`**-**    []()`
 
-**-** [Содержание](#index)
+`**-** [Содержание](#index)`
 
 
-## wifi.ap.getip()
-####Описание
-Позволяет получить ip адрес, маску и шлюз по умолчанию в режиме точки доступа
+`## wifi.ap.getip()`
+`####Описание`
+`Позволяет получить ip адрес, маску и шлюз по умолчанию в режиме точки доступа`
 
-####Синтаксис
-wifi.ap.getip()
+`####Синтаксис`
+`wifi.ap.getip()`
 
-####Параметры
-nil
+`####Параметры`
+`nil`
 
-####Возвращаемые значения
-ip, netmask, gateway address строка, например:"192.168.0.111"<br />
-возвращает nil если ip = "0.0.0.0".
+`####Возвращаемые значения`
+`ip, netmask, gateway address строка, например:"192.168.0.111"<br />`
+`возвращает nil если ip = "0.0.0.0".`
 
-####Пример
+`####Пример`
 
-```lua
-    -- print current ip, netmask, gateway
-    print(wifi.ap.getip())
-    -- 192.168.4.1  255.255.255.0  192.168.4.1
-    ip = wifi.ap.getip()
-    print(ip)
-    -- 192.168.4.1
-    ip, nm = wifi.ap.getip()
-    print(nm)
-    -- 255.255.255.0
-```
+````lua`
+    `-- print current ip, netmask, gateway`
+    `print(wifi.ap.getip())`
+    `-- 192.168.4.1  255.255.255.0  192.168.4.1`
+    `ip = wifi.ap.getip()`
+    `print(ip)`
+    `-- 192.168.4.1`
+    `ip, nm = wifi.ap.getip()`
+    `print(nm)`
+    `-- 255.255.255.0`
+`````
 
-####Смотрите также
-**-**   [wifi.ap.getmac()](#wifi_ap_getmac)
+`####Смотрите также`
+`**-**   [wifi.ap.getmac()](#wifi_ap_getmac)`
 
 
-**-** [Содержание](#index)
+`**-** [Содержание](#index)`
 
 
-## wifi.ap.setip()
-####Описание
-Устанавливает ip адрес, маску, шлюз по умолчанию для точки доступа
+`## wifi.ap.setip()`
+`####Описание`
+`Устанавливает ip адрес, маску, шлюз по умолчанию для точки доступа`
 
-####Синтаксис
-wifi.ap.setip(cfg)
+`####Синтаксис`
+`wifi.ap.setip(cfg)`
 
-####Параметры
-cfg: lua таблица параметров<br />
-```lua
-{
-  "ip":"192.168.1.1",
-  "netmask":"255.255.255.0",
-  "gateway":"192.168.1.1"
-}
-```
+`####Параметры`
+`cfg: lua таблица параметров<br />`
+````lua`
+`{`
+  `"ip":"192.168.1.1",`
+  `"netmask":"255.255.255.0",`
+  `"gateway":"192.168.1.1"`
+`}`
+`````
 
-####Возвращаемые значения
-true успех, false если ошибка
+`####Возвращаемые значения`
+`true успех, false если ошибка`
 
-####Пример
+`####Пример`
 
-```lua
-  cfg =
-  {
-    "ip":"192.168.1.1",
-    "netmask":"255.255.255.0",
-    "gateway":"192.168.1.1"
-  }
-  wifi.ap.setip(cfg)
+````lua`
+  `cfg =`
+  `{`
+    `"ip":"192.168.1.1",`
+    `"netmask":"255.255.255.0",`
+    `"gateway":"192.168.1.1"`
+  `}`
+  `wifi.ap.setip(cfg)`
 
-```
+`````
 
-####Смотрите также
-**-**   [wifi.ap.setmac()](#wifi_ap_setmac)
+`####Смотрите также`
+`**-**   [wifi.ap.setmac()](#wifi_ap_setmac)`
 
-**-** [Содержание](#index)
+`**-** [Содержание](#index)`
 
 
-## wifi.ap.getmac()
-####Описание
-Позволяет получить MAC адрес в режиме точки доступа
+`## wifi.ap.getmac()`
+`####Описание`
+`Позволяет получить MAC адрес в режиме точки доступа`
 
-####Синтаксис
-wifi.ap.getmac()
+`####Синтаксис`
+`wifi.ap.getmac()`
 
-####Параметры
-nil
+`####Параметры`
+`nil`
 
-####Возвращаемые значения
-mac адрес как строка, например:"1A-33-44-FE-55-BB"
+`####Возвращаемые значения`
+`mac адрес как строка, например:"1A-33-44-FE-55-BB"`
 
-####Пример
+`####Пример`
 
-```lua
-    wifi.ap.getmac()
-```
+````lua`
+    `wifi.ap.getmac()`
+`````
 
-####Смотрите также
-**-**   [wifi.ap.getip()](#wifi_ap_getip)
+`####Смотрите также`
+`**-**   [wifi.ap.getip()](#wifi_ap_getip)`
 
-**-** [Содержание](#index)
+`**-** [Содержание](#index)`
 
 
-## wifi.ap.setmac()
-####Описание
-Позволяет задать MAC адрес в режиме точки доступа
+`## wifi.ap.setmac()`
+`####Описание`
+`Позволяет задать MAC адрес в режиме точки доступа`
 
-####Синтаксис
-wifi.ap.setmac(mac)
+`####Синтаксис`
+`wifi.ap.setmac(mac)`
 
-####Параметры
-mac адрес, строка байт, например:"\024\024\024\024\024\024"
+`####Параметры`
+`mac адрес, строка байт, например:"\024\024\024\024\024\024"`
 
-####Возвращаемые значения
-true если успех, false если ошибка
+`####Возвращаемые значения`
+`true если успех, false если ошибка`
 
-####Пример
-```lua
-    print(wifi.ap.setmac("\024\024\024\024\024\024"))
-```
+`####Пример`
+````lua`
+    `print(wifi.ap.setmac("\024\024\024\024\024\024"))`
+`````
 
-####Смотрите также
-**-**   [wifi.ap.setip()](#wifi_ap_setip)
+`####Смотрите также`
+`**-**   [wifi.ap.setip()](#wifi_ap_setip)`
 
-**-** [Содержание](#index)
+`**-** [Содержание](#index)`
 
 
-## wifi.ap.getbroadcast()
-####Описание
-Позволяет получить broadcast адрес в режиме точки доступа
+`## wifi.ap.getbroadcast()`
+`####Описание`
+`Позволяет получить broadcast адрес в режиме точки доступа`
 
-####Синтаксис
-wifi.ap.getbroadcast()
+`####Синтаксис`
+`wifi.ap.getbroadcast()`
 
-####Параметры
-nil
+`####Параметры`
+`nil`
 
 
-####Возвращаемые значения
-broadcast адрес как строка, например:"192.168.0.255"<br />
-возвращает nil если ip = "0.0.0.0".
+`####Возвращаемые значения`
+`broadcast адрес как строка, например:"192.168.0.255"<br />`
+`возвращает nil если ip = "0.0.0.0".`
 
-####Пример
+`####Пример`
 
-```lua
-    bc = wifi.ap.getbroadcast()
-    print(bc)
-    -- 192.168.0.255
+````lua`
+    `bc = wifi.ap.getbroadcast()`
+    `print(bc)`
+    `-- 192.168.0.255`
 
-```
+`````
 
-####Смотрите также
-**-**   [wifi.ap.getip()](#wifi_ap_getip)
+`####Смотрите также`
+`**-**   [wifi.ap.getip()](#wifi_ap_getip)`
 
 
-**-** [Содержание](#index)
+`**-** [Содержание](#index)`
 
-#timer
+`#timer`
 
 
-## tmr.delay()
-####Описание
-Задержка в микросекундах
+`## tmr.delay()`
+`####Описание`
+`Задержка в микросекундах`
 
-####Синтаксис
-tmr.delay(us)
+`####Синтаксис`
+`tmr.delay(us)`
 
-####Параметры
-us: задержка в микросекундах
+`####Параметры`
+`us: задержка в микросекундах`
 
-####Возвращаемые значения
-nil
+`####Возвращаемые значения`
+`nil`
 
-####Пример
+`####Пример`
 
-```lua
-    -- delay 100us
-    tmr.delay(100)
-```
+````lua`
+    `-- delay 100us`
+    `tmr.delay(100)`
+`````
 
-####Смотрите также
-**-**   [tmr.now()](#tmrnow)
+`####Смотрите также`
+`**-**   [tmr.now()](#tmrnow)`
 
 
-**-** [Содержание](#index)
+`**-** [Содержание](#index)`
 
 
-## tmr.now()
-####Описание
-возвращает текущее значение счетчика времени: uint31, в микросекундах
+`## tmr.now()`
+`####Описание`
+`возвращает текущее значение счетчика времени: uint31, в микросекундах`
 
-####Синтаксис
-tmr.now()
+`####Синтаксис`
+`tmr.now()`
 
-####Параметры
-nil
+`####Параметры`
+`nil`
 
-####Возвращаемые значения
-uint31: значение в микросекундах
+`####Возвращаемые значения`
+`uint31: значение в микросекундах`
 
-####Пример
+`####Пример`
 
-```lua
-    -- print current value of counter
-    print(tmr.now())
-```
+````lua`
+    `-- print current value of counter`
+    `print(tmr.now())`
+`````
 
-####Смотрите также
-**-**   [tmr.delay()](#tmrdelay)
+`####Смотрите также`
+`**-**   [tmr.delay()](#tmrdelay)`
 
 
-**-** [Содержание](#index)
+`**-** [Содержание](#index)`
 
 
-## tmr.alarm()
-####Описание
-Задает выполнение функции по расписанию
+`## tmr.alarm()`
+`####Описание`
+`Задает выполнение функции по расписанию`
 
-####Синтаксис
-tmr.alarm(id, interval, repeat, function do())
+`####Синтаксис`
+`tmr.alarm(id, interval, repeat, function do())`
 
-####Параметры
-id: 0~6, идентификатор события
-Interval: время в микросекундах<br />
-repeat: 0 - однократное выполнение, 1 - многократное выполнение<br />
-function do(): выполняемая функция
+`####Параметры`
+`id: 0~6, идентификатор события`
+`Interval: время в микросекундах<br />`
+`repeat: 0 - однократное выполнение, 1 - многократное выполнение<br />`
+`function do(): выполняемая функция`
 
-####Возвращаемые значения
-nil
+`####Возвращаемые значения`
+`nil`
 
-####Пример
+`####Пример`
 
-```lua
-    -- print "hello world" every 1000ms
-    tmr.alarm(0, 1000, 1, function() print("hello world") end )
-```
+````lua`
+    `-- print "hello world" every 1000ms`
+    `tmr.alarm(0, 1000, 1, function() print("hello world") end )`
+`````
 
-####Смотрите также
-**-**   [tmr.now()](#tmrnow)
+`####Смотрите также`
+`**-**   [tmr.now()](#tmrnow)`
 
 
-**-** [Содержание](#index)
+`**-** [Содержание](#index)`
 
 
-## tmr.stop()
-####Описание
+`## tmr.stop()`
+`####Описание`
 
-Отмена выполнения функции по расписанию<br />
+`Отмена выполнения функции по расписанию<br />`
 
-####Синтаксис
-tmr.stop(id)
+`####Синтаксис`
+`tmr.stop(id)`
 
-####Параметры
-id: 0~6, идентификатор события
+`####Параметры`
+`id: 0~6, идентификатор события`
 
-####Возвращаемые значения
-nil
+`####Возвращаемые значения`
+`nil`
 
-####Пример
+`####Пример`
 
-```lua
-    -- print "hello world" every 1000ms
-    tmr.alarm(1, 1000, 1, function() print("hello world") end )
+````lua`
+    `-- print "hello world" every 1000ms`
+    `tmr.alarm(1, 1000, 1, function() print("hello world") end )`
 
-    -- something else
+    `-- something else`
 
-    -- stop alarm
-    tmr.stop(1)
-```
+    `-- stop alarm`
+    `tmr.stop(1)`
+`````
 
-####Смотрите также
-**-**   [tmr.now()](#tmrnow)
+`####Смотрите также`
+`**-**   [tmr.now()](#tmrnow)`
 
 
-**-** [Содержание](#index)
+`**-** [Содержание](#index)`
 
 
-## tmr.wdclr()
-####Описание
-Сброс системного сторожевого таймера<br />
+`## tmr.wdclr()`
+`####Описание`
+`Сброс системного сторожевого таймера<br />`
 
-####Синтаксис
-tmr.wdclr()
+`####Синтаксис`
+`tmr.wdclr()`
 
-####Параметры
-nil.
+`####Параметры`
+`nil.`
 
-####Возвращаемые значения
-nil
+`####Возвращаемые значения`
+`nil`
 
-####Пример
+`####Пример`
 
-```lua
-    for i=1,10000 do 
-      print(i)
-      tmr.wdclr()   -- should call tmr.wdclr() in a long loop to avoid hardware reset caused by watchdog.
-    end 
-```
+````lua`
+    `for i=1,10000 do `
+      `print(i)`
+      `tmr.wdclr()   -- should call tmr.wdclr() in a long loop to avoid hardware reset caused by watchdog.`
+    `end `
+`````
 
-####Смотрите также
-**-**   [tmr.delay()](#tmrdelay)
+`####Смотрите также`
+`**-**   [tmr.delay()](#tmrdelay)`
 
-**-** [Содержание](#index)
+`**-** [Содержание](#index)`
 
 
-## tmr.time()
-####Описание
-Возвращает значение часов реального времени с момента запуска чипа в секундах, uint31 <br />
+`## tmr.time()`
+`####Описание`
+`Возвращает значение часов реального времени с момента запуска чипа в секундах, uint31 <br />`
 
-####Синтаксис
-tmr.time()
+`####Синтаксис`
+`tmr.time()`
 
-####Параметры
-nil.
+`####Параметры`
+`nil.`
 
-####Возвращаемые значения
-number - значение в секундах
+`####Возвращаемые значения`
+`number - значение в секундах`
 
-####Пример
+`####Пример`
 
-####Смотрите также
-**-**   [tmr.now()](#tmrnow)
+`####Смотрите также`
+`**-**   [tmr.now()](#tmrnow)`
 
-**-** [Содержание](#index)
+`**-** [Содержание](#index)`
 
 
-#GPIO module
-##CONSTANT
-gpio.OUTPUT, gpio.INPUT, gpio.INT, gpio.HIGH, gpio.LOW
+`#GPIO module`
+`##CONSTANT`
+`gpio.OUTPUT, gpio.INPUT, gpio.INT, gpio.HIGH, gpio.LOW`
 
 
-## gpio.mode()
-####Описание
-Переключение GPIO на вход/выход, управление внутренним подтягивающим резистором
+`## gpio.mode()`
+`####Описание`
+`Переключение GPIO на вход/выход, управление внутренним подтягивающим резистором`
 
-####Синтаксис
-gpio.mode(pin, mode, pullup)
+`####Синтаксис`
+`gpio.mode(pin, mode, pullup)`
 
-####Параметры
-pin: 0~12, IO индекс из таблицы в начале этого руководства<br />
-mode: gpio.OUTPUT или gpio.INPUT, или gpio.INT(interrupt mode)
-pullup: gpio.PULLUP or gpio.FLOAT, default: gpio.FLOAT.
+`####Параметры`
+`pin: 0~12, IO индекс из таблицы в начале этого руководства<br />`
+`mode: gpio.OUTPUT или gpio.INPUT, или gpio.INT(interrupt mode)`
+`pullup: gpio.PULLUP or gpio.FLOAT, default: gpio.FLOAT.`
 
-####Возвращаемые значения
-nil
+`####Возвращаемые значения`
+`nil`
 
-####Пример
+`####Пример`
 
-```lua
-    -- set gpio 0 as output.
-    gpio.mode(0, gpio.OUTPUT)
+````lua`
+    `-- set gpio 0 as output.`
+    `gpio.mode(0, gpio.OUTPUT)`
 
-```
+`````
 
-####Смотрите также
-**-**   [gpio.read()](#gpioread)
+`####Смотрите также`
+`**-**   [gpio.read()](#gpioread)`
 
 
-**-** [Содержание](#index)
+`**-** [Содержание](#index)`
 
 
-## gpio.read()
-####Описание
-Чтение состояния GPIO
+`## gpio.read()`
+`####Описание`
+`Чтение состояния GPIO`
 
-####Синтаксис
-gpio.read(pin)
+`####Синтаксис`
+`gpio.read(pin)`
 
-####Параметры
-pin: 0~12, IO индекс из таблицы в начале этого руководства
+`####Параметры`
+`pin: 0~12, IO индекс из таблицы в начале этого руководства`
 
-####Возвращаемые значения
-number:0 - низкий уровень, 1 - высокий
+`####Возвращаемые значения`
+`number:0 - низкий уровень, 1 - высокий`
 
-####Пример
+`####Пример`
 
-```lua
-    -- read value of gpio 0.
-    gpio.read(0)
-```
+````lua`
+    `-- read value of gpio 0.`
+    `gpio.read(0)`
+`````
 
-####Смотрите также
-**-**   [gpio.mode()](#gpiomode)
+`####Смотрите также`
+`**-**   [gpio.mode()](#gpiomode)`
 
 
-**-** [Содержание](#index)
+`**-** [Содержание](#index)`
 
 
-## gpio.write()
-####Описание
-Установка состояния GPIO
+`## gpio.write()`
+`####Описание`
+`Установка состояния GPIO`
 
-####Синтаксис
-gpio.write(pin)
+`####Синтаксис`
+`gpio.write(pin)`
 
-####Параметры
-pin: 0~12, IO индекс из таблицы в начале этого руководства<br />
-level: gpio.HIGH or gpio.LOW
+`####Параметры`
+`pin: 0~12, IO индекс из таблицы в начале этого руководства<br />`
+`level: gpio.HIGH or gpio.LOW`
 
-####Возвращаемые значения
-nil
+`####Возвращаемые значения`
+`nil`
 
-####Пример
+`####Пример`
 
-```lua
-    -- set pin index 1 to GPIO mode, and set the pin to high.
-    pin=1
-    gpio.mode(pin, gpio.OUTPUT)
-    gpio.write(pin, gpio.HIGH)
-```
+````lua`
+    `-- set pin index 1 to GPIO mode, and set the pin to high.`
+    `pin=1`
+    `gpio.mode(pin, gpio.OUTPUT)`
+    `gpio.write(pin, gpio.HIGH)`
+`````
 
-####Смотрите также
-**-**   [gpio.mode()](#gpiomode)<br />
-**-**   [gpio.read()](#gpioread)
+`####Смотрите также`
+`**-**   [gpio.mode()](#gpiomode)<br />`
+`**-**   [gpio.read()](#gpioread)`
 
 
-**-** [Содержание](#index)
+`**-** [Содержание](#index)`
 
 
-## gpio.trig()
-####Описание
-Назначение функции, выполняемой при изменении состояния GPIO
+`## gpio.trig()`
+`####Описание`
+`Назначение функции, выполняемой при изменении состояния GPIO`
 
-####Синтаксис
-gpio.trig(pin, type, function(level))
+`####Синтаксис`
+`gpio.trig(pin, type, function(level))`
 
-####Параметры
-pin: **1~12**, IO индекс из таблицы в начале этого руководства, пин D0 не поддерживает прерывания<br />
-type: "up", "down", "both", "low", "high", соответственно передний фронт, задний фронт, оба, низкий уровень, высокий уровень<br />
-function(level): вызываемой функции передается состояние GPIO как параметр.
+`####Параметры`
+`pin: **1~12**, IO индекс из таблицы в начале этого руководства, пин D0 не поддерживает прерывания<br />`
+`type: "up", "down", "both", "low", "high", соответственно передний фронт, задний фронт, оба, низкий уровень, высокий уровень<br />`
+`function(level): вызываемой функции передается состояние GPIO как параметр.`
 
-####Возвращаемые значения
-nil
+`####Возвращаемые значения`
+`nil`
 
-####Пример
+`####Пример`
 
-```lua
-    -- use pin 0 as the input pulse width counter
-    pulse1 = 0
-    du = 0
-    gpio.mode(1,gpio.INT)
-    function pin1cb(level)
-     du = tmr.now() – pulse1
-     print(du)
-     pulse1 = tmr.now()
-     if level == 1 then gpio.trig(1, "down") else gpio.trig(1, "up") end
-    end
-    gpio.trig(1, "down",pin1cb)
+````lua`
+    `-- use pin 0 as the input pulse width counter`
+    `pulse1 = 0`
+    `du = 0`
+    `gpio.mode(1,gpio.INT)`
+    `function pin1cb(level)`
+     `du = tmr.now() – pulse1`
+     `print(du)`
+     `pulse1 = tmr.now()`
+     `if level == 1 then gpio.trig(1, "down") else gpio.trig(1, "up") end`
+    `end`
+    `gpio.trig(1, "down",pin1cb)`
 
-```
+`````
 
-####Смотрите также
-**-**   [gpio.mode()](#gpiomode)<br />
-**-**   [gpio.write()](#gpiowrite)
+`####Смотрите также`
+`**-**   [gpio.mode()](#gpiomode)<br />`
+`**-**   [gpio.write()](#gpiowrite)`
 
-**-** [Содержание](#index)
+`**-** [Содержание](#index)`
 
 
-#PWM module
+`#PWM module`
 
 
-## pwm.setup()
-####Описание
-Задает ШИМ на GPIO. Только 3 пина могут находится в состоянии ШИМ
+`## pwm.setup()`
+`####Описание`
+`Задает ШИМ на GPIO. Только 3 пина могут находится в состоянии ШИМ`
 
-####Синтаксис
-pwm.setup(pin, clock, duty)
+`####Синтаксис`
+`pwm.setup(pin, clock, duty)`
 
-####Параметры
-pin: 1~12, IO индекс из таблицы в начале этого руководства<br />
-clock: 1~1000, частота ШИМ<br />
-duty: 0~1023, ШИМ коэффициент заполнения, максимально 1023(10бит)
+`####Параметры`
+`pin: 1~12, IO индекс из таблицы в начале этого руководства<br />`
+`clock: 1~1000, частота ШИМ<br />`
+`duty: 0~1023, ШИМ коэффициент заполнения, максимально 1023(10бит)`
 
-####Возвращаемые значения
-nil
+`####Возвращаемые значения`
+`nil`
 
-####Пример
+`####Пример`
 
-```lua
-    -- set pin index 1 as pwm output, frequency is 100Hz, duty cycle is half.
-    pwm.setup(1, 100, 512)
-```
+````lua`
+    `-- set pin index 1 as pwm output, frequency is 100Hz, duty cycle is half.`
+    `pwm.setup(1, 100, 512)`
+`````
 
-####Смотрите также
-**-**   [pwm.start()](#pwmstart)
+`####Смотрите также`
+`**-**   [pwm.start()](#pwmstart)`
 
 
-**-** [Содержание](#index)
+`**-** [Содержание](#index)`
 
 
-## pwm.close()
-####Описание
-Отключение режима ШИМ для GPIO
+`## pwm.close()`
+`####Описание`
+`Отключение режима ШИМ для GPIO`
 
-####Синтаксис
-pwm.close(pin)
+`####Синтаксис`
+`pwm.close(pin)`
 
-####Параметры
-pin: 1~12, IO индекс из таблицы в начале этого руководства
+`####Параметры`
+`pin: 1~12, IO индекс из таблицы в начале этого руководства`
 
-####Возвращаемые значения
-nil
+`####Возвращаемые значения`
+`nil`
 
-####Пример
+`####Пример`
 
-```lua
-    pwm.close(1)
-```
+````lua`
+    `pwm.close(1)`
+`````
 
-####Смотрите также
-**-**   [pwm.start()](#pwmstart)
+`####Смотрите также`
+`**-**   [pwm.start()](#pwmstart)`
 
 
-**-** [Содержание](#index)
+`**-** [Содержание](#index)`
 
 
-## pwm.start()
-####Описание
-Включение режима ШИМ для GPIO
+`## pwm.start()`
+`####Описание`
+`Включение режима ШИМ для GPIO`
 
-####Синтаксис
-pwm.start(pin)
+`####Синтаксис`
+`pwm.start(pin)`
 
-####Параметры
-pin: 1~12, IO индекс из таблицы в начале этого руководства
+`####Параметры`
+`pin: 1~12, IO индекс из таблицы в начале этого руководства`
 
-####Возвращаемые значения
-nil
+`####Возвращаемые значения`
+`nil`
 
-####Пример
+`####Пример`
 
-```lua
-    pwm.start(1)
-```
+````lua`
+    `pwm.start(1)`
+`````
 
-####Смотрите также
-**-**   [pwm.stop()](#pwmstop)
+`####Смотрите также`
+`**-**   [pwm.stop()](#pwmstop)`
 
 
-**-** [Содержание](#index)
+`**-** [Содержание](#index)`
 
 
-## pwm.stop()
-####Описание
-Приостановка ШИМ для GPIO
+`## pwm.stop()`
+`####Описание`
+`Приостановка ШИМ для GPIO`
 
-####Синтаксис
-pwm.stop(pin)
+`####Синтаксис`
+`pwm.stop(pin)`
 
-####Параметры
-pin: 1~12, IO индекс из таблицы в начале этого руководства
+`####Параметры`
+`pin: 1~12, IO индекс из таблицы в начале этого руководства`
 
-####Возвращаемые значения
-nil
+`####Возвращаемые значения`
+`nil`
 
-####Пример
+`####Пример`
 
-```lua
-    pwm.stop(1)
-```
+````lua`
+    `pwm.stop(1)`
+`````
 
-####Смотрите также
-**-**   [pwm.start()](#pwmstart)
+`####Смотрите также`
+`**-**   [pwm.start()](#pwmstart)`
 
 
-**-** [Содержание](#index)
+`**-** [Содержание](#index)`
 
 
-## pwm.setclock()
-####Описание
+`## pwm.setclock()`
+`####Описание`
 
-Задание частоты ШИМ<br />
-**-Примечание:** Доступна только одна частота для чипа, при изменении на одном из пинов происходит синхронное изменение и на остальных
+`Задание частоты ШИМ<br />`
+`**-Примечание:** Доступна только одна частота для чипа, при изменении на одном из пинов происходит синхронное изменение и на остальных`
 
-####Синтаксис
-pwm.setclock(pin, clock)
+`####Синтаксис`
+`pwm.setclock(pin, clock)`
 
-####Параметры
-pin: 1~12, IO индекс из таблицы в начале этого руководства<br />
-clock: 1~1000, частота ШИМ
+`####Параметры`
+`pin: 1~12, IO индекс из таблицы в начале этого руководства<br />`
+`clock: 1~1000, частота ШИМ`
 
-####Возвращаемые значения
-nil
+`####Возвращаемые значения`
+`nil`
 
-####Пример
+`####Пример`
 
-```lua
-    pwm.setclock(1, 100)
-```
+````lua`
+    `pwm.setclock(1, 100)`
+`````
 
-####Смотрите также
-**-**   [pwm.getclock()](#pwmgetclock)
+`####Смотрите также`
+`**-**   [pwm.getclock()](#pwmgetclock)`
 
 
-**-** [Содержание](#index)
+`**-** [Содержание](#index)`
 
 
-## pwm.getclock()
-####Описание
-Получение текущей частоты ШИМ
+`## pwm.getclock()`
+`####Описание`
+`Получение текущей частоты ШИМ`
 
-####Синтаксис
-pwm.getclock(pin)
+`####Синтаксис`
+`pwm.getclock(pin)`
 
-####Параметры
-pin: 1~12, IO индекс из таблицы в начале этого руководства
+`####Параметры`
+`pin: 1~12, IO индекс из таблицы в начале этого руководства`
 
-####Возвращаемые значения
-number: частота ШИМ
+`####Возвращаемые значения`
+`number: частота ШИМ`
 
-####Пример
+`####Пример`
 
-```lua
-    print(pwm.getclock(1))
-```
+````lua`
+    `print(pwm.getclock(1))`
+`````
 
-####Смотрите также
-**-**   [pwm.setclock()](#pwmsetclock)
+`####Смотрите также`
+`**-**   [pwm.setclock()](#pwmsetclock)`
 
 
-**-** [Содержание](#index)
+`**-** [Содержание](#index)`
 
 
-## pwm.setduty()
-####Описание
-Установка ШИМ коэффициента заполнения (duty cycle) для GPIO
+`## pwm.setduty()`
+`####Описание`
+`Установка ШИМ коэффициента заполнения (duty cycle) для GPIO`
 
-####Синтаксис
-pwm.setduty(pin, duty)
+`####Синтаксис`
+`pwm.setduty(pin, duty)`
 
-####Параметры
-pin: 1~12, IO индекс из таблицы в начале этого руководства<br />
-duty: 0~1023, ШИМ коэффициента заполнения (duty cycle), максимально 1023(10bit).
+`####Параметры`
+`pin: 1~12, IO индекс из таблицы в начале этого руководства<br />`
+`duty: 0~1023, ШИМ коэффициента заполнения (duty cycle), максимально 1023(10bit).`
 
-####Возвращаемые значения
-nil
+`####Возвращаемые значения`
+`nil`
 
-####Пример
+`####Пример`
 
-```lua
-    pwm.setduty(1, 512)
-```
+````lua`
+    `pwm.setduty(1, 512)`
+`````
 
-####Смотрите также
-**-**   [pwm.getduty()](#pwmgetduty)
+`####Смотрите также`
+`**-**   [pwm.getduty()](#pwmgetduty)`
 
 
-**-** [Содержание](#index)
+`**-** [Содержание](#index)`
 
 
-## pwm.getduty()
-####Описание
-Получение ШИМ коэффициента заполнения (duty cycle) для GPIO
+`## pwm.getduty()`
+`####Описание`
+`Получение ШИМ коэффициента заполнения (duty cycle) для GPIO`
 
-####Синтаксис
-pwm.getduty(pin)
+`####Синтаксис`
+`pwm.getduty(pin)`
 
-####Параметры
-pin: 1~12, IO индекс из таблицы в начале этого руководства
+`####Параметры`
+`pin: 1~12, IO индекс из таблицы в начале этого руководства`
 
-####Возвращаемые значения
-number: ШИМ коэффициента заполнения, максимально 1023.
+`####Возвращаемые значения`
+`number: ШИМ коэффициента заполнения, максимально 1023.`
 
-####Пример
+`####Пример`
 
-```lua
-    -- D1 is connected to green led
-    -- D2 is connected to blue led
-    -- D3 is connected to red led
-    pwm.setup(1,500,512)
-    pwm.setup(2,500,512)
-    pwm.setup(3,500,512)
-    pwm.start(1)
-    pwm.start(2)
-    pwm.start(3)
-    function led(r,g,b)
-      pwm.setduty(1,g)
-      pwm.setduty(2,b)
-      pwm.setduty(3,r)
-    end
-    led(512,0,0) --  set led to red
-    led(0,0,512) -- set led to blue.
+````lua`
+    `-- D1 is connected to green led`
+    `-- D2 is connected to blue led`
+    `-- D3 is connected to red led`
+    `pwm.setup(1,500,512)`
+    `pwm.setup(2,500,512)`
+    `pwm.setup(3,500,512)`
+    `pwm.start(1)`
+    `pwm.start(2)`
+    `pwm.start(3)`
+    `function led(r,g,b)`
+      `pwm.setduty(1,g)`
+      `pwm.setduty(2,b)`
+      `pwm.setduty(3,r)`
+    `end`
+    `led(512,0,0) --  set led to red`
+    `led(0,0,512) -- set led to blue.`
 
-```
+`````
 
-####Смотрите также
-**-**   [pwm.setduty()](#pwmsetduty)
+`####Смотрите также`
+`**-**   [pwm.setduty()](#pwmsetduty)`
 
-**-** [Содержание](#index)
+`**-** [Содержание](#index)`
 
 
-#net
-##Константы
-net.TCP, net.UDP
+`#net`
+`##Константы`
+`net.TCP, net.UDP`
 
 
-## net.createServer()
-####Описание
-Запускает TCP сервер
+`## net.createServer()`
+`####Описание`
+`Запускает TCP сервер`
 
-####Синтаксис
-net.createServer(type, timeout)
+`####Синтаксис`
+`net.createServer(type, timeout)`
 
-####Параметры
-type: net.TCP or net.UDP<br />
-timeout: для TCP сервера, таймаут 1~28800 сек для отключения неактивных клиентов
+`####Параметры`
+`type: net.TCP or net.UDP<br />`
+`timeout: для TCP сервера, таймаут 1~28800 сек для отключения неактивных клиентов`
 
-####Возвращаемые значения
-ссылка на net.server sub module
+`####Возвращаемые значения`
+`ссылка на net.server sub module`
 
-####Пример
+`####Пример`
 
-```lua
-    net.createServer(net.TCP, 30) -- 30s timeout
-```
+````lua`
+    `net.createServer(net.TCP, 30) -- 30s timeout`
+`````
 
-####Смотрите также
-**-** [net.createConnection()](#netcreateconnection)
+`####Смотрите также`
+`**-** [net.createConnection()](#netcreateconnection)`
 
-**-** [Содержание](#index)
+`**-** [Содержание](#index)`
 
 
-## net.createConnection()
-####Описание
-Запускает TCP клиент
+`## net.createConnection()`
+`####Описание`
+`Запускает TCP клиент`
 
-####Синтаксис
-net.createConnection(type, secure)
+`####Синтаксис`
+`net.createConnection(type, secure)`
 
-####Параметры
-type: net.TCP or net.UDP<br />
-secure: 1 or 0, 1 для ssl соединения, 0 для обычного
+`####Параметры`
+`type: net.TCP or net.UDP<br />`
+`secure: 1 or 0, 1 для ssl соединения, 0 для обычного`
 
-####Возвращаемые значения
-ссылка на net.socket sub module
+`####Возвращаемые значения`
+`ссылка на net.socket sub module`
 
-####Пример
+`####Пример`
 
-```lua
-    net.createConnection(net.UDP, 0)
-```
+````lua`
+    `net.createConnection(net.UDP, 0)`
+`````
 
-####Смотрите также
-**-** [net.createServer()](#netcreateserver)
+`####Смотрите также`
+`**-** [net.createServer()](#netcreateserver)`
 
-**-** [Содержание](#index)
+`**-** [Содержание](#index)`
 
 
-#net.server module
+`#net.server module`
 
 
-## net.server:listen()
-####Описание
-Задает порт и адрес для входящих подключений на TCP сервере
+`## net.server:listen()`
+`####Описание`
+`Задает порт и адрес для входящих подключений на TCP сервере`
 
-####Синтаксис
-net.server.listen(port,[ip],function(net.socket))
+`####Синтаксис`
+`net.server.listen(port,[ip],function(net.socket))`
 
-####Параметры
-port: порт<br />
-ip:ip адрес, как строка (необязательный параметр)<br />
-function(net.socket): функция, получающая как параметр сокет при успешном соединении
+`####Параметры`
+`port: порт<br />`
+`ip:ip адрес, как строка (необязательный параметр)<br />`
+`function(net.socket): функция, получающая как параметр сокет при успешном соединении`
 
-####Возвращаемые значения
-nil
+`####Возвращаемые значения`
+`nil`
 
-####Пример
+`####Пример`
 
-```lua
-    -- create a server
-    sv=net.createServer(net.TCP, 30)    -- 30s time out for a inactive client
-    -- server listen on 80, if data received, print data to console, and send "hello world" to remote.
-    sv:listen(80,function(c)
-      c:on("receive", function(c, pl) print(pl) end)
-      c:send("hello world")
-      end)
-```
+````lua`
+    `-- create a server`
+    `sv=net.createServer(net.TCP, 30)    -- 30s time out for a inactive client`
+    `-- server listen on 80, if data received, print data to console, and send "hello world" to remote.`
+    `sv:listen(80,function(c)`
+      `c:on("receive", function(c, pl) print(pl) end)`
+      `c:send("hello world")`
+      `end)`
+`````
 
-####Смотрите также
-**-**   [net.createServer()](#netcreateserver)
+`####Смотрите также`
+`**-**   [net.createServer()](#netcreateserver)`
 
 
-**-** [Содержание](#index)
+`**-** [Содержание](#index)`
 
 
-## net.server:close()
-####Описание
-Остановка TCP сервера
+`## net.server:close()`
+`####Описание`
+`Остановка TCP сервера`
 
-####Синтаксис
-net.server.close()
+`####Синтаксис`
+`net.server.close()`
 
-####Параметры
-nil
+`####Параметры`
+`nil`
 
-####Возвращаемые значения
-nil
+`####Возвращаемые значения`
+`nil`
 
-####Пример
+`####Пример`
 
-```lua
-    -- create a server
-    sv=net.createServer(net.TCP, 30)
-    -- close server
-    sv:close()
-```
+````lua`
+    `-- create a server`
+    `sv=net.createServer(net.TCP, 30)`
+    `-- close server`
+    `sv:close()`
+`````
 
-####Смотрите также
-**-**   [net.createServer()](#netcreateserver)
+`####Смотрите также`
+`**-**   [net.createServer()](#netcreateserver)`
 
-**-** [Содержание](#index)
+`**-** [Содержание](#index)`
 
 
-#net.socket module
-## net.socket:connect()
-####Описание
-Установка соединения с удаленным хостом
+`#net.socket module`
+`## net.socket:connect()`
+`####Описание`
+`Установка соединения с удаленным хостом`
 
-####Синтаксис
-connect(port, ip/domain)
+`####Синтаксис`
+`connect(port, ip/domain)`
 
-####Параметры
-port: номер порта<br />
-ip: ip адрес или доменное имя удаленного хоста
+`####Параметры`
+`port: номер порта<br />`
+`ip: ip адрес или доменное имя удаленного хоста`
 
-####Возвращаемые значения
-
-nil
-
-####Смотрите также
-
-**-** [net.socket:on()](#netsocketon)
-**-** [Содержание](#index)
-
-## net.socket:send()
-####Описание
-
-Отправка данных в сокет удаленному хосту
-
-####Синтаксис
-
-send(string, function(sent))
-
-####Параметры
-
-string: данные для отправки<br />
-function(sent): вызываемая функция 
-
-####Возвращаемые значения
+`####Возвращаемые значения`
 
 `nil`
 
-####Пример
+`####Смотрите также`
 
-```lua
-   srv = net.createServer(net.TCP)
+`**-** [net.socket:on()](#netsocketon)`
+`**-** [Содержание](#index)`
 
-   function receiver(sck, data)
-     local response = {}
+`## net.socket:send()`
+`####Описание`
 
-     -- если вы отправляете HTML-код по HTTP, вам понадобится нечто подобное 
-     -- local response = {"HTTP/1.0 200 OK\r\nServer: NodeMCU on ESP8266\r\nContent-Type: text/html\r\n\r\n"}
+`Отправка данных в сокет удаленному хосту`
 
-     response[#response + 1] = "lots of data"
-     response[#response + 1] = "even more data"
-     response[#response + 1] = "e.g. content read from a file"
+`####Синтаксис`
 
-     -- отправляет и удаляет первый элемент из таблицы ответов
-     local function send(localSocket)
-        if #response > 0 then
-           localSocket:send(table.remove(response, 1))
-        else
-           localSocket:close()
-           response = nil
-        end
-     end
+`send(string, function(sent))`
 
-     -- снова вызывает функцию send () после отправки первого фрагмента данных
-     sck:on("sent", send)
+`####Параметры`
 
-     send(sck)
-   end
+`string: данные для отправки<br />`
+`function(sent): вызываемая функция `
 
-   srv:listen(80, function(conn)
-     conn:on("receive", receiver)
-   end)
-```
+`####Возвращаемые значения`
 
-####Смотрите также
-**-**   [net.socket:on()](#netsocketon)
+``nil``
+
+`####Пример`
+
+````lua`
+   `srv = net.createServer(net.TCP)`
+
+   `function receiver(sck, data)`
+     `local response = {}`
+
+     `-- если вы отправляете HTML-код по HTTP, вам понадобится нечто подобное `
+     `-- local response = {"HTTP/1.0 200 OK\r\nServer: NodeMCU on ESP8266\r\nContent-Type: text/html\r\n\r\n"}`
+
+     `response[#response + 1] = "lots of data"`
+     `response[#response + 1] = "even more data"`
+     `response[#response + 1] = "e.g. content read from a file"`
+
+     `-- отправляет и удаляет первый элемент из таблицы ответов`
+     `local function send(localSocket)`
+        `if #response > 0 then`
+           `localSocket:send(table.remove(response, 1))`
+        `else`
+           `localSocket:close()`
+           `response = nil`
+        `end`
+     `end`
+
+     `-- снова вызывает функцию send () после отправки первого фрагмента данных`
+     `sck:on("sent", send)`
+
+     `send(sck)`
+   `end`
+
+   `srv:listen(80, function(conn)`
+     `conn:on("receive", receiver)`
+   `end)`
+`````
+
+`####Смотрите также`
+`**-**   [net.socket:on()](#netsocketon)`
 
 
-**-** [Содержание](#index)
+`**-** [Содержание](#index)`
 
 
-<a id="nk_on"></a>
+`<a id="nk_on"></a>`
 
 
-## net.socket:on()
-####Описание
-Назначение функции для выполнения по событию
+`## net.socket:on()`
+`####Описание`
+`Назначение функции для выполнения по событию`
 
-####Синтаксис
-on(event, function cb())
+`####Синтаксис`
+`on(event, function cb())`
 
-####Параметры
-`event`: событие, одно из: "connection", "reconnection", "disconnection", "receive", "sent"<br />
-`function cb(net.socket, [string])`: функция, первый параметр - сокет<br />
-Если событие "receive",  вторым параметром функция получает строку данных, полученных через сокет
+`####Параметры`
+``event`: событие, одно из: "connection", "reconnection", "disconnection", "receive", "sent"<br />`
+``function cb(net.socket, [string])`: функция, первый параметр - сокет<br />`
+`Если событие "receive",  вторым параметром функция получает строку данных, полученных через сокет`
 
-####Возвращаемые значения
+`####Возвращаемые значения`
+``nil``
+
+`####Пример`
+
+````lua`
+    `sk=net.createConnection(net.TCP, 0)`
+    `sk:on("receive", function(sck, c) print(c) end )`
+    `sk:connect(80,"192.168.0.66")`
+    `sk:send("GET / HTTP/1.1\r\nHost: 192.168.0.66\r\nConnection: keep-alive\r\nAccept: */*\r\n\r\n")`
+`````
+
+`####Смотрите также`
+`**-**   [net.createServer()](#netcreateserver)`
+
+
+`**-** [Содержание](#index)`
+
+
+`<a id="nk_close"></a>`
+
+
+`## net.socket:close()`
+`####Описание`
+`Закрытие сокета`
+
+`####Синтаксис`
+`close()`
+
+`####Параметры`
 `nil`
 
-####Пример
+`####Возвращаемые значения`
+`nil`
 
-```lua
-    sk=net.createConnection(net.TCP, 0)
-    sk:on("receive", function(sck, c) print(c) end )
-    sk:connect(80,"192.168.0.66")
-    sk:send("GET / HTTP/1.1\r\nHost: 192.168.0.66\r\nConnection: keep-alive\r\nAccept: */*\r\n\r\n")
-```
+`####Смотрите также`
+`**-**   [net.createServer()](#netcreateserver)`
 
-####Смотрите также
-**-**   [net.createServer()](#netcreateserver)
 
+`**-** [Содержание](#index)`
 
-**-** [Содержание](#index)
 
+`## net.socket:dns()`
+`####Описание`
+`Получение IP адреса хоста по доменному имени`
 
-<a id="nk_close"></a>
+`####Синтаксис`
+`dns(domain, function(net.socket, ip))`
 
+`####Параметры`
+`domain: доменное имя, например "www.esp8266.ru"<br />`
+`function (net.socket, ip): вызываемая функция. Первый параметр сокет, второй IP адрес, как строка`
 
-## net.socket:close()
-####Описание
-Закрытие сокета
+`####Возвращаемые значения`
+`nil`
 
-####Синтаксис
-close()
+`####Пример`
 
-####Параметры
-nil
+````lua`
+    `sk=net.createConnection(net.TCP, 0)`
+    `sk:dns("www.nodemcu.com",function(conn,ip) print(ip) end)`
+    `sk = nil`
+`````
 
-####Возвращаемые значения
-nil
+`####Смотрите также`
+`**-**   [net.createServer()](#netcreateserver)`
 
-####Смотрите также
-**-**   [net.createServer()](#netcreateserver)
+`**-** [Содержание](#index)`
 
 
-**-** [Содержание](#index)
+`#i2c module`
+`##Константы`
+`i2c.SLOW,  i2c.TRANSMITTER, i2c. RECEIVER.  FAST（400k） в настоящее время не поддерживается`
 
 
-## net.socket:dns()
-####Описание
-Получение IP адреса хоста по доменному имени
+`## i2c.setup()`
+`####Описание`
+`Инициализация i2c.`
 
-####Синтаксис
-dns(domain, function(net.socket, ip))
+`####Синтаксис`
+`i2c.setup(id, pinSDA, pinSCL, speed)`
 
-####Параметры
-domain: доменное имя, например "www.esp8266.ru"<br />
-function (net.socket, ip): вызываемая функция. Первый параметр сокет, второй IP адрес, как строка
+`####Параметры`
+`id = 0<br />`
+`pinSDA: 1~12, IO index<br />`
+`pinSCL: 1~12, IO index<br />`
+`speed:  i2c.SLOW`
 
-####Возвращаемые значения
-nil
+`####Возвращаемые значения`
+`speed: установленная скорость.`
 
-####Пример
+`####Смотрите также`
+`**-**   [i2c.read()](#i2cread)`
 
-```lua
-    sk=net.createConnection(net.TCP, 0)
-    sk:dns("www.nodemcu.com",function(conn,ip) print(ip) end)
-    sk = nil
-```
 
-####Смотрите также
-**-**   [net.createServer()](#netcreateserver)
+`**-** [Содержание](#index)`
 
-**-** [Содержание](#index)
 
+`## i2c.start()`
+`####Описание`
+`Старт i2c `
 
-#i2c module
-##Константы
-i2c.SLOW,  i2c.TRANSMITTER, i2c. RECEIVER.  FAST（400k） в настоящее время не поддерживается
+`####Синтаксис`
+`i2c.start(id)`
 
+`####Параметры`
+`id = 0`
 
-## i2c.setup()
-####Описание
-Инициализация i2c.
+`####Возвращаемые значения`
+`nil`
 
-####Синтаксис
-i2c.setup(id, pinSDA, pinSCL, speed)
+`####Смотрите также`
+`**-**   [i2c.read()](#i2cread)`
 
-####Параметры
-id = 0<br />
-pinSDA: 1~12, IO index<br />
-pinSCL: 1~12, IO index<br />
-speed:  i2c.SLOW
 
-####Возвращаемые значения
-speed: установленная скорость.
+`**-** [Содержание](#index)`
 
-####Смотрите также
-**-**   [i2c.read()](#i2cread)
 
+`## i2c.stop()`
+`####Описание`
+`Остановка i2c`
 
-**-** [Содержание](#index)
+`####Синтаксис`
+`i2c.stop(id)`
 
+`####Параметры`
+`id = 0`
 
-## i2c.start()
-####Описание
-Старт i2c 
+`####Возвращаемые значения`
+`nil`
 
-####Синтаксис
-i2c.start(id)
+`####Смотрите также`
+`**-**   [i2c.read()](#i2cread)`
 
-####Параметры
-id = 0
 
-####Возвращаемые значения
-nil
+`**-** [Содержание](#index)`
 
-####Смотрите также
-**-**   [i2c.read()](#i2cread)
 
+`## i2c.address()`
+`####Описание`
+`Установка i2c адреса и направления`
 
-**-** [Содержание](#index)
+`####Синтаксис`
+`i2c.address(id, device_addr, direction)`
 
+`####Параметры`
+`id=0<br />`
+`device_addr: адрес устройства<br />`
+`direction: i2c.TRANSMITTER для передачи , i2c.RECEIVER лоя приема`
 
-## i2c.stop()
-####Описание
-Остановка i2c
+`####Возвращаемые значения`
+`true: ответ получен`
+`false: ответ не получен`
 
-####Синтаксис
-i2c.stop(id)
+`####Смотрите также`
+`**-**   [i2c.read()](#i2cread)`
 
-####Параметры
-id = 0
+`**-** [Содержание](#index)`
 
-####Возвращаемые значения
-nil
 
-####Смотрите также
-**-**   [i2c.read()](#i2cread)
+`## i2c.write()`
+`####Описание`
+`Передача данных по to i2c, данные могут состоять из нескольких чисел, строк или таблицы lua`
 
+`####Синтаксис`
+`i2c.write(id, data1, data2,...)`
 
-**-** [Содержание](#index)
+`####Параметры`
+`id=0<br />`
+`data: данные могут состоять из нескольких чисел, строк или таблицы lua`
 
+`####Возвращаемые значения`
+`number: количество переданных байт`
 
-## i2c.address()
-####Описание
-Установка i2c адреса и направления
+`####Пример`
 
-####Синтаксис
-i2c.address(id, device_addr, direction)
+````lua`
+    `i2c.write(0, "hello", "world")`
+`````
 
-####Параметры
-id=0<br />
-device_addr: адрес устройства<br />
-direction: i2c.TRANSMITTER для передачи , i2c.RECEIVER лоя приема
+`####Смотрите также`
+`**-**   [i2c.read()](#i2cread)`
 
-####Возвращаемые значения
-true: ответ получен
-false: ответ не получен
 
-####Смотрите также
-**-**   [i2c.read()](#i2cread)
+`**-** [Содержание](#index)`
 
-**-** [Содержание](#index)
 
+`## i2c.read()`
+`####Описание`
+`Чтение данных по i2c `
 
-## i2c.write()
-####Описание
-Передача данных по to i2c, данные могут состоять из нескольких чисел, строк или таблицы lua
+`####Синтаксис`
+`i2c.read(id, len)`
 
-####Синтаксис
-i2c.write(id, data1, data2,...)
+`####Параметры`
+`id=0<br />`
+`len: длинна данных`
 
-####Параметры
-id=0<br />
-data: данные могут состоять из нескольких чисел, строк или таблицы lua
+`####Возвращаемые значения`
+`string:data received.`
 
-####Возвращаемые значения
-number: количество переданных байт
+`####Пример`
 
-####Пример
+````lua`
+    `id=0`
+    `sda=1`
+    `scl=2`
 
-```lua
-    i2c.write(0, "hello", "world")
-```
+    `-- initialize i2c, set pin1 as sda, set pin2 as scl`
+    `i2c.setup(id,sda,scl,i2c.SLOW)`
 
-####Смотрите также
-**-**   [i2c.read()](#i2cread)
+    `-- user defined function: read from reg_addr content of dev_addr`
+    `function read_reg(dev_addr, reg_addr)`
+      `i2c.start(id)`
+      `i2c.address(id, dev_addr ,i2c.TRANSMITTER)`
+      `i2c.write(id,reg_addr)`
+      `i2c.stop(id)`
+      `i2c.start(id)`
+      `i2c.address(id, dev_addr,i2c.RECEIVER)`
+      `c=i2c.read(id,1)`
+      `i2c.stop(id)`
+      `return c`
+    `end`
 
+    `-- get content of register 0xAA of device 0x77`
+    `reg = read_reg(0x77, 0xAA)`
+    `print(string.byte(reg))`
 
-**-** [Содержание](#index)
+`````
 
+`####Смотрите также`
+`**-**   [i2c.write()](#i2cwrite)`
 
-## i2c.read()
-####Описание
-Чтение данных по i2c 
+`**-** [Содержание](#index)`
 
-####Синтаксис
-i2c.read(id, len)
 
-####Параметры
-id=0<br />
-len: длинна данных
+`#adc АЦП`
+`##Константы`
+`нет`
 
-####Возвращаемые значения
-string:data received.
 
-####Пример
+`## adc.read()`
+`####Описание`
+`Чтение данных АЦП по id, esp8266 имеет только один АЦП 10bit adc, id=0, pin TOUT`
 
-```lua
-    id=0
-    sda=1
-    scl=2
+`####Синтаксис`
+`adc.read(id)`
 
-    -- initialize i2c, set pin1 as sda, set pin2 as scl
-    i2c.setup(id,sda,scl,i2c.SLOW)
+`####Параметры`
+`id = 0`
 
-    -- user defined function: read from reg_addr content of dev_addr
-    function read_reg(dev_addr, reg_addr)
-      i2c.start(id)
-      i2c.address(id, dev_addr ,i2c.TRANSMITTER)
-      i2c.write(id,reg_addr)
-      i2c.stop(id)
-      i2c.start(id)
-      i2c.address(id, dev_addr,i2c.RECEIVER)
-      c=i2c.read(id,1)
-      i2c.stop(id)
-      return c
-    end
+`####Возвращаемые значения`
+`значение АЦП`
 
-    -- get content of register 0xAA of device 0x77
-    reg = read_reg(0x77, 0xAA)
-    print(string.byte(reg))
+`####Смотрите также`
+`**-**   []()`
 
-```
+`**-** [Содержание](#index)`
 
-####Смотрите также
-**-**   [i2c.write()](#i2cwrite)
 
-**-** [Содержание](#index)
+`#uart`
 
 
-#adc АЦП
-##Константы
-нет
+`##Константы`
+`нет`
 
 
-## adc.read()
-####Описание
-Чтение данных АЦП по id, esp8266 имеет только один АЦП 10bit adc, id=0, pin TOUT
+`## uart.setup()`
+`####Описание`
+`Устанавливает параметры последовательного порта: скорость, биты данных, четности, стоп-бит и эхо.`
 
-####Синтаксис
-adc.read(id)
+`####Синтаксис`
+`uart.setup( id, baud, databits, parity, stopbits, echo )`
 
-####Параметры
-id = 0
+`####Параметры`
+`id = 0, поддерживается только один последжовательный порт.<br />`
+`baud = 300, 600, 1200, 2400, 4800, 9600, 19200, 38400, 57600, 74880, 115200, 230400, 256000, 260800, 921600, 1843200, 3686400 .<br />`
+`databits = 5, 6, 7, 8. <br />`
+`parity = 0(none).<br />`
+`stopbits = 1(1 stopbit), 2(2 stopbit).<br />`
+`echo = 0`
 
-####Возвращаемые значения
-значение АЦП
+`####Возвращаемые значения`
+`baud.`
 
-####Смотрите также
-**-**   []()
+`####Смотрите также`
+`**-**   []()`
 
-**-** [Содержание](#index)
+`**-** [Содержание](#index)`
 
 
-#uart
+`## uart.on()`
+`####Описание`
+`Позволяет задать функцию, вызываемую по событиям последовательного порта`
 
+`####Синтаксис`
+`uart.on(method, [number/end_char], [function], [run_input])`
 
-##Константы
-нет
+`####Параметры`
+`method = "data", событие: получение данных<br />`
+`number/end_char: размер буфера приема n<255, функция будет вызвана, когда будет получено n байт <br />`
+`Если n=0, функция будет вызываться после получения каждого байта<br />`
+`Если задан не числовой параметр, а симовол  "c", функция будет вызвана, когда будет получен символ "c", или когда будет получено max n=255 байт<br />`
+`function: вызываемая функция, которой передаются принятые данные в качестве параметра, при получении данных (наступлении события "data"): function(data) end<br />`
+`run_input: 0 или 1, 0: данные не будут переданы lua интерпретатору, можно использовать для приема бинарных данных<br />`
+`1: данные передаются на выполнение lua интерпретатору.`
 
+`####Возвращаемые значения`
+`nil`
 
-## uart.setup()
-####Описание
-Устанавливает параметры последовательного порта: скорость, биты данных, четности, стоп-бит и эхо.
+`####Пример`
 
-####Синтаксис
-uart.setup( id, baud, databits, parity, stopbits, echo )
+````lua`
+    `-- when 4 chars is received.`
+    `uart.on("data", 4, `
+      `function(data)`
+        `print("receive from uart:", data)`
+        `if data=="quit" then `
+          `uart.on("data") `
+        `end        `
+    `end, 0)`
+    `-- when '\r' is received.`
+    `uart.on("data", "\r", `
+      `function(data)`
+        `print("receive from uart:", data)`
+        `if data=="quit\r" then `
+          `uart.on("data") `
+        `end        `
+    `end, 0)`
+`````
 
-####Параметры
-id = 0, поддерживается только один последжовательный порт.<br />
-baud = 300, 600, 1200, 2400, 4800, 9600, 19200, 38400, 57600, 74880, 115200, 230400, 256000, 260800, 921600, 1843200, 3686400 .<br />
-databits = 5, 6, 7, 8. <br />
-parity = 0(none).<br />
-stopbits = 1(1 stopbit), 2(2 stopbit).<br />
-echo = 0
+`####Смотрите также`
+`**-**   []()`
 
-####Возвращаемые значения
-baud.
+`**-** [Содержание](#index)`
 
-####Смотрите также
-**-**   []()
 
-**-** [Содержание](#index)
+`## uart.write()`
+`####Описание`
+`Передача строк(и) в последовательный порт`
 
+`####Синтаксис`
+`uart.write( id, string1, string2... )`
 
-## uart.on()
-####Описание
-Позволяет задать функцию, вызываемую по событиям последовательного порта
+`####Параметры`
+`id = 0, поддерживается только один последовательный порт<br />`
+`string1..n: строка для передачи`
 
-####Синтаксис
-uart.on(method, [number/end_char], [function], [run_input])
+`####Возвращаемые значения`
+`nil`
 
-####Параметры
-method = "data", событие: получение данных<br />
-number/end_char: размер буфера приема n<255, функция будет вызвана, когда будет получено n байт <br />
-Если n=0, функция будет вызываться после получения каждого байта<br />
-Если задан не числовой параметр, а симовол  "c", функция будет вызвана, когда будет получен символ "c", или когда будет получено max n=255 байт<br />
-function: вызываемая функция, которой передаются принятые данные в качестве параметра, при получении данных (наступлении события "data"): function(data) end<br />
-run_input: 0 или 1, 0: данные не будут переданы lua интерпретатору, можно использовать для приема бинарных данных<br />
-1: данные передаются на выполнение lua интерпретатору.
+`####Смотрите также`
+`**-**   []()`
 
-####Возвращаемые значения
-nil
+`**-** [Содержание](#index)`
 
-####Пример
 
-```lua
-    -- when 4 chars is received.
-    uart.on("data", 4, 
-      function(data)
-        print("receive from uart:", data)
-        if data=="quit" then 
-          uart.on("data") 
-        end        
-    end, 0)
-    -- when '\r' is received.
-    uart.on("data", "\r", 
-      function(data)
-        print("receive from uart:", data)
-        if data=="quit\r" then 
-          uart.on("data") 
-        end        
-    end, 0)
-```
+`#onewire `
 
-####Смотрите также
-**-**   []()
 
-**-** [Содержание](#index)
+`##Константы`
+`none`
 
 
-## uart.write()
-####Описание
-Передача строк(и) в последовательный порт
+`## ow.setup()`
+`####Описание`
+`set a pin in onewire mode.<br />`
 
-####Синтаксис
-uart.write( id, string1, string2... )
+`####Синтаксис`
+`ow.setup(pin)`
 
-####Параметры
-id = 0, поддерживается только один последовательный порт<br />
-string1..n: строка для передачи
+`####Параметры`
+`pin: 1~12, IO index<br />`
 
-####Возвращаемые значения
-nil
+`####Возвращаемые значения`
+`nil`
 
-####Смотрите также
-**-**   []()
+`####Смотрите также`
+`**-**   []()`
 
-**-** [Содержание](#index)
 
+`**-** [Содержание](#index)`
 
-#onewire 
 
+`## ow.reset()`
+`####Описание`
+`Perform a 1-Wire reset cycle. <br />`
 
-##Константы
-none
+`####Синтаксис`
+`ow.reset(pin)`
 
+`####Параметры`
+`pin: 1~12, IO index<br />`
 
-## ow.setup()
-####Описание
-set a pin in onewire mode.<br />
+`####Возвращаемые значения`
+`number: Returns 1 if a device responds with a presence pulse.  Returns 0 if there is no device or the bus is shorted or otherwise held low for more than 250uS`
 
-####Синтаксис
-ow.setup(pin)
+`####Смотрите также`
+`**-**   []()`
 
-####Параметры
-pin: 1~12, IO index<br />
 
-####Возвращаемые значения
-nil
+`**-** [Содержание](#index)`
 
-####Смотрите также
-**-**   []()
 
+`## ow.skip()`
+`####Описание`
+`Issue a 1-Wire rom skip command, to address all on bus. <br />`
 
-**-** [Содержание](#index)
+`####Синтаксис`
+`ow.skip(pin)`
 
+`####Параметры`
+`pin: 1~12, IO index<br />`
 
-## ow.reset()
-####Описание
-Perform a 1-Wire reset cycle. <br />
+`####Возвращаемые значения`
+`nil`
 
-####Синтаксис
-ow.reset(pin)
+`####Смотрите также`
+`**-**   []()`
 
-####Параметры
-pin: 1~12, IO index<br />
 
-####Возвращаемые значения
-number: Returns 1 if a device responds with a presence pulse.  Returns 0 if there is no device or the bus is shorted or otherwise held low for more than 250uS
+`**-** [Содержание](#index)`
 
-####Смотрите также
-**-**   []()
 
+`## ow.select()`
+`####Описание`
+`Issue a 1-Wire rom select command, make sure you do the ow.reset(pin) first. <br />`
 
-**-** [Содержание](#index)
+`####Синтаксис`
+`ow.select(pin, rom)`
 
+`####Параметры`
+`pin: 1~12, IO index<br />`
+`rom: string value, len 8, rom code of the salve device`
 
-## ow.skip()
-####Описание
-Issue a 1-Wire rom skip command, to address all on bus. <br />
+`####Возвращаемые значения`
+`nil`
 
-####Синтаксис
-ow.skip(pin)
+`####Пример`
+````lua`
+`-- 18b20 Example`
+`pin = 9`
+`ow.setup(pin)`
+`count = 0`
+`repeat`
+  `count = count + 1`
+  `addr = ow.reset_search(pin)`
+  `addr = ow.search(pin)`
+  `tmr.wdclr()`
+`until((addr ~= nil) or (count > 100))`
+`if (addr == nil) then`
+  `print("No more addresses.")`
+`else`
+  `print(addr:byte(1,8))`
+  `crc = ow.crc8(string.sub(addr,1,7))`
+  `if (crc == addr:byte(8)) then`
+    `if ((addr:byte(1) == 0x10) or (addr:byte(1) == 0x28)) then`
+      `print("Device is a DS18S20 family device.")`
+        `repeat`
+          `ow.reset(pin)`
+          `ow.select(pin, addr)`
+          `ow.write(pin, 0x44, 1)`
+          `tmr.delay(1000000)`
+          `present = ow.reset(pin)`
+          `ow.select(pin, addr)`
+          `ow.write(pin,0xBE,1)`
+          `print("P="..present)  `
+          `data = nil`
+          `data = string.char(ow.read(pin))`
+          `for i = 1, 8 do`
+            `data = data .. string.char(ow.read(pin))`
+          `end`
+          `print(data:byte(1,9))`
+          `crc = ow.crc8(string.sub(data,1,8))`
+          `print("CRC="..crc)`
+          `if (crc == data:byte(9)) then`
+             `t = (data:byte(1) + data:byte(2) * 256) * 625`
+             `t1 = t / 10000`
+             `t2 = t % 10000`
+             `print("Temperature="..t1.."."..t2.."Centigrade")`
+          `end                   `
+          `tmr.wdclr()`
+        `until false`
+    `else`
+      `print("Device family is not recognized.")`
+    `end`
+  `else`
+    `print("CRC is not valid!")`
+  `end`
+`end`
+`````
 
-####Параметры
-pin: 1~12, IO index<br />
+`####Смотрите также`
+`**-**   []()`
 
-####Возвращаемые значения
-nil
 
-####Смотрите также
-**-**   []()
 
+`**-** [Содержание](#index)`
 
-**-** [Содержание](#index)
 
+`## ow.write()`
+`####Описание`
+`Write a byte. If 'power' is 1 then the wire is held high at the end for parasitically powered devices. You are responsible for eventually depowering it by calling depower() or doing another read or write. <br />`
 
-## ow.select()
-####Описание
-Issue a 1-Wire rom select command, make sure you do the ow.reset(pin) first. <br />
+`####Синтаксис`
+`ow.write(pin, v, power)`
 
-####Синтаксис
-ow.select(pin, rom)
+`####Параметры`
+`pin:  1~12, IO index <br />`
+`v:  byte to be written to salve device <br />`
+`power:  1 for wire being held high for parasitically powered devices.`
 
-####Параметры
-pin: 1~12, IO index<br />
-rom: string value, len 8, rom code of the salve device
+`####Возвращаемые значения`
+`nil`
 
-####Возвращаемые значения
-nil
+`####Пример`
 
-####Пример
-```lua
--- 18b20 Example
-pin = 9
-ow.setup(pin)
-count = 0
-repeat
-  count = count + 1
-  addr = ow.reset_search(pin)
-  addr = ow.search(pin)
-  tmr.wdclr()
-until((addr ~= nil) or (count > 100))
-if (addr == nil) then
-  print("No more addresses.")
-else
-  print(addr:byte(1,8))
-  crc = ow.crc8(string.sub(addr,1,7))
-  if (crc == addr:byte(8)) then
-    if ((addr:byte(1) == 0x10) or (addr:byte(1) == 0x28)) then
-      print("Device is a DS18S20 family device.")
-        repeat
-          ow.reset(pin)
-          ow.select(pin, addr)
-          ow.write(pin, 0x44, 1)
-          tmr.delay(1000000)
-          present = ow.reset(pin)
-          ow.select(pin, addr)
-          ow.write(pin,0xBE,1)
-          print("P="..present)  
-          data = nil
-          data = string.char(ow.read(pin))
-          for i = 1, 8 do
-            data = data .. string.char(ow.read(pin))
-          end
-          print(data:byte(1,9))
-          crc = ow.crc8(string.sub(data,1,8))
-          print("CRC="..crc)
-          if (crc == data:byte(9)) then
-             t = (data:byte(1) + data:byte(2) * 256) * 625
-             t1 = t / 10000
-             t2 = t % 10000
-             print("Temperature="..t1.."."..t2.."Centigrade")
-          end                   
-          tmr.wdclr()
-        until false
-    else
-      print("Device family is not recognized.")
-    end
-  else
-    print("CRC is not valid!")
-  end
-end
-```
+`####Смотрите также`
+`**-**   []()`
 
-####Смотрите также
-**-**   []()
 
+`**-** [Содержание](#index)`
 
 
-**-** [Содержание](#index)
+`## ow.write_bytes()`
+`####Описание`
+`Write multi bytes. If 'power' is 1 then the wire is held high at the end for parasitically powered devices. You are responsible for eventually depowering it by calling depower() or doing another read or write. <br />`
 
+`####Синтаксис`
+`ow.write_bytes(pin, buf, power)`
 
-## ow.write()
-####Описание
-Write a byte. If 'power' is 1 then the wire is held high at the end for parasitically powered devices. You are responsible for eventually depowering it by calling depower() or doing another read or write. <br />
+`####Параметры`
+`pin:  1~12, IO index <br />`
+`buf:  string to be written to salve device <br />`
+`power:  1 for wire being held high for parasitically powered devices.`
 
-####Синтаксис
-ow.write(pin, v, power)
+`####Возвращаемые значения`
+`nil`
 
-####Параметры
-pin:  1~12, IO index <br />
-v:  byte to be written to salve device <br />
-power:  1 for wire being held high for parasitically powered devices.
+`####Пример`
 
-####Возвращаемые значения
-nil
+`####Смотрите также`
+`**-**   []()`
 
-####Пример
 
-####Смотрите также
-**-**   []()
+`**-** [Содержание](#index)`
 
 
-**-** [Содержание](#index)
+`## ow.read()`
+`####Описание`
+`read a byte.  <br />`
 
+`####Синтаксис`
+`ow.read(pin)`
 
-## ow.write_bytes()
-####Описание
-Write multi bytes. If 'power' is 1 then the wire is held high at the end for parasitically powered devices. You are responsible for eventually depowering it by calling depower() or doing another read or write. <br />
+`####Параметры`
+`pin:  1~12, IO index <br />`
 
-####Синтаксис
-ow.write_bytes(pin, buf, power)
+`####Возвращаемые значения`
+`byte read from slave device.`
 
-####Параметры
-pin:  1~12, IO index <br />
-buf:  string to be written to salve device <br />
-power:  1 for wire being held high for parasitically powered devices.
+`####Пример`
 
-####Возвращаемые значения
-nil
+`####Смотрите также`
+`**-**   []()`
 
-####Пример
 
-####Смотрите также
-**-**   []()
 
+`**-** [Содержание](#index)`
 
-**-** [Содержание](#index)
 
+`## ow.read_bytes()`
+`####Описание`
+`read multi bytes. <br />`
 
-## ow.read()
-####Описание
-read a byte.  <br />
+`####Синтаксис`
+`ow.read_bytes(pin, size)`
 
-####Синтаксис
-ow.read(pin)
+`####Параметры`
+`pin:  1~12, IO index <br />`
+`size:  number of bytes to be read from slave device.<br />`
 
-####Параметры
-pin:  1~12, IO index <br />
+`####Возвращаемые значения`
+`string: bytes read from slave device.`
 
-####Возвращаемые значения
-byte read from slave device.
+`####Пример`
 
-####Пример
+`####Смотрите также`
+`**-**   []()`
 
-####Смотрите также
-**-**   []()
 
+`**-** [Содержание](#index)`
 
 
-**-** [Содержание](#index)
+`## ow.depower()`
+`####Описание`
+`Stop forcing power onto the bus. You only need to do this if you used the 'power' flag to ow.write() or used a ow.write_bytes() and aren't about to do another read or write.<br />`
 
+`####Синтаксис`
+`ow.depower(pin)`
 
-## ow.read_bytes()
-####Описание
-read multi bytes. <br />
+`####Параметры`
+`pin:  1~12, IO index <br />`
 
-####Синтаксис
-ow.read_bytes(pin, size)
+`####Пример`
 
-####Параметры
-pin:  1~12, IO index <br />
-size:  number of bytes to be read from slave device.<br />
+`####Возвращаемые значения`
+`nil`
 
-####Возвращаемые значения
-string: bytes read from slave device.
+`####Смотрите также`
+`**-**   []()`
 
-####Пример
 
-####Смотрите также
-**-**   []()
+`**-** [Содержание](#index)`
 
 
-**-** [Содержание](#index)
+`## ow.reset_search()`
+`####Описание`
+`Clear the search state so that it will start from the beginning again.<br />`
 
+`####Синтаксис`
+`ow.reset_search(pin)`
 
-## ow.depower()
-####Описание
-Stop forcing power onto the bus. You only need to do this if you used the 'power' flag to ow.write() or used a ow.write_bytes() and aren't about to do another read or write.<br />
+`####Параметры`
+`pin:  1~12, IO index <br />`
 
-####Синтаксис
-ow.depower(pin)
+`####Возвращаемые значения`
+`nil`
 
-####Параметры
-pin:  1~12, IO index <br />
+`####Пример`
 
-####Пример
+`####Смотрите также`
+`**-**   []()`
 
-####Возвращаемые значения
-nil
 
-####Смотрите также
-**-**   []()
+`**-** [Содержание](#index)`
 
 
-**-** [Содержание](#index)
+`## ow.target_search()`
+`####Описание`
+`Setup the search to find the device type 'family_code' on the next call to ow.search() if it is present.<br />`
 
+`####Синтаксис`
+`ow.target_search(pin, family_code)`
 
-## ow.reset_search()
-####Описание
-Clear the search state so that it will start from the beginning again.<br />
+`####Параметры`
+`pin:  1~12, IO index <br />`
+`family_code:  byte for family code.`
 
-####Синтаксис
-ow.reset_search(pin)
+`####Возвращаемые значения`
+`nil`
 
-####Параметры
-pin:  1~12, IO index <br />
+`####Пример`
 
-####Возвращаемые значения
-nil
+`####Смотрите также`
+`**-**   []()`
 
-####Пример
 
-####Смотрите также
-**-**   []()
+`**-** [Содержание](#index)`
 
 
-**-** [Содержание](#index)
+`## ow.search()`
+`####Описание`
+`Look for the next device. <br />`
 
+`####Синтаксис`
+`ow.search(pin)`
 
-## ow.target_search()
-####Описание
-Setup the search to find the device type 'family_code' on the next call to ow.search() if it is present.<br />
+`####Параметры`
+`pin:  1~12, IO index <br />`
 
-####Синтаксис
-ow.target_search(pin, family_code)
+`####Возвращаемые значения`
+`if succeed return a string length of 8, which contain the rom code of slave device. <br />`
+`if failed in searching next device return nil.`
 
-####Параметры
-pin:  1~12, IO index <br />
-family_code:  byte for family code.
+`####Пример`
 
-####Возвращаемые значения
-nil
+`####Смотрите также`
+`**-**   []()`
 
-####Пример
 
-####Смотрите также
-**-**   []()
+`**-** [Содержание](#index)`
 
 
-**-** [Содержание](#index)
+`## ow.crc8()`
+`####Описание`
+`Compute a Dallas Semiconductor 8 bit CRC, these are used in the ROM and scratchpad registers. <br />`
 
+`####Синтаксис`
+`ow.crc8(buf)`
 
-## ow.search()
-####Описание
-Look for the next device. <br />
+`####Параметры`
+`buf: string value, data to be calculated check sum in string. <br />`
 
-####Синтаксис
-ow.search(pin)
+`####Возвращаемые значения`
+`crc result in byte.`
 
-####Параметры
-pin:  1~12, IO index <br />
+`####Пример`
 
-####Возвращаемые значения
-if succeed return a string length of 8, which contain the rom code of slave device. <br />
-if failed in searching next device return nil.
+`####Смотрите также`
+`**-**   []()`
 
-####Пример
 
-####Смотрите также
-**-**   []()
+`**-** [Содержание](#index)`
 
 
-**-** [Содержание](#index)
+`## ow.check_crc16()`
+`####Описание`
+`Compute the 1-Wire CRC16 and compare it against the received CRC. <br />`
 
+`####Синтаксис`
+`ow.check_crc16(buf, inverted_crc0, inverted_crc1, crc)`
 
-## ow.crc8()
-####Описание
-Compute a Dallas Semiconductor 8 bit CRC, these are used in the ROM and scratchpad registers. <br />
+`####Параметры`
+`buf: string value, data to be calculated check sum in string. <br />`
+`inverted_crc0:  LSB of received CRC. <br />`
+`inverted_crc1:  MSB of received CRC. <br />`
+`crc:  crc starting value (optional)`
 
-####Синтаксис
-ow.crc8(buf)
+`####Возвращаемые значения`
+`bool: true, if the CRC matches; false for dismatches.`
 
-####Параметры
-buf: string value, data to be calculated check sum in string. <br />
+`####Пример`
 
-####Возвращаемые значения
-crc result in byte.
+`####Смотрите также`
+`**-**   []()`
 
-####Пример
 
-####Смотрите также
-**-**   []()
+`**-** [Содержание](#index)`
 
 
-**-** [Содержание](#index)
+`## ow.crc16()`
+`####Описание`
+`Compute a Dallas Semiconductor 16 bit CRC.  This is required to check the integrity of data received from many 1-Wire devices.  Note that the CRC computed here is **not** what you'll get from the 1-Wire network, for two reasons:<br />`
+    `1) The CRC is transmitted bitwise inverted.<br />`
+    `2) Depending on the endian-ness of your processor, the binary representation of the two-byte return value may have a different byte order than the two bytes you get from 1-Wire. <br />`
 
+`####Синтаксис`
+`ow.crc16(buf, crc)`
 
-## ow.check_crc16()
-####Описание
-Compute the 1-Wire CRC16 and compare it against the received CRC. <br />
+`####Параметры`
+`buf:  string value, data to be calculated check sum in string. <br />`
+`crc:  crc starting value (optional)`
 
-####Синтаксис
-ow.check_crc16(buf, inverted_crc0, inverted_crc1, crc)
+`####Возвращаемые значения`
+`return The CRC16, as defined by Dallas Semiconductor.`
 
-####Параметры
-buf: string value, data to be calculated check sum in string. <br />
-inverted_crc0:  LSB of received CRC. <br />
-inverted_crc1:  MSB of received CRC. <br />
-crc:  crc starting value (optional)
+`####Пример`
 
-####Возвращаемые значения
-bool: true, if the CRC matches; false for dismatches.
+`####Смотрите также`
+`**-**   []()`
 
-####Пример
+`**-** [Содержание](#index)`
 
-####Смотрите также
-**-**   []()
 
+`#bit module`
 
-**-** [Содержание](#index)
 
+`##CONSTANT`
+`none`
 
-## ow.crc16()
-####Описание
-Compute a Dallas Semiconductor 16 bit CRC.  This is required to check the integrity of data received from many 1-Wire devices.  Note that the CRC computed here is **not** what you'll get from the 1-Wire network, for two reasons:<br />
-    1) The CRC is transmitted bitwise inverted.<br />
-    2) Depending on the endian-ness of your processor, the binary representation of the two-byte return value may have a different byte order than the two bytes you get from 1-Wire. <br />
 
-####Синтаксис
-ow.crc16(buf, crc)
+`## bit.bnot()`
+`####Описание`
+`Bitwise negation, equivalent to ~value in C.<br />`
 
-####Параметры
-buf:  string value, data to be calculated check sum in string. <br />
-crc:  crc starting value (optional)
+`####Синтаксис`
+`bit.bnot(value)`
 
-####Возвращаемые значения
-return The CRC16, as defined by Dallas Semiconductor.
+`####Параметры`
+`value: the number to negate.`
 
-####Пример
+`####Возвращаемые значения`
+`number: the bitwise negated value of the number.`
 
-####Смотрите также
-**-**   []()
+`####Пример`
 
-**-** [Содержание](#index)
+`####Смотрите также`
+`**-**   []()`
 
+`**-** [Содержание](#index)`
 
-#bit module
 
+`## bit.band()`
+`####Описание`
+`Bitwise AND, equivalent to val1 & val2 & ... & valn in C.<br />`
 
-##CONSTANT
-none
+`####Синтаксис`
+`bit.band(val1, val2, ... valn)`
 
+`####Параметры`
+`val1: first AND argument.<br />`
+`val2: second AND argument.<br />`
+`valn: nth AND argument.`
 
-## bit.bnot()
-####Описание
-Bitwise negation, equivalent to ~value in C.<br />
+`####Возвращаемые значения`
+`number: the bitwise AND of all the arguments.`
 
-####Синтаксис
-bit.bnot(value)
+`####Пример`
 
-####Параметры
-value: the number to negate.
+`####Смотрите также`
+`**-**   []()`
 
-####Возвращаемые значения
-number: the bitwise negated value of the number.
 
-####Пример
+`**-** [Содержание](#index)`
 
-####Смотрите также
-**-**   []()
 
-**-** [Содержание](#index)
+`## bit.bor()`
+`####Описание`
+`Bitwise OR, equivalent to val1 | val2 | ... | valn in C.<br />`
 
+`####Синтаксис`
+`bit.bor(val1, val2, ... valn)`
 
-## bit.band()
-####Описание
-Bitwise AND, equivalent to val1 & val2 & ... & valn in C.<br />
+`####Параметры`
+`val1: first OR argument.<br />`
+`val2: second OR argument.<br />`
+`valn: nth OR argument.`
 
-####Синтаксис
-bit.band(val1, val2, ... valn)
+`####Возвращаемые значения`
+`number: the bitwise OR of all the arguments.`
 
-####Параметры
-val1: first AND argument.<br />
-val2: second AND argument.<br />
-valn: nth AND argument.
+`####Пример`
 
-####Возвращаемые значения
-number: the bitwise AND of all the arguments.
+`####Смотрите также`
+`**-**   []()`
 
-####Пример
 
-####Смотрите также
-**-**   []()
+`**-** [Содержание](#index)`
 
 
-**-** [Содержание](#index)
+`## bit.bxor()`
+`####Описание`
+`Bitwise XOR, equivalent to val1 ^ val2 ^ ... ^ valn in C.<br />`
 
+`####Синтаксис`
+`bit.bxor(val1, val2, ... valn)`
 
-## bit.bor()
-####Описание
-Bitwise OR, equivalent to val1 | val2 | ... | valn in C.<br />
+`####Параметры`
+`val1: first XOR argument.<br />`
+`val2: second XOR argument.<br />`
+`valn: nth XOR argument.`
 
-####Синтаксис
-bit.bor(val1, val2, ... valn)
+`####Возвращаемые значения`
+`number: the bitwise XOR of all the arguments.`
 
-####Параметры
-val1: first OR argument.<br />
-val2: second OR argument.<br />
-valn: nth OR argument.
+`####Пример`
 
-####Возвращаемые значения
-number: the bitwise OR of all the arguments.
+`####Смотрите также`
+`**-**   []()`
 
-####Пример
 
-####Смотрите также
-**-**   []()
+`**-** [Содержание](#index)`
 
 
-**-** [Содержание](#index)
+`## bit.lshift()`
+`####Описание`
+`Left-shift a number, equivalent to value << shift in C.<br />`
 
+`####Синтаксис`
+`bit.lshift(value, shift)`
 
-## bit.bxor()
-####Описание
-Bitwise XOR, equivalent to val1 ^ val2 ^ ... ^ valn in C.<br />
+`####Параметры`
+`value: the value to shift.<br />`
+`shift: positions to shift.`
 
-####Синтаксис
-bit.bxor(val1, val2, ... valn)
+`####Возвращаемые значения`
+`number: the number shifted left`
 
-####Параметры
-val1: first XOR argument.<br />
-val2: second XOR argument.<br />
-valn: nth XOR argument.
+`####Пример`
 
-####Возвращаемые значения
-number: the bitwise XOR of all the arguments.
+`####Смотрите также`
+`**-**   []()`
 
-####Пример
+`**-** [Содержание](#index)`
 
-####Смотрите также
-**-**   []()
 
+`## bit.rshift()`
+`####Описание`
+`Logical right shift a number, equivalent to ( unsigned )value >> shift in C.<br />`
 
-**-** [Содержание](#index)
+`####Синтаксис`
+`bit.rshift(value, shift)`
 
+`####Параметры`
+`value: the value to shift.<br />`
+`shift: positions to shift.`
 
-## bit.lshift()
-####Описание
-Left-shift a number, equivalent to value << shift in C.<br />
+`####Возвращаемые значения`
+`number: the number shifted right (logically).`
 
-####Синтаксис
-bit.lshift(value, shift)
+`####Пример`
 
-####Параметры
-value: the value to shift.<br />
-shift: positions to shift.
+`####Смотрите также`
+`**-**   []()`
 
-####Возвращаемые значения
-number: the number shifted left
 
-####Пример
+`**-** [Содержание](#index)`
 
-####Смотрите также
-**-**   []()
 
-**-** [Содержание](#index)
+`## bit.arshift()`
+`####Описание`
+`Arithmetic right shift a number equivalent to value >> shift in C.<br />`
 
+`####Синтаксис`
+`bit.arshift(value, shift)`
 
-## bit.rshift()
-####Описание
-Logical right shift a number, equivalent to ( unsigned )value >> shift in C.<br />
+`####Параметры`
+`value: the value to shift.<br />`
+`shift: positions to shift.`
 
-####Синтаксис
-bit.rshift(value, shift)
+`####Возвращаемые значения`
+`number: the number shifted right (arithmetically).`
 
-####Параметры
-value: the value to shift.<br />
-shift: positions to shift.
+`####Пример`
 
-####Возвращаемые значения
-number: the number shifted right (logically).
+`####Смотрите также`
+`**-**   []()`
 
-####Пример
 
-####Смотрите также
-**-**   []()
+`**-** [Содержание](#index)`
 
 
-**-** [Содержание](#index)
+`## bit.bit()`
+`####Описание`
+`Generate a number with a 1 bit (used for mask generation). Equivalent to 1 << position in C.<br />`
 
+`####Синтаксис`
+`bit.bit(position)`
 
-## bit.arshift()
-####Описание
-Arithmetic right shift a number equivalent to value >> shift in C.<br />
+`####Параметры`
+`position: position of the bit that will be set to 1.`
 
-####Синтаксис
-bit.arshift(value, shift)
+`####Возвращаемые значения`
+`number: a number with only one 1 bit at position (the rest are set to 0).`
 
-####Параметры
-value: the value to shift.<br />
-shift: positions to shift.
+`####Пример`
 
-####Возвращаемые значения
-number: the number shifted right (arithmetically).
+`####Смотрите также`
+`**-**   []()`
 
-####Пример
 
-####Смотрите также
-**-**   []()
+`**-** [Содержание](#index)`
 
 
-**-** [Содержание](#index)
+`## bit.set()`
+`####Описание`
+`Set bits in a number.<br />`
 
+`####Синтаксис`
+`bit.set(value, pos1, pos2, ..., posn)`
 
-## bit.bit()
-####Описание
-Generate a number with a 1 bit (used for mask generation). Equivalent to 1 << position in C.<br />
+`####Параметры`
+`value: the base number.<br />`
+`pos1: position of the first bit to set.<br />`
+`pos2: position of the second bit to set.<br />`
+`posn: position of the nth bit to set.`
 
-####Синтаксис
-bit.bit(position)
+`####Возвращаемые значения`
+`number: the number with the bit(s) set in the given position(s).`
 
-####Параметры
-position: position of the bit that will be set to 1.
+`####Пример`
 
-####Возвращаемые значения
-number: a number with only one 1 bit at position (the rest are set to 0).
+`####Смотрите также`
+`**-**   []()`
 
-####Пример
 
-####Смотрите также
-**-**   []()
+`**-** [Содержание](#index)`
 
 
-**-** [Содержание](#index)
+`## bit.clear()`
+`####Описание`
+`Clear bits in a number.<br />`
 
+`####Синтаксис`
+`bit.clear(value, pos1, pos2, ..., posn)`
 
-## bit.set()
-####Описание
-Set bits in a number.<br />
+`####Параметры`
+`value: the base number.<br />`
+`pos1: position of the first bit to clear.<br />`
+`pos2: position of the second bit to clear.<br />`
+`posn: position of thet nth bit to clear.`
 
-####Синтаксис
-bit.set(value, pos1, pos2, ..., posn)
+`####Возвращаемые значения`
+`number: the number with the bit(s) cleared in the given position(s).`
 
-####Параметры
-value: the base number.<br />
-pos1: position of the first bit to set.<br />
-pos2: position of the second bit to set.<br />
-posn: position of the nth bit to set.
+`####Пример`
 
-####Возвращаемые значения
-number: the number with the bit(s) set in the given position(s).
+`####Смотрите также`
+`**-**   []()`
 
-####Пример
 
-####Смотрите также
-**-**   []()
+`**-** [Содержание](#index)`
 
 
-**-** [Содержание](#index)
+`## bit.isset()`
+`####Описание`
+`Test if a given bit is set.<br />`
 
+`####Синтаксис`
+`bit.isset(value, position)`
 
-## bit.clear()
-####Описание
-Clear bits in a number.<br />
+`####Параметры`
+`value: the value to test.<br />`
+`position: bit position to test.`
 
-####Синтаксис
-bit.clear(value, pos1, pos2, ..., posn)
+`####Возвращаемые значения`
+`boolean: true if the bit at the given position is 1, false otherwise.`
 
-####Параметры
-value: the base number.<br />
-pos1: position of the first bit to clear.<br />
-pos2: position of the second bit to clear.<br />
-posn: position of thet nth bit to clear.
+`####Пример`
 
-####Возвращаемые значения
-number: the number with the bit(s) cleared in the given position(s).
+`####Смотрите также`
+`**-**   []()`
 
-####Пример
 
-####Смотрите также
-**-**   []()
+`**-** [Содержание](#index)`
 
 
-**-** [Содержание](#index)
+`## bit.isclear()`
+`####Описание`
+`Test if a given bit is cleared.<br />`
 
+`####Синтаксис`
+`bit.isclear(value, position)`
 
-## bit.isset()
-####Описание
-Test if a given bit is set.<br />
+`####Параметры`
+`value: the value to test.<br />`
+`position: bit position to test.`
 
-####Синтаксис
-bit.isset(value, position)
+`####Возвращаемые значения`
+`boolean: true if the bit at the given position is 0, false othewise.`
 
-####Параметры
-value: the value to test.<br />
-position: bit position to test.
+`####Пример`
 
-####Возвращаемые значения
-boolean: true if the bit at the given position is 1, false otherwise.
+`####Смотрите также`
+`**-**   []()`
 
-####Пример
+`**-** [Содержание](#index)`
 
-####Смотрите также
-**-**   []()
+`#spi module`
+`##CONSTANT`
+`MASTER, SLAVE, CPHA_LOW, CPHA_HIGH, CPOL_LOW, CPOL_HIGH, DATABITS_8, DATABITS_16`
 
 
-**-** [Содержание](#index)
+`## spi.setup()`
+`####Описание`
+`setup spi configuration.<br />`
 
+`####Синтаксис`
+`spi.setup( id, mode, cpol, cpha, databits, clock )`
 
-## bit.isclear()
-####Описание
-Test if a given bit is cleared.<br />
+`####Параметры`
+`id: spi id number.<br />`
+`mode: MASTER or SLAVE(not supported yet).<br />`
+`cpol: CPOL_LOW or CPOL_HIGH, clock polarity.<br />`
+`cpha: CPHA_HIGH or CPHA_LOW, clock phase.<br />`
+`databits: DATABITS_8 or DATABITS_16.<br />`
+`clock: spi clock (not supported yet).`
 
-####Синтаксис
-bit.isclear(value, position)
+`####Возвращаемые значения`
+`number: 1.`
 
-####Параметры
-value: the value to test.<br />
-position: bit position to test.
+`####Пример`
 
-####Возвращаемые значения
-boolean: true if the bit at the given position is 0, false othewise.
+`####Смотрите также`
+`**-**   []()`
 
-####Пример
+`**-** [Содержание](#index)`
 
-####Смотрите также
-**-**   []()
 
-**-** [Содержание](#index)
+`## spi.send()`
+`####Описание`
+`send data to spi.<br />`
 
-#spi module
-##CONSTANT
-MASTER, SLAVE, CPHA_LOW, CPHA_HIGH, CPOL_LOW, CPOL_HIGH, DATABITS_8, DATABITS_16
+`####Синтаксис`
+`wrote = spi.send( id, data1, [data2], ..., [datan] )`
 
+`####Параметры`
+`id: spi id number.<br />`
+`data: data can be either a string, a table or an 8-bit number`
 
-## spi.setup()
-####Описание
-setup spi configuration.<br />
+`####Возвращаемые значения`
+`number: bytes writen count.`
 
-####Синтаксис
-spi.setup( id, mode, cpol, cpha, databits, clock )
+`####Пример`
 
-####Параметры
-id: spi id number.<br />
-mode: MASTER or SLAVE(not supported yet).<br />
-cpol: CPOL_LOW or CPOL_HIGH, clock polarity.<br />
-cpha: CPHA_HIGH or CPHA_LOW, clock phase.<br />
-databits: DATABITS_8 or DATABITS_16.<br />
-clock: spi clock (not supported yet).
+`####Смотрите также`
+`**-**   []()`
 
-####Возвращаемые значения
-number: 1.
+`**-** [Содержание](#index)`
 
-####Пример
 
-####Смотрите также
-**-**   []()
+`## spi.recv()`
+`####Описание`
+`recv data from spi.<br />`
 
-**-** [Содержание](#index)
+`####Синтаксис`
+`read = spi.recv( id, size )`
 
+`####Параметры`
+`id: spi id number.<br />`
+`size: data size want to read.`
 
-## spi.send()
-####Описание
-send data to spi.<br />
+`####Возвращаемые значения`
+`string: string bytes read from spi.`
 
-####Синтаксис
-wrote = spi.send( id, data1, [data2], ..., [datan] )
+`####Пример`
 
-####Параметры
-id: spi id number.<br />
-data: data can be either a string, a table or an 8-bit number
+`####Смотрите также`
+`**-**   []()`
 
-####Возвращаемые значения
-number: bytes writen count.
+`**-** [Содержание](#index)`
 
-####Пример
+`#mqtt module`
+`##CONSTANT`
 
-####Смотрите также
-**-**   []()
 
-**-** [Содержание](#index)
+`## mqtt.Client()`
+`####Описание`
+`Create a MQTT client.`
+`The client adheres to version 3.1.1 of the MQTT protocol, make sure that your broker supports and is correctly configured for version 3.1.1 of the MQTT protocol. The client is incompatible with brokers running version 3.1 of the MQTT protocol.`
 
 
-## spi.recv()
-####Описание
-recv data from spi.<br />
+`####Синтаксис`
+`mqtt.Client(clientid, keepalive, user, pass)`
 
-####Синтаксис
-read = spi.recv( id, size )
+`####Параметры`
+`clientid: the client id.<br />`
+`keepalive: keepalive second, a number.<br />`
+`user: user name, a string.<br />`
+`pass: user password, a string.`
 
-####Параметры
-id: spi id number.<br />
-size: data size want to read.
+`####Возвращаемые значения`
+`mqtt client.`
 
-####Возвращаемые значения
-string: string bytes read from spi.
+`####Пример`
+````lua`
+`-- init mqtt client with keepalive timer 120sec`
+`m = mqtt.Client("clientid", 120, "user", "password")`
 
-####Пример
+`-- setup Last Will and Testament (optional)`
+`-- Broker will publish a message with qos = 0, retain = 0, data = "offline" `
+`-- to topic "/lwt" if client don't send keepalive packet`
+`m:lwt("/lwt", "offline", 0, 0)`
 
-####Смотрите также
-**-**   []()
+`m:on("connect", function(con) print ("connected") end)`
+`m:on("offline", function(con) print ("offline") end)`
 
-**-** [Содержание](#index)
+`-- on publish message receive event`
+`m:on("message", function(conn, topic, data) `
+  `print(topic .. ":" ) `
+  `if data ~= nil then`
+    `print(data)`
+  `end`
+`end)`
 
-#mqtt module
-##CONSTANT
+`-- for secure: m:connect("192.168.11.118", 1880, 1)`
+`m:connect("192.168.11.118", 1880, 0, function(conn) print("connected") end)`
 
+`-- subscribe topic with qos = 0`
+`m:subscribe("/topic",0, function(conn) print("subscribe success") end)`
 
-## mqtt.Client()
-####Описание
-Create a MQTT client.
-The client adheres to version 3.1.1 of the MQTT protocol, make sure that your broker supports and is correctly configured for version 3.1.1 of the MQTT protocol. The client is incompatible with brokers running version 3.1 of the MQTT protocol.
+`-- publish a message with data = hello, QoS = 0, retain = 0`
+`m:publish("/topic","hello",0,0, function(conn) print("sent") end)`
 
+`m:close();`
+`-- you can call m:connect again`
+`````
+`####Смотрите также`
+`**-**   []()`
 
-####Синтаксис
-mqtt.Client(clientid, keepalive, user, pass)
+`**-** [Содержание](#index)`
 
-####Параметры
-clientid: the client id.<br />
-keepalive: keepalive second, a number.<br />
-user: user name, a string.<br />
-pass: user password, a string.
+`#mqtt client module`
 
-####Возвращаемые значения
-mqtt client.
 
-####Пример
-```lua
--- init mqtt client with keepalive timer 120sec
-m = mqtt.Client("clientid", 120, "user", "password")
+`## mqtt.client:lwt()`
+`####Описание`
+`setup Last Will and Testament (optional)<br />`
+`Broker will publish a message with qos = 0, retain = 0, data = "offline" <br />`
+`to topic "/lwt" if client don't send keepalive packet.`
 
--- setup Last Will and Testament (optional)
--- Broker will publish a message with qos = 0, retain = 0, data = "offline" 
--- to topic "/lwt" if client don't send keepalive packet
-m:lwt("/lwt", "offline", 0, 0)
+`####Синтаксис`
+`mqtt:lwt(topic, message, qos, retain)`
 
-m:on("connect", function(con) print ("connected") end)
-m:on("offline", function(con) print ("offline") end)
+`####Параметры`
+`topic: the topic to publish to, String.<br />`
+`message: the message to publish, Buffer or String.<br />`
+`qos: qos level, default 0.<br />`
+`retain: retain flag, default 0.`
 
--- on publish message receive event
-m:on("message", function(conn, topic, data) 
-  print(topic .. ":" ) 
-  if data ~= nil then
-    print(data)
-  end
-end)
+`####Возвращаемые значения`
+`nil.`
 
--- for secure: m:connect("192.168.11.118", 1880, 1)
-m:connect("192.168.11.118", 1880, 0, function(conn) print("connected") end)
+`####Пример`
 
--- subscribe topic with qos = 0
-m:subscribe("/topic",0, function(conn) print("subscribe success") end)
+`####Смотрите также`
+`**-**   []()`
 
--- publish a message with data = hello, QoS = 0, retain = 0
-m:publish("/topic","hello",0,0, function(conn) print("sent") end)
+`**-** [Содержание](#index)`
 
-m:close();
--- you can call m:connect again
-```
-####Смотрите также
-**-**   []()
+`## mqtt.client:connect()`
+`####Описание`
+`Connects to the broker specified by the given host, port, and secure options`
 
-**-** [Содержание](#index)
+`####Синтаксис`
+`mqtt:connect( host, port, secure, function(client) )`
 
-#mqtt client module
+`####Параметры`
+`host: host domain or ip, string.<br />`
+`port: number, broker port.<br />`
+`secure: 0 or 1, default 0.<br />`
+`function(client): when connected, call this function.`
 
+`####Возвращаемые значения`
+`nil.`
 
-## mqtt.client:lwt()
-####Описание
-setup Last Will and Testament (optional)<br />
-Broker will publish a message with qos = 0, retain = 0, data = "offline" <br />
-to topic "/lwt" if client don't send keepalive packet.
+`####Пример`
 
-####Синтаксис
-mqtt:lwt(topic, message, qos, retain)
+`####Смотрите также`
+`**-**   []()`
 
-####Параметры
-topic: the topic to publish to, String.<br />
-message: the message to publish, Buffer or String.<br />
-qos: qos level, default 0.<br />
-retain: retain flag, default 0.
+`**-** [Содержание](#index)`
 
-####Возвращаемые значения
-nil.
 
-####Пример
+`## mqtt.client:close()`
+`####Описание`
+`close connection to the broker.`
 
-####Смотрите также
-**-**   []()
+`####Синтаксис`
+`mqtt:close()`
 
-**-** [Содержание](#index)
+`####Параметры`
+`nil`
 
-## mqtt.client:connect()
-####Описание
-Connects to the broker specified by the given host, port, and secure options
+`####Возвращаемые значения`
+`nil.`
 
-####Синтаксис
-mqtt:connect( host, port, secure, function(client) )
+`####Пример`
 
-####Параметры
-host: host domain or ip, string.<br />
-port: number, broker port.<br />
-secure: 0 or 1, default 0.<br />
-function(client): when connected, call this function.
+`####Смотрите также`
+`**-**   []()`
 
-####Возвращаемые значения
-nil.
+`**-** [Содержание](#index)`
 
-####Пример
 
-####Смотрите также
-**-**   []()
+`## mqtt.client:publish()`
+`####Описание`
+`Publish a message`
 
-**-** [Содержание](#index)
+`####Синтаксис`
+`mqtt:publish( topic, payload, qos, retain, function(client) )`
 
+`####Параметры`
+`topic: the topic to publish to, string<br />`
+`message: the message to publish, string<br />`
+`qos: qos level, default 0<br />`
+`retain: retain flag, default 0<br />`
+`function(client): callback fired when PUBACK received.<br />`
 
-## mqtt.client:close()
-####Описание
-close connection to the broker.
+`####Возвращаемые значения`
+`nil.`
 
-####Синтаксис
-mqtt:close()
+`####Пример`
 
-####Параметры
-nil
+`####Смотрите также`
+`**-**   []()`
 
-####Возвращаемые значения
-nil.
+`**-** [Содержание](#index)`
 
-####Пример
 
-####Смотрите также
-**-**   []()
+`## mqtt.client:subscribe()`
+`####Описание`
+`Subscribe to a topic or topics`
 
-**-** [Содержание](#index)
+`####Синтаксис`
+`mqtt:subscribe(topic, qos, function(client, topic, message))`
 
+`####Параметры`
+`topic: a string topic to subscribe to<br />`
+`qos: qos subscription level, default 0<br />`
+`function(client, topic, message): callback fired when message received.<br />`
 
-## mqtt.client:publish()
-####Описание
-Publish a message
+`####Возвращаемые значения`
+`nil.`
 
-####Синтаксис
-mqtt:publish( topic, payload, qos, retain, function(client) )
+`####Пример`
 
-####Параметры
-topic: the topic to publish to, string<br />
-message: the message to publish, string<br />
-qos: qos level, default 0<br />
-retain: retain flag, default 0<br />
-function(client): callback fired when PUBACK received.<br />
+`####Смотрите также`
+`**-**   []()`
 
-####Возвращаемые значения
-nil.
+`**-** [Содержание](#index)`
 
-####Пример
 
-####Смотрите также
-**-**   []()
+`## mqtt.client:on()`
+`####Описание`
+`register callback function to event.`
 
-**-** [Содержание](#index)
+`####Синтаксис`
+`mqtt:on(event, function(client, [topic], [message]))`
 
+`####Параметры`
+`event: string, which can be: "connect", "message", "offline"<br />`
+`function cb(client, [topic], [message]): callback function. The first param is the client.<br />`
+`If event is "message",  the 2nd and 3rd param are received topic and message in string.`
 
-## mqtt.client:subscribe()
-####Описание
-Subscribe to a topic or topics
+`####Возвращаемые значения`
+`nil.`
 
-####Синтаксис
-mqtt:subscribe(topic, qos, function(client, topic, message))
+`####Пример`
 
-####Параметры
-topic: a string topic to subscribe to<br />
-qos: qos subscription level, default 0<br />
-function(client, topic, message): callback fired when message received.<br />
+`####Смотрите также`
+`**-**   []()`
 
-####Возвращаемые значения
-nil.
-
-####Пример
-
-####Смотрите также
-**-**   []()
-
-**-** [Содержание](#index)
-
-
-## mqtt.client:on()
-####Описание
-register callback function to event.
-
-####Синтаксис
-mqtt:on(event, function(client, [topic], [message]))
-
-####Параметры
-event: string, which can be: "connect", "message", "offline"<br />
-function cb(client, [topic], [message]): callback function. The first param is the client.<br />
-If event is "message",  the 2nd and 3rd param are received topic and message in string.
-
-####Возвращаемые значения
-nil.
-
-####Пример
-
-####Смотрите также
-**-**   []()
-
-**-** [Содержание](#index)
+`**-** [Содержание](#index)`
