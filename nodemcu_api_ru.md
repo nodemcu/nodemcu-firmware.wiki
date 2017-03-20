@@ -61,204 +61,202 @@
  - [wifi.sta.getmac()](#wifistagetmac)
  - [wifi.sta.setmac()](#wifistasetmac)
  - [wifi.sta.getap()](#wifistagetap)
- `- [wifi.sta.status()](#wifistastatus)
- `- [wifi.sta.getbroadcast()](#wifistagetbroadcast)
+ - [wifi.sta.status()](#wifistastatus)
+ - [wifi.sta.getbroadcast()](#wifistagetbroadcast)
  
-`###wifi.ap точка доступа
- `- [wifi.ap.config()](#wifiapconfig)
- `- [wifi.ap.getip()](#wifiapgetip)
- `- [wifi.ap.setip()](#wifiapsetip)
- `- [wifi.ap.getmac()](#wifiapgetmac)
- `- [wifi.ap.setmac()](#wifiapsetmac)
- `- [wifi.ap.getbroadcast()](#wifiapgetbroadcast)
+###wifi.ap точка доступа
+ - [wifi.ap.config()](#wifiapconfig)
+ - [wifi.ap.getip()](#wifiapgetip)
+ - [wifi.ap.setip()](#wifiapsetip)
+ - [wifi.ap.getmac()](#wifiapgetmac)
+ - [wifi.ap.setmac()](#wifiapsetmac)
+ - [wifi.ap.getbroadcast()](#wifiapgetbroadcast)
 
-`###timer 
- `- [tmr.delay()](#tmrdelay)
- `- [tmr.now()](#tmrnow)
- `- [tmr.alarm()](#tmralarm)
- `- [tmr.stop()](#tmrstop)
- `- [tmr.wdclr()](#tmrwdclr)
- `- [tmr.time()](#tmrtime)
+###timer 
+ - [tmr.delay()](#tmrdelay)
+ - [tmr.now()](#tmrnow)
+ - [tmr.alarm()](#tmralarm)
+ - [tmr.stop()](#tmrstop)
+ - [tmr.wdclr()](#tmrwdclr)
+ - [tmr.time()](#tmrtime)
 
-`###gpio`
- `- [gpio.mode()](#gpiomode)
- `- [gpio.read()](#gpioread)
- `- [gpio.write()](#gpiowrite)
- `- [gpio.trig()](#gpiotrig)
+###gpio
+ - [gpio.mode()](#gpiomode)
+ - [gpio.read()](#gpioread)
+ - [gpio.write()](#gpiowrite)
+ - [gpio.trig()](#gpiotrig)
 
-`###pwm ШИМ
-`- [pwm.setup()](#pwmsetup)
-`- [pwm.close()](#pwmclose)
-`- [pwm.start()](#pwmstart)
-`- [pwm.stop()](#pwmstop)
-`- [pwm.setclock()](#pwmsetclock)
-`- [pwm.getclock()](#pwmgetclock)
-`- [pwm.setduty()](#pwmsetduty)
-`- [pwm.getduty()](#pwmgetduty)
+###pwm ШИМ
+- [pwm.setup()](#pwmsetup)
+- [pwm.close()](#pwmclose)
+- [pwm.start()](#pwmstart)
+- [pwm.stop()](#pwmstop)
+- [pwm.setclock()](#pwmsetclock)
+- [pwm.getclock()](#pwmgetclock)
+- [pwm.setduty()](#pwmsetduty)
+- [pwm.getduty()](#pwmgetduty)
 
-`###net module
- `- [net.createServer()](#netcreateserver)
- `- [net.createConnection()](#netcreateconnection)
+###net module
+ - [net.createServer()](#netcreateserver)
+ - [net.createConnection()](#netcreateconnection)
 
-`###net.server sub-module
- `- [net.server:listen()](#netserverlisten)
- `- [net.server:close()](#netserverclose)
+###net.server sub-module
+ - [net.server:listen()](#netserverlisten)
+ - [net.server:close()](#netserverclose)
 
-`###net.socket sub-module
- `- [net.socket:connect()](#netsocketconnect)
- `- [net.socket:send()](#netsocketsend)
- `- [net.socket:on()](#netsocketon)
- `- [net.socket:close()](#netsocketclose)
- `- [net.socket:dns()](#netsocketdns)
+###net.socket sub-module
+ - [net.socket:connect()](#netsocketconnect)
+ - [net.socket:send()](#netsocketsend)
+ - [net.socket:on()](#netsocketon)
+ - [net.socket:close()](#netsocketclose)
+ - [net.socket:dns()](#netsocketdns)
 
-`###i2c module
- `- [i2c.setup()](#i2csetup)
- `- [i2c.start()](#i2cstart)
- `- [i2c.stop()](#i2cstop)
- `- [i2c.address()](#i2caddress)
- `- [i2c.write()](#i2cwrite)
- `- [i2c.read()](#i2cread)
+###i2c module
+ - [i2c.setup()](#i2csetup)
+ - [i2c.start()](#i2cstart)
+ - [i2c.stop()](#i2cstop)
+ - [i2c.address()](#i2caddress)
+ - [i2c.write()](#i2cwrite)
+ - [i2c.read()](#i2cread)
 
-`###adc module
- `- [adc.read()](#adcread)
+###adc module
+ - [adc.read()](#adcread)
 
-`###uart module
- `- [uart.setup()](#uartsetup)
- `- [uart.on()](#uarton)
- `- [uart.write()](#uartwrite)
+###uart module
+ - [uart.setup()](#uartsetup)
+ - [uart.on()](#uarton)
+ - [uart.write()](#uartwrite)
 
-`###1-wire module
- `- [ow.setup()](#owsetup)
- `- [ow.reset()](#owreset)
- `- [ow.skip()](#owskip)
- `- [ow.select()](#owselect)
- `- [ow.write()](#owwrite)
- `- [ow.write_bytes()](#owwritebytes)
- `- [ow.read()](#owread)
- `- [ow.read_bytes()](#owreadbytes)
- `- [ow.depower()](#owdepower)
- `- [ow.reset_search()](#owresetsearch)
- `- [ow.target_search()](#owtargetsearch)
- `- [ow.search()](#owsearch)
- `- [ow.crc8()](#owcrc8)
- `- [ow.check_crc16()](#owcheckcrc16)
- `- [ow.crc16()](#owcrc16)
+###1-wire module
+ - [ow.setup()](#owsetup)
+ - [ow.reset()](#owreset)
+ - [ow.skip()](#owskip)
+ - [ow.select()](#owselect)
+ - [ow.write()](#owwrite)
+ - [ow.write_bytes()](#owwritebytes)
+ - [ow.read()](#owread)
+ - [ow.read_bytes()](#owreadbytes)
+ - [ow.depower()](#owdepower)
+ - [ow.reset_search()](#owresetsearch)
+ - [ow.target_search()](#owtargetsearch)
+ - [ow.search()](#owsearch)
+ - [ow.crc8()](#owcrc8)
+ - [ow.check_crc16()](#owcheckcrc16)
+ - [ow.crc16()](#owcrc16)
 
-`###bit module
- `- [bit.bnot()](#bitbnot)
- `- [bit.band()](#bitband)
- `- [bit.bor()](#bitbor)
- `- [bit.bxor()](#bitbxor)
- `- [bit.lshift()](#bitlshift)
- `- [bit.rshift()](#bitrshift)
- `- [bit.arshift()](#bitarshift)
- `- [bit.bit()](#bitbit)
- `- [bit.set()](#bitset)
- `- [bit.clear()](#bitclear)
- `- [bit.isset()](#bitisset)
- `- [bit.isclear()](#bitisclear)
+###bit module
+ - [bit.bnot()](#bitbnot)
+ - [bit.band()](#bitband)
+ - [bit.bor()](#bitbor)
+ - [bit.bxor()](#bitbxor)
+ - [bit.lshift()](#bitlshift)
+ - [bit.rshift()](#bitrshift)
+ - [bit.arshift()](#bitarshift)
+ - [bit.bit()](#bitbit)
+ - [bit.set()](#bitset)
+ - [bit.clear()](#bitclear)
+ - [bit.isset()](#bitisset)
+ - [bit.isclear()](#bitisclear)
+###spi module
+ - [spi.setup()](#spisetup)
+ - [spi.send()](#spisend)
+ - [spi.recv()](#spirecv)
+###mqtt module
+ - [mqtt.Client()](#mqttclient)
 
-`###spi module
- `- [spi.setup()](#spisetup)
- `- [spi.send()](#spisend)
- `- [spi.recv()](#spirecv)
+###mqtt.client sub-module
+ - [mqtt.client:lwt()](#mqttclientlwt)
+ - [mqtt.client:connect()](#mqttclientconnect)
+ - [mqtt.client:close()](#mqttclientclose)
+ - [mqtt.client:publish()](#mqttclientpublish)
+ - [mqtt.client:subscribe()](#mqttclientsubscribe)
+ - [mqtt.client:on()](#mqttclienton)
 
-`###mqtt module
- `- [mqtt.Client()](#mqttclient)
+**-**[Содержание](#index)
 
-`###mqtt.client sub-module
- `- [mqtt.client:lwt()](#mqttclientlwt)
- `- [mqtt.client:connect()](#mqttclientconnect)
- `- [mqtt.client:close()](#mqttclientclose)
- `- [mqtt.client:publish()](#mqttclientpublish)
- `- [mqtt.client:subscribe()](#mqttclientsubscribe)
- `- [mqtt.client:on()](#mqttclienton)
+##Новая таблица GPIO (начиная с версии 20141219 и более поздние)
 
-`**-**[Содержание](#index)
+##new_gpio_map
 
-`##Новая таблица GPIO (начиная с версии 20141219 и более поздние)
-
-`##new_gpio_map
-
-`| IO индекс| ESP8266 пин | IO индекс| ESP8266 пин |
-`|---------:|:------------|---------:|:------------|
-`|    0 [*] | GPIO16      |        7 | GPIO13      |        `
-`|        1 | GPIO5       |        8 | GPIO15      |
-`|        2 | GPIO4       |        9 | GPIO3       |
-`|        3 | GPIO0       |       10 | GPIO1       |
-`|        4 | GPIO2       |       11 | GPIO9       |
-`|        5 | GPIO14      |       12 | GPIO10      |
-`|        6 | GPIO12      |          |             |
+| IO индекс| ESP8266 пин | IO индекс| ESP8266 пин |
+|---------:|:------------|---------:|:------------|
+|    0 [*] | GPIO16      |        7 | GPIO13      |        `
+|        1 | GPIO5       |        8 | GPIO15      |
+|        2 | GPIO4       |        9 | GPIO3       |
+|        3 | GPIO0       |       10 | GPIO1       |
+|        4 | GPIO2       |       11 | GPIO9       |
+|        5 | GPIO14      |       12 | GPIO10      |
+|        6 | GPIO12      |          |             |
 
 
-`** [*] D0(GPIO16) может быть использован только как gpio чтение/запись. Нет поддержки прерываний. Нет pwm/i2c/ow **
+** [*] D0(GPIO16) может быть использован только как gpio чтение/запись. Нет поддержки прерываний. Нет pwm/i2c/ow **
 
-`**-**[Содержание](#index)
+**-**[Содержание](#index)
 
-`##Старая таблица GPIO (до версии 20141212)
+##Старая таблица GPIO (до версии 20141212)
 
-`##old_gpio_map
-`| IO индекс| ESP8266 пин | IO индекс| ESP8266 пин |
-`|---------:|:------------|---------:|:------------|
-`|        0 | GPIO12      |        6 | GPIO9       |
-`|        1 | GPIO13      |        7 | GPIO10      |
-`|        2 | GPIO14      |        8 | GPIO0       |
-`|        3 | GPIO15      |        9 | GPIO2       |
-`|        4 | GPIO3       |       10 | GPIO4       |
-`|        5 | GPIO1       |       11 | GPIO5       |
+##old_gpio_map
+| IO индекс| ESP8266 пин | IO индекс| ESP8266 пин |
+|---------:|:------------|---------:|:------------|
+|        0 | GPIO12      |        6 | GPIO9       |
+|        1 | GPIO13      |        7 | GPIO10      |
+|        2 | GPIO14      |        8 | GPIO0       |
+|        3 | GPIO15      |        9 | GPIO2       |
+|        4 | GPIO3       |       10 | GPIO4       |
+|        5 | GPIO1       |       11 | GPIO5       |
   
-`**-**[Содержание](#index)
+**-**[Содержание](#index)
 
-`#Как прошить NodeMCU`
-`###Адрес`
+#Как прошить NodeMCU
+###Адрес
 
-`nodemcu_512k.bin: 0x00000<br />`
-`Используйте NodeMCU flash tool:<br />`
-`[nodemcu-flasher](https://github.com/nodemcu/nodemcu-flasher)`
-`или любую другую программу`
+nodemcu_512k.bin: 0x00000<br />
+Используйте NodeMCU flash tool:<br />
+[nodemcu-flasher](https://github.com/nodemcu/nodemcu-flasher)
+или любую другую программу
 
-`#node`
-`## node.restart()`
-`####Описание`
-`Перезагрузка устройства`
+#node
+## node.restart()
+####Описание
+Перезагрузка устройства
 
-`####Синтакс`
-`node.restart()`
+####Синтакс
+node.restart()
 
-`####Параметры`
+####Параметры
  `- `nil``
 
-`####Возвращаемые значения`
+####Возвращаемые значения
  `- `nil``
 
-`####Пример`
+####Пример`
    
 ````lua`
-    `node.restart();`
+    node.restart();
 `````
 
-`####Смотри также`
- `- [Содержание](#index)`
+####Смотри также
+ - [Содержание](#index)
 
 
-`## node.dsleep()`
-`####Описание`
-`Переход в режим глубокого сна, просыпается по таймауту`
+## node.dsleep()
+####Описание
+Переход в режим глубокого сна, просыпается по таймауту
 
-`####Синтаксис`
+####Синтаксис
 ``node.dsleep(us, option)``
 
-`**Примечание:** Эта функция может быть использована только тогда, когда esp8266 PIN32(RST) и PIN8(XPD_DCDC aka GPIO16) соединены вместе.`
+**Примечание:** Эта функция может быть использована только тогда, когда esp8266 PIN32(RST) и PIN8(XPD_DCDC aka GPIO16) соединены вместе.
 
-`####Параметры`
- `- `us`: number(Integer) или nil, время в микросекундах. Если us = 0, то засыпает "навсегда". Если us = nil, время сна не будет установлено.`
+####Параметры`
+ - `us`: number(Integer) или nil, время в микросекундах. Если us = 0, то засыпает "навсегда". Если us = nil, время сна не будет установлено.
 
- `- `option`: number(Integer) or nil. Если option = nil, будет установлено предыдущее значение по умолчанию.`
+ - `option`: number(Integer) or nil. Если option = nil, будет установлено предыдущее значение по умолчанию.
 
-`####Возвращает`
+####Возвращает
 `- `nil``
 
-`####Пример`
+####Пример
 
 ````lua`
     `--do nothing`
@@ -271,8 +269,8 @@
     `node.dsleep(nil,4)`
 `````
 
-`####Смотри также`
-`**-** [Содержание](#index)`
+####Смотри также
+**-** [Содержание](#index)
 
 
 `## node.info()`
