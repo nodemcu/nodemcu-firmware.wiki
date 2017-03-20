@@ -227,14 +227,14 @@ node.restart()
  - `nil`
 
 ####Возвращаемые значения
- `- `nil``
+ - `nil`
 
 ####Пример
    
 ````
     lua
     node.restart();
-`````
+````
 
 ####Смотри также
  - [Содержание](#index)
@@ -292,8 +292,8 @@ node.restart()
  - `chipid` (number)
  - `flashid` (number)
  - `flashsize` (number)
- - `flashmode` (number)`
- - `flashspeed` (number)`
+ - `flashmode` (number)
+ - `flashspeed` (number)
 
 ####Пример
 
@@ -352,311 +352,311 @@ number:flash ID
 **-** [Содержание](#index)
 
 
-`## node.heap()`
-`####Описание`
-`Возвращает размер свободной памяти в байтах`
+## node.heap()
+####Описание
+Возвращает размер свободной памяти в байтах
 
-`####Синтаксис`
+####Синтаксис
 `node.heap()`
 
-`####Параметры`
+####Параметры
 `nil`
 
-`####Возвращает`
-`number: размер свободной памяти в байтах`
+####Возвращает
+number: размер свободной памяти в байтах
 
-`####Пример`
+####Пример
 
-````lua`
-    `heap_size = node.heap();`
-`````
+```
+    heap_size = node.heap();
+```
 
-`####Смотри также`
-`**-** [Содержание](#index)`
+####Смотри также
+**-** [Содержание](#index)
 
 
-`## node.key()`
-`####Описание`
-`Задает функцию, вызываемую при нажатии ключа, ключ подключен к GPIO16.`
+## node.key()
+####Описание
+Задает функцию, вызываемую при нажатии ключа, ключ подключен к GPIO16.
 
-`####Синтаксис`
+####Синтаксис
 `node.key(type, function())`
 
-`####Параметры`
-`type: тип нажатия, строка "long" или "short". long: нажать и удерживать более 3 сек, short: короткое нажатие(менее 3 сек)<br />`
-`function(): пользовательская функция, которая будет выполнена при нажатии ключа. Если nil, отменяет вызов функции по нажатию.<br />`
-`Действие по умолчанию: long: изменяет частоту мерцания светодиода,  short: сброс чипа`
+####Параметры
+type: тип нажатия, строка "long" или "short". long: нажать и удерживать более 3 сек, short: короткое нажатие(менее 3 сек)<br />
+function(): пользовательская функция, которая будет выполнена при нажатии ключа. Если nil, отменяет вызов функции по нажатию.<br />
+Действие по умолчанию: long: изменяет частоту мерцания светодиода,  short: сброс чипа
 
-`####Возвращаемые значения`
+####Возвращаемые значения
 `nil`
 
-`####Пример    `
-````lua`
-    `node.key("long", function() print('hello world') end)`
-`````
+####Пример    
+```lua
+    node.key("long", function() print('hello world') end)
+```
 
-`####Смотрите также`
-`**-** [node.led](#nodeled)`
+####Смотрите также
+**-** [node.led](#nodeled)
 
-`**-** [Содержание](#index)`
+**-** [Содержание](#index)
 
 
-`## node.led()`
-`####Описание`
-`Задает время включения/выключения светодиода, подключенного к GPIO16, аналогично node.key()`
+## node.led()
+####Описание
+Задает время включения/выключения светодиода, подключенного к GPIO16, аналогично node.key()
 
-`####Синтаксис`
+####Синтаксис
 `node.led(low, high)`
 
-`####Параметры`
-`Low: время нахождения светодиода в ВЫКЛЮЧЕННОМ состоянии, При low=0 светодио включен всегда. Время задается в миллисекундах, разрешение: 80~100мс<br />`
-`High: время нахождения светодиода в ВКЛЮЧЕННОМ состоянии. Время задается в миллисекундах, разрешение: 80~100мс`
+####Параметры
+Low: время нахождения светодиода в ВЫКЛЮЧЕННОМ состоянии, При low=0 светодио включен всегда. Время задается в миллисекундах, разрешение: 80~100мс<br />
+High: время нахождения светодиода в ВКЛЮЧЕННОМ состоянии. Время задается в миллисекундах, разрешение: 80~100мс
 
-`####Возвращаемые значения`
+####Возвращаемые значения
 `nil`
 
-`####Пример`
+####Пример
 
-````lua`
-    `-- светодиод включен постоянно`
-    `node.led(0);`
-`````
+```lua
+    -- светодиод включен постоянно
+    node.led(0);
+```
 
-`####Смотрите также`
-`**-** [node.key](#nodekey)`
+####Смотрите также
+**-** [node.key](#nodekey)
 
-`**-** [Содержание](#index)`
+**-** [Содержание](#index)
 
 
-`## node.input()`
-`####Описание`
-`Принимает строку и передает ее на выполнение в Lua интепретатор.<br />`
-`Аналогично pcall(loadstring(str)), но поддерживает значения, состоящие из нескольких строк.`
+## node.input()
+####Описание
+Принимает строку и передает ее на выполнение в Lua интепретатор.<br />
+Аналогично pcall(loadstring(str)), но поддерживает значения, состоящие из нескольких строк.
 
-`####Синтаксис`
+####Синтаксис
 `node.input(str)`
 
-`####Параметры`
-`str: Lua порция, чанк (chunk)`
+####Параметры
+str: Lua порция, чанк (chunk)
 
-`####Возвращаемые значения`
+####Возвращаемые значения
 `nil`
 
-`####Пример`
+####Пример
 
-````lua`
-    `-- never use node.input() in console. no effect.`
-    `sk:on("receive", function(conn, payload) node.input(payload) end)`
-`````
+```
+    -- never use node.input() in console. no effect.
+    sk:on("receive", function(conn, payload) node.input(payload) end)
+```
 
-`####Смотрите также`
-`**-**   []()`
+####Смотрите также
+**-**   []()
 
-`**-** [Содержание](#index)`
+**-** [Содержание](#index)
 
 
-`## node.output()`
-`####Описание`
-`Прямой вывод из lua интерпретатора в функцию`
+## node.output()
+####Описание
+Прямой вывод из lua интерпретатора в функцию
 
-`####Синтаксис`
+####Синтаксис
 `node.output(function(str), serial_debug)`
 
-`####Параметры`
-`function(str): функция, принимающая str (может передать данные в сокет).<br />`
-`serial_debug: 1 вывод также в последовательный порт. 0: без вывода в последовательный порт`
+####Параметры
+function(str): функция, принимающая str (может передать данные в сокет).<br />
+serial_debug: 1 вывод также в последовательный порт. 0: без вывода в последовательный порт
 
-`####Возвращаемые значения`
+####Возвращаемые значения
 `nil`
 
-`####Пример`
+####Пример
 
-````lua`
-    `function tonet(str)`
-      `sk:send(str)`
-      `-- print(str) WRONG!!! never ever print something in this function`
-      `-- because this will cause a recursive function call!!!`
-    `end`
-    `node.ouput(tonet, 1)  -- serial also get the lua output.`
-`````
+```
+    function tonet(str)
+      sk:send(str)
+      -- print(str) WRONG!!! never ever print something in this function
+      -- because this will cause a recursive function call!!!
+    end
+    node.ouput(tonet, 1)  -- serial also get the lua output.
+```
 
-````lua`
-    `-- a simple telnet server`
-    `s=net.createServer(net.TCP) `
-    `s:listen(2323,function(c) `
-       `con_std = c `
-       `function s_output(str) `
-          `if(con_std~=nil) `
-             `then con_std:send(str) `
-          `end `
-       `end `
-       `node.output(s_output, 0)   -- re-direct output to function s_ouput.`
-       `c:on("receive",function(c,l) `
-          `node.input(l)           -- works like pcall(loadstring(l)) but support multiple separate line`
-       `end) `
-       `c:on("disconnection",function(c) `
-          `con_std = nil `
-          `node.output(nil)        -- un-regist the redirect output function, output goes to serial`
-       `end) `
-    `end)`
-`````
+```lua
+    -- a simple telnet server
+    s=net.createServer(net.TCP) 
+    s:listen(2323,function(c) 
+       con_std = c `
+       function s_output(str) 
+          if(con_std~=nil) 
+             then con_std:send(str) 
+          end 
+       end 
+       node.output(s_output, 0)   -- re-direct output to function s_ouput.
+       c:on("receive",function(c,l) 
+          node.input(l)           -- works like pcall(loadstring(l)) but support multiple separate line
+       end) 
+       c:on("disconnection",function(c) 
+          con_std = nil 
+          node.output(nil)        -- un-regist the redirect output function, output goes to serial
+       end) 
+    end)
+```
 
-`####Смотрите также`
-`**-**   []()`
+####Смотрите также
+**-**   []()
 
-`**-** [Содержание](#index)`
+**-** [Содержание](#index)
 
 
-`## node.readvdd33()`
-`####Описание`
-`Считывает значение напряжения на пине vdd33`
+## node.readvdd33()
+####Описание
+Считывает значение напряжения на пине vdd33
 
-`####Синтаксис`
+####Синтаксис
 `node.readvdd33()`
 
-`####Параметры`
-`нет`
-`####Возвращаемые значения`
-`mV`
+####Параметры
+нет
+####Возвращаемые значения
+mV
 
-`####Пример`
+####Пример
 
-````lua`
-    `print(node.readvdd33())`
-`````
-`output`
-`>3345`
+```
+    print(node.readvdd33())
+```
+output
+>3345
 
-````lua`
-    `v = node.readvdd33() / 1000`
-    `print(v)`
-    `v=nil`
-`````
-`output`
-`>3.315`
+```lua
+    v = node.readvdd33() / 1000
+    print(v)
+    v=nil
+```
+output
+>3.315
 
-`####Смотрите также`
-`**-**   []()`
+####Смотрите также
+**-**   []()
 
-`**-** [Содержание](#index)`
+**-** [Содержание](#index)
 
-`## node.compile()`
-`####Описание`
-`Компилирует lua текстовый файл в бинарный lua файл и сохраняет его с расширением .lc`
+## node.compile()
+####Описание
+Компилирует lua текстовый файл в бинарный lua файл и сохраняет его с расширением .lc
 
-`####Синтаксис`
+####Синтаксис
 `node.compile("file.lua")`
 
-`####Параметры`
-`lua текстовый файл с расширением ".lua"`
-`####Возвращаемые значения`
+####Параметры
+lua текстовый файл с расширением ".lua"
+####Возвращаемые значения
 `nil`
 
-`####Пример`
+####Пример
 
-````lua`
-  `file.open("hello.lua","w+")`
-  `file.writeline([[print("hello nodemcu")]])`
-  `file.writeline([[print(node.heap())]])`
-  `file.close()`
+```lua
+  file.open("hello.lua","w+")
+  file.writeline([[print("hello nodemcu")]])
+  file.writeline([[print(node.heap())]])
+  file.close()
 
-  `node.compile("hello.lua")`
-  `dofile("hello.lua")`
-  `dofile("hello.lc")`
-`````
+  node.compile("hello.lua")
+  dofile("hello.lua")
+  dofile("hello.lc")
+```
 
-`####Смотрите также`
-`**-**   []()`
+####Смотрите также
+**-**   []()
 
-`**-** [Содержание](#index)`
+**-** [Содержание](#index)
 
 
-`#file module`
-`## file.remove()`
-`####Описание`
-`Удаляет файл из файловой системы`
+#file module
+## file.remove()
+####Описание
+Удаляет файл из файловой системы
 
-`####Синтаксис`
+####Синтаксис
 `file.remove(filename)`
 
-`####Параметры`
-`filename: имя файла для удаления`
+####Параметры
+filename: имя файла для удаления
 
-`####Возвращаемые значения`
+####Возвращаемые значения
 `nil`
 
-`####Пример`
+####Пример
 
-````lua`
-    `-- remove "foo.lua" from file system.`
-    `file.remove("foo.lua")`
-`````
+```lua
+    -- remove "foo.lua" from file system.
+    file.remove("foo.lua")
+```
 
-`####Смотрите также`
-`**-**   [file.open()](#file_open)<br />`
-`**-**   [file.close()](#file_close)`
+####Смотрите также
+**-**   [file.open()](#file_open)<br />
+**-**   [file.close()](#file_close)
 
-`**-** [Содержание](#index)`
+**-** [Содержание](#index)
 
 
-`## file.open()`
-`####Описание`
-`Открывает файл для чтения/записи`
+## file.open()
+####Описание
+Открывает файл для чтения/записи
 
-`####Синтаксис`
+####Синтаксис
 `file.open(filename, mode)`
 
-`####Параметры`
-`filename: имя файла, папки/каталоги не поддерживаются<br />`
-`режим:<br />`
-   `"r": чтение (по умолчанию)<br />`
-   `"w": запись<br />`
-   `"a": добавление<br />`
-   `"r+": обновление, все предыдущие данные сохраняются<br />`
-   `"w+": обновление, все предыдущие данные удаляются<br />`
-   `"a+": добавление c обновлением, предыдущие данные сохраняются, запись доступна только в конец файла`
+####Параметры
+filename: имя файла, папки/каталоги не поддерживаются<br />
+режим:<br />
+   "r": чтение (по умолчанию)<br />
+   "w": запись<br />
+   "a": добавление<br />
+   "r+": обновление, все предыдущие данные сохраняются<br />
+   "w+": обновление, все предыдущие данные удаляются<br />
+   "a+": добавление c обновлением, предыдущие данные сохраняются, запись доступна только в конец файла
 
-`####Возвращаемые значения`
-`nil: файл не существует или не может быть открыт`
-`true: успешное открытие файла`
+####Возвращаемые значения
+nil: файл не существует или не может быть открыт
+true: успешное открытие файла
 
-`####Пример`
+####Пример
 
-````lua`
-    `-- open 'init.lua', print the first line.`
-    `file.open("init.lua", "r")`
-    `print(file.readline())`
-    `file.close()`
-`````
+```lua
+    -- open 'init.lua', print the first line.
+    file.open("init.lua", "r")
+    print(file.readline())
+    file.close()
+```
 
-`####Смотрите также`
-`**-**   [file.close()](#file_close)<br />`
-`**-**   [file.readline()](#file_readline)`
+####Смотрите также
+**-**   [file.close()](#file_close)<br />
+**-**   [file.readline()](#file_readline)
 
-`**-** [Содержание](#index)`
+**-** [Содержание](#index)
 
 
-`## file.close()`
-`####Описание`
-`Закрывает открытый ранее файл`
+## file.close()
+####Описание
+Закрывает открытый ранее файл
 
-`####Синтаксис`
+####Синтаксис
 `file.close()`
 
-`####Параметры`
+####Параметры
 `nil`
 
-`####Возвращаемые значения`
+####Возвращаемые значения
 `nil`
 
-`####Пример`
+####Пример
 
-````lua`
-    `-- open 'init.lua', print the first line.`
-    `file.open("init.lua", "r")`
-    `print(file.readline())`
-    `file.close()`
-`````
+```lua
+    -- open 'init.lua', print the first line.
+    file.open("init.lua", "r")
+    print(file.readline())
+   file.close()
+```
 
 `####Смотрите также`
 `**-**   [file.open()](#file_open)<br />`
