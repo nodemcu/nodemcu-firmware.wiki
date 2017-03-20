@@ -16,51 +16,51 @@
  - [New GPIO Map](#new_gpio_map)
  - [Old GPIO Map](#old_gpio_map)
 
-`###Команды node`
- `- [node.restart()](#noderestart)`
- `- [node.dsleep()](#nodedsleep)`
- `- [node.info()](#nodeinfo)`
- `- [node.chipid()](#nodechipid)`
- `- [node.flashid()](#nodeflashid)`
- `- [node.heap()](#nodeheap)`
- `- [node.key()](#nodekey) --deprecated`
- `- [node.led()](#nodeled) --deprecated`
- `- [node.input()](#nodeinput)`
- `- [node.output()](#nodeoutput)`
- `- [node.readvdd33()](#nodereadvdd33)`
- `- [node.compile()](#nodecompile)`
+###Команды node
+ - [node.restart()](#noderestart)
+ - [node.dsleep()](#nodedsleep)
+ - [node.info()](#nodeinfo)
+ - [node.chipid()](#nodechipid)
+ - [node.flashid()](#nodeflashid)
+ - [node.heap()](#nodeheap)
+ - [node.key()](#nodekey) --deprecated
+ - [node.led()](#nodeled) --deprecated
+ - [node.input()](#nodeinput)
+ - [node.output()](#nodeoutput)
+ - [node.readvdd33()](#nodereadvdd33)
+ - [node.compile()](#nodecompile)
 
-`###Файловая система`
- `- [file.remove()](#fileremove)`
- `- [file.open()](#fileopen)`
- `- [file.close()](#fileclose)`
- `- [file.readline()](#filereadline)`
- `- [file.writeline()](#filewriteline)`
- `- [file.read()](#fileread)`
- `- [file.write()](#filewrite)`
- `- [file.flush()](#fileflush)`
- `- [file.seek()](#fileseek)`
- `- [file.list()](#filelist)`
- `- [file.format()](#fileformat)`
- `- [file.rename()](#filerename)`
+###Файловая система
+ - [file.remove()](#fileremove)
+ - [file.open()](#fileopen)
+ - [file.close()](#fileclose)
+ - [file.readline()](#filereadline)
+ - [file.writeline()](#filewriteline)
+ - [file.read()](#fileread)
+ - [file.write()](#filewrite)
+ - [file.flush()](#fileflush)
+ - [file.seek()](#fileseek)
+ - [file.list()](#filelist)
+ - [file.format()](#fileformat)
+ - [file.rename()](#filerename)
 
-`###wifi`
- `- [wifi.setmode(mode)](#wifisetmode)`
- `- [wifi.getmode(mode)](#wifigetmode)`
- `- [wifi.startsmart()](#wifistartsmart)`
- `- [wifi.stopsmart()](#wifistopsmart)`
- `- [wifi.sleeptype()](#wifisleeptype)`
+###wifi
+ - [wifi.setmode(mode)](#wifisetmode)
+ - [wifi.getmode(mode)](#wifigetmode)
+ - [wifi.startsmart()](#wifistartsmart)
+ - [wifi.stopsmart()](#wifistopsmart)
+ - [wifi.sleeptype()](#wifisleeptype)
 
-`###wifi.sta клиент`
- `- [wifi.sta.config()](#wifistaconfig)`
- `- [wifi.sta.connect()](#wifistaconnect)`
- `- [wifi.sta.disconnect()](#wifistadisconnect)`
- `- [wifi.sta.autoconnect()](#wifistaautoconnect)`
- `- [wifi.sta.getip()](#wifistagetip)`
- `- [wifi.sta.setip()](#wifistasetip)`
- `- [wifi.sta.getmac()](#wifistagetmac)`
- `- [wifi.sta.setmac()](#wifistasetmac)`
- `- [wifi.sta.getap()](#wifistagetap)`
+###wifi.sta клиент
+ - [wifi.sta.config()](#wifistaconfig)
+ - [wifi.sta.connect()](#wifistaconnect)
+ - [wifi.sta.disconnect()](#wifistadisconnect)
+ - [wifi.sta.autoconnect()](#wifistaautoconnect)
+ - [wifi.sta.getip()](#wifistagetip)
+ - [wifi.sta.setip()](#wifistasetip)
+ - [wifi.sta.getmac()](#wifistagetmac)
+ - [wifi.sta.setmac()](#wifistasetmac)
+ - [wifi.sta.getap()](#wifistagetap)
  `- [wifi.sta.status()](#wifistastatus)`
  `- [wifi.sta.getbroadcast()](#wifistagetbroadcast)`
  
