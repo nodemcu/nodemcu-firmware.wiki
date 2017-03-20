@@ -2,7 +2,8 @@
 Перевод 4refr0nt [esp8266.ru](http://esp8266.ru)<br />
 [Обсуждение перевода](http://esp8266.ru/forum/threads/russkij-perevod-nodemcu-api.138/)<br />
 ###Версия перевода 
-09.03.2015
+09.03.2015<br />
+###Последняя правка 21.03.2017
 
 ###TODO
 
