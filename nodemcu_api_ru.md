@@ -2477,1180 +2477,1108 @@ speed: установленная скорость.`
 **-** [Содержание](#index)`
 
 
-`## i2c.address()`
-`####Описание`
-`Установка i2c адреса и направления`
+## i2c.address()`
+####Описание`
+Установка i2c адреса и направления`
 
-`####Синтаксис`
+####Синтаксис`
 `i2c.address(id, device_addr, direction)`
 
-`####Параметры`
-`id=0<br />`
-`device_addr: адрес устройства<br />`
-`direction: i2c.TRANSMITTER для передачи , i2c.RECEIVER лоя приема`
+####Параметры`
+id=0<br />`
+device_addr: адрес устройства<br />`
+direction: i2c.TRANSMITTER для передачи , i2c.RECEIVER лоя приема`
 
-`####Возвращаемые значения`
-`true: ответ получен`
-`false: ответ не получен`
+####Возвращаемые значения`
+true: ответ получен`
+false: ответ не получен`
 
-`####Смотрите также`
-`**-**   [i2c.read()](#i2cread)`
+####Смотрите также`
+**-**   [i2c.read()](#i2cread)`
 
-`**-** [Содержание](#index)`
+**-** [Содержание](#index)`
 
+## i2c.write()`
+####Описание`
+Передача данных по to i2c, данные могут состоять из нескольких чисел, строк или таблицы lua`
 
-`## i2c.write()`
-`####Описание`
-`Передача данных по to i2c, данные могут состоять из нескольких чисел, строк или таблицы lua`
-
-`####Синтаксис`
+####Синтаксис`
 `i2c.write(id, data1, data2,...)`
 
-`####Параметры`
-`id=0<br />`
-`data: данные могут состоять из нескольких чисел, строк или таблицы lua`
+####Параметры`
+id=0<br />`
+data: данные могут состоять из нескольких чисел, строк или таблицы lua`
 
-`####Возвращаемые значения`
-`number: количество переданных байт`
+####Возвращаемые значения`
+number: количество переданных байт`
 
-`####Пример`
+####Пример`
 
-````lua`
-    `i2c.write(0, "hello", "world")`
-`````
+```lua`
+    i2c.write(0, "hello", "world")`
+````
 
-`####Смотрите также`
-`**-**   [i2c.read()](#i2cread)`
+####Смотрите также`
+**-**   [i2c.read()](#i2cread)`
 
+**-** [Содержание](#index)`
 
-`**-** [Содержание](#index)`
+## i2c.read()`
+####Описание`
+Чтение данных по i2c `
 
-
-`## i2c.read()`
-`####Описание`
-`Чтение данных по i2c `
-
-`####Синтаксис`
+####Синтаксис`
 `i2c.read(id, len)`
 
-`####Параметры`
-`id=0<br />`
-`len: длинна данных`
+####Параметры`
+id=0<br />`
+len: длинна данных`
 
-`####Возвращаемые значения`
-`string:data received.`
+####Возвращаемые значения`
+string:data received.`
 
-`####Пример`
+####Пример`
 
-````lua`
-    `id=0`
-    `sda=1`
-    `scl=2`
+```lua`
+    id=0`
+    sda=1`
+    scl=2`
 
-    `-- initialize i2c, set pin1 as sda, set pin2 as scl`
-    `i2c.setup(id,sda,scl,i2c.SLOW)`
+    -- initialize i2c, set pin1 as sda, set pin2 as scl`
+    i2c.setup(id,sda,scl,i2c.SLOW)`
 
-    `-- user defined function: read from reg_addr content of dev_addr`
-    `function read_reg(dev_addr, reg_addr)`
-      `i2c.start(id)`
-      `i2c.address(id, dev_addr ,i2c.TRANSMITTER)`
-      `i2c.write(id,reg_addr)`
-      `i2c.stop(id)`
-      `i2c.start(id)`
-      `i2c.address(id, dev_addr,i2c.RECEIVER)`
-      `c=i2c.read(id,1)`
-      `i2c.stop(id)`
-      `return c`
-    `end`
+    -- user defined function: read from reg_addr content of dev_addr`
+    function read_reg(dev_addr, reg_addr)`
+      i2c.start(id)`
+      i2c.address(id, dev_addr ,i2c.TRANSMITTER)`
+      i2c.write(id,reg_addr)`
+      i2c.stop(id)`
+      i2c.start(id)`
+      i2c.address(id, dev_addr,i2c.RECEIVER)`
+      c=i2c.read(id,1)`
+      i2c.stop(id)`
+      return c`
+    end`
 
-    `-- get content of register 0xAA of device 0x77`
-    `reg = read_reg(0x77, 0xAA)`
-    `print(string.byte(reg))`
+    -- get content of register 0xAA of device 0x77`
+    reg = read_reg(0x77, 0xAA)`
+    print(string.byte(reg))`
 
-`````
+````
 
-`####Смотрите также`
-`**-**   [i2c.write()](#i2cwrite)`
+####Смотрите также`
+**-**   [i2c.write()](#i2cwrite)`
 
-`**-** [Содержание](#index)`
+**-** [Содержание](#index)`
+
+#adc АЦП`
+##Константы`
+нет`
 
 
-`#adc АЦП`
-`##Константы`
-`нет`
+## adc.read()`
+####Описание`
+Чтение данных АЦП по id, esp8266 имеет только один АЦП 10bit adc, id=0, pin TOUT`
 
-
-`## adc.read()`
-`####Описание`
-`Чтение данных АЦП по id, esp8266 имеет только один АЦП 10bit adc, id=0, pin TOUT`
-
-`####Синтаксис`
+####Синтаксис`
 `adc.read(id)`
 
-`####Параметры`
-`id = 0`
+####Параметры`
+id = 0`
 
-`####Возвращаемые значения`
-`значение АЦП`
+####Возвращаемые значения`
+значение АЦП`
 
-`####Смотрите также`
-`**-**   []()`
+####Смотрите также`
+**-**   []()`
 
-`**-** [Содержание](#index)`
+**-** [Содержание](#index)`
 
+#uart`
 
-`#uart`
-
-
-`##Константы`
-`нет`
+##Константы`
+нет`
 
 
-`## uart.setup()`
-`####Описание`
-`Устанавливает параметры последовательного порта: скорость, биты данных, четности, стоп-бит и эхо.`
+## uart.setup()`
+####Описание`
+Устанавливает параметры последовательного порта: скорость, биты данных, четности, стоп-бит и эхо.`
 
-`####Синтаксис`
+####Синтаксис`
 `uart.setup( id, baud, databits, parity, stopbits, echo )`
 
-`####Параметры`
-`id = 0, поддерживается только один последжовательный порт.<br />`
-`baud = 300, 600, 1200, 2400, 4800, 9600, 19200, 38400, 57600, 74880, 115200, 230400, 256000, 260800, 921600, 1843200, 3686400 .<br />`
-`databits = 5, 6, 7, 8. <br />`
-`parity = 0(none).<br />`
-`stopbits = 1(1 stopbit), 2(2 stopbit).<br />`
-`echo = 0`
+####Параметры`
+id = 0, поддерживается только один последжовательный порт.<br />`
+baud = 300, 600, 1200, 2400, 4800, 9600, 19200, 38400, 57600, 74880, 115200, 230400, 256000, 260800, 921600, 1843200, 3686400 .<br />`
+databits = 5, 6, 7, 8. <br />`
+parity = 0(none).<br />`
+stopbits = 1(1 stopbit), 2(2 stopbit).<br />`
+echo = 0`
 
-`####Возвращаемые значения`
+####Возвращаемые значения`
 `baud.`
 
-`####Смотрите также`
-`**-**   []()`
+####Смотрите также`
+**-**   []()`
 
-`**-** [Содержание](#index)`
+**-** [Содержание](#index)`
 
+## uart.on()`
+####Описание`
+Позволяет задать функцию, вызываемую по событиям последовательного порта`
 
-`## uart.on()`
-`####Описание`
-`Позволяет задать функцию, вызываемую по событиям последовательного порта`
-
-`####Синтаксис`
+####Синтаксис`
 `uart.on(method, [number/end_char], [function], [run_input])`
 
-`####Параметры`
-`method = "data", событие: получение данных<br />`
-`number/end_char: размер буфера приема n<255, функция будет вызвана, когда будет получено n байт <br />`
-`Если n=0, функция будет вызываться после получения каждого байта<br />`
-`Если задан не числовой параметр, а симовол  "c", функция будет вызвана, когда будет получен символ "c", или когда будет получено max n=255 байт<br />`
-`function: вызываемая функция, которой передаются принятые данные в качестве параметра, при получении данных (наступлении события "data"): function(data) end<br />`
-`run_input: 0 или 1, 0: данные не будут переданы lua интерпретатору, можно использовать для приема бинарных данных<br />`
-`1: данные передаются на выполнение lua интерпретатору.`
+####Параметры`
+method = "data", событие: получение данных<br />`
+number/end_char: размер буфера приема n<255, функция будет вызвана, когда будет получено n байт <br />`
+Если n=0, функция будет вызываться после получения каждого байта<br />`
+Если задан не числовой параметр, а симовол  "c", функция будет вызвана, когда будет получен символ "c", или когда будет получено max n=255 байт<br />`
+function: вызываемая функция, которой передаются принятые данные в качестве параметра, при получении данных (наступлении события "data"): function(data) end<br />`
+run_input: 0 или 1, 0: данные не будут переданы lua интерпретатору, можно использовать для приема бинарных данных<br />`
+1: данные передаются на выполнение lua интерпретатору.`
 
-`####Возвращаемые значения`
+####Возвращаемые значения`
 `nil`
 
-`####Пример`
+####Пример`
 
-````lua`
-    `-- when 4 chars is received.`
-    `uart.on("data", 4, `
-      `function(data)`
-        `print("receive from uart:", data)`
-        `if data=="quit" then `
-          `uart.on("data") `
-        `end        `
-    `end, 0)`
-    `-- when '\r' is received.`
-    `uart.on("data", "\r", `
-      `function(data)`
-        `print("receive from uart:", data)`
-        `if data=="quit\r" then `
-          `uart.on("data") `
-        `end        `
-    `end, 0)`
-`````
+```lua`
+    -- when 4 chars is received.`
+    uart.on("data", 4, `
+      function(data)`
+        print("receive from uart:", data)`
+        if data=="quit" then `
+          uart.on("data") `
+        end        `
+    end, 0)`
+    -- when '\r' is received.`
+    uart.on("data", "\r", `
+      function(data)`
+        print("receive from uart:", data)`
+        if data=="quit\r" then `
+          uart.on("data") `
+        end        `
+    end, 0)`
+````
 
-`####Смотрите также`
-`**-**   []()`
+####Смотрите также`
+**-**   []()`
 
-`**-** [Содержание](#index)`
+**-** [Содержание](#index)`
 
+## uart.write()`
+####Описание`
+Передача строк(и) в последовательный порт`
 
-`## uart.write()`
-`####Описание`
-`Передача строк(и) в последовательный порт`
-
-`####Синтаксис`
+####Синтаксис`
 `uart.write( id, string1, string2... )`
 
-`####Параметры`
-`id = 0, поддерживается только один последовательный порт<br />`
-`string1..n: строка для передачи`
+####Параметры`
+id = 0, поддерживается только один последовательный порт<br />`
+string1..n: строка для передачи`
 
-`####Возвращаемые значения`
+####Возвращаемые значения`
 `nil`
 
-`####Смотрите также`
-`**-**   []()`
+####Смотрите также`
+**-**   []()`
 
-`**-** [Содержание](#index)`
+**-** [Содержание](#index)`
 
+#onewire `
 
-`#onewire `
-
-
-`##Константы`
+##Константы`
 `none`
 
+## ow.setup()`
+####Описание`
+set a pin in onewire mode.<br />`
 
-`## ow.setup()`
-`####Описание`
-`set a pin in onewire mode.<br />`
-
-`####Синтаксис`
+####Синтаксис`
 `ow.setup(pin)`
 
-`####Параметры`
-`pin: 1~12, IO index<br />`
+####Параметры`
+pin: 1~12, IO index<br />`
 
-`####Возвращаемые значения`
+####Возвращаемые значения`
 `nil`
 
-`####Смотрите также`
-`**-**   []()`
+####Смотрите также`
+**-**   []()`
 
+**-** [Содержание](#index)`
 
-`**-** [Содержание](#index)`
+## ow.reset()`
+####Описание`
+Perform a 1-Wire reset cycle. <br />`
 
-
-`## ow.reset()`
-`####Описание`
-`Perform a 1-Wire reset cycle. <br />`
-
-`####Синтаксис`
+####Синтаксис`
 `ow.reset(pin)`
 
-`####Параметры`
-`pin: 1~12, IO index<br />`
+####Параметры`
+pin: 1~12, IO index<br />`
 
-`####Возвращаемые значения`
-`number: Returns 1 if a device responds with a presence pulse.  Returns 0 if there is no device or the bus is shorted or otherwise held low for more than 250uS`
+####Возвращаемые значения`
+number: Returns 1 if a device responds with a presence pulse.  Returns 0 if there is no device or the bus is shorted or otherwise held low for more than 250uS`
 
-`####Смотрите также`
-`**-**   []()`
+####Смотрите также`
+**-**   []()`
 
+**-** [Содержание](#index)`
 
-`**-** [Содержание](#index)`
+## ow.skip()`
+####Описание`
+Issue a 1-Wire rom skip command, to address all on bus. <br />`
 
-
-`## ow.skip()`
-`####Описание`
-`Issue a 1-Wire rom skip command, to address all on bus. <br />`
-
-`####Синтаксис`
+####Синтаксис`
 `ow.skip(pin)`
 
-`####Параметры`
+####Параметры`
 `pin: 1~12, IO index<br />`
 
-`####Возвращаемые значения`
+####Возвращаемые значения`
 `nil`
 
-`####Смотрите также`
-`**-**   []()`
+####Смотрите также`
+**-**   []()`
 
 
-`**-** [Содержание](#index)`
+**-** [Содержание](#index)`
 
+## ow.select()`
+####Описание`
+Issue a 1-Wire rom select command, make sure you do the ow.reset(pin) first. <br />`
 
-`## ow.select()`
-`####Описание`
-`Issue a 1-Wire rom select command, make sure you do the ow.reset(pin) first. <br />`
-
-`####Синтаксис`
+####Синтаксис`
 `ow.select(pin, rom)`
 
-`####Параметры`
-`pin: 1~12, IO index<br />`
-`rom: string value, len 8, rom code of the salve device`
+####Параметры`
+pin: 1~12, IO index<br />`
+rom: string value, len 8, rom code of the salve device`
 
-`####Возвращаемые значения`
+####Возвращаемые значения`
 `nil`
 
-`####Пример`
-````lua`
-`-- 18b20 Example`
-`pin = 9`
-`ow.setup(pin)`
-`count = 0`
-`repeat`
-  `count = count + 1`
-  `addr = ow.reset_search(pin)`
-  `addr = ow.search(pin)`
-  `tmr.wdclr()`
-`until((addr ~= nil) or (count > 100))`
-`if (addr == nil) then`
-  `print("No more addresses.")`
-`else`
-  `print(addr:byte(1,8))`
-  `crc = ow.crc8(string.sub(addr,1,7))`
-  `if (crc == addr:byte(8)) then`
-    `if ((addr:byte(1) == 0x10) or (addr:byte(1) == 0x28)) then`
-      `print("Device is a DS18S20 family device.")`
-        `repeat`
-          `ow.reset(pin)`
-          `ow.select(pin, addr)`
-          `ow.write(pin, 0x44, 1)`
-          `tmr.delay(1000000)`
-          `present = ow.reset(pin)`
-          `ow.select(pin, addr)`
-          `ow.write(pin,0xBE,1)`
-          `print("P="..present)  `
-          `data = nil`
-          `data = string.char(ow.read(pin))`
-          `for i = 1, 8 do`
-            `data = data .. string.char(ow.read(pin))`
-          `end`
-          `print(data:byte(1,9))`
-          `crc = ow.crc8(string.sub(data,1,8))`
-          `print("CRC="..crc)`
-          `if (crc == data:byte(9)) then`
-             `t = (data:byte(1) + data:byte(2) * 256) * 625`
-             `t1 = t / 10000`
-             `t2 = t % 10000`
-             `print("Temperature="..t1.."."..t2.."Centigrade")`
-          `end                   `
-          `tmr.wdclr()`
-        `until false`
-    `else`
-      `print("Device family is not recognized.")`
-    `end`
-  `else`
-    `print("CRC is not valid!")`
-  `end`
-`end`
-`````
+####Пример`
+```lua`
+-- 18b20 Example`
+pin = 9`
+ow.setup(pin)`
+count = 0`
+repeat`
+  count = count + 1`
+  addr = ow.reset_search(pin)`
+  addr = ow.search(pin)`
+  tmr.wdclr()`
+until((addr ~= nil) or (count > 100))`
+if (addr == nil) then`
+  print("No more addresses.")`
+else`
+  print(addr:byte(1,8))`
+  crc = ow.crc8(string.sub(addr,1,7))`
+  if (crc == addr:byte(8)) then`
+    if ((addr:byte(1) == 0x10) or (addr:byte(1) == 0x28)) then`
+      print("Device is a DS18S20 family device.")`
+        repeat`
+          ow.reset(pin)`
+          ow.select(pin, addr)`
+          ow.write(pin, 0x44, 1)`
+          tmr.delay(1000000)`
+          present = ow.reset(pin)`
+          ow.select(pin, addr)`
+          ow.write(pin,0xBE,1)`
+          print("P="..present)  `
+          data = nil`
+          data = string.char(ow.read(pin))`
+          for i = 1, 8 do`
+            data = data .. string.char(ow.read(pin))`
+          end`
+          print(data:byte(1,9))`
+          crc = ow.crc8(string.sub(data,1,8))`
+          print("CRC="..crc)`
+          if (crc == data:byte(9)) then`
+             t = (data:byte(1) + data:byte(2) * 256) * 625`
+             t1 = t / 10000`
+             t2 = t % 10000`
+             print("Temperature="..t1.."."..t2.."Centigrade")`
+          end                   `
+          tmr.wdclr()`
+        until false`
+    else`
+      print("Device family is not recognized.")`
+    end`
+  else`
+    print("CRC is not valid!")`
+  end`
+end`
+````
 
-`####Смотрите также`
-`**-**   []()`
+####Смотрите также`
+**-**   []()`
 
+**-** [Содержание](#index)`
 
+## ow.write()`
+####Описание`
+Write a byte. If 'power' is 1 then the wire is held high at the end for parasitically powered devices. You are responsible for eventually depowering it by calling depower() or doing another read or write. <br />`
 
-`**-** [Содержание](#index)`
-
-
-`## ow.write()`
-`####Описание`
-`Write a byte. If 'power' is 1 then the wire is held high at the end for parasitically powered devices. You are responsible for eventually depowering it by calling depower() or doing another read or write. <br />`
-
-`####Синтаксис`
+####Синтаксис`
 `ow.write(pin, v, power)`
 
-`####Параметры`
-`pin:  1~12, IO index <br />`
-`v:  byte to be written to salve device <br />`
-`power:  1 for wire being held high for parasitically powered devices.`
+####Параметры`
+pin:  1~12, IO index <br />`
+v:  byte to be written to salve device <br />`
+power:  1 for wire being held high for parasitically powered devices.`
 
-`####Возвращаемые значения`
+####Возвращаемые значения`
 `nil`
 
-`####Пример`
+####Пример`
 
-`####Смотрите также`
-`**-**   []()`
+####Смотрите также`
+**-**   []()`
 
+**-** [Содержание](#index)`
 
-`**-** [Содержание](#index)`
+## ow.write_bytes()`
+####Описание`
+Write multi bytes. If 'power' is 1 then the wire is held high at the end for parasitically powered devices. You are responsible for eventually depowering it by calling depower() or doing another read or write. <br />`
 
-
-`## ow.write_bytes()`
-`####Описание`
-`Write multi bytes. If 'power' is 1 then the wire is held high at the end for parasitically powered devices. You are responsible for eventually depowering it by calling depower() or doing another read or write. <br />`
-
-`####Синтаксис`
+####Синтаксис`
 `ow.write_bytes(pin, buf, power)`
 
-`####Параметры`
-`pin:  1~12, IO index <br />`
-`buf:  string to be written to salve device <br />`
-`power:  1 for wire being held high for parasitically powered devices.`
+####Параметры`
+pin:  1~12, IO index <br />`
+buf:  string to be written to salve device <br />`
+power:  1 for wire being held high for parasitically powered devices.`
 
-`####Возвращаемые значения`
+####Возвращаемые значения`
 `nil`
 
-`####Пример`
+####Пример`
 
-`####Смотрите также`
-`**-**   []()`
+####Смотрите также`
+**-**   []()`
 
+**-** [Содержание](#index)`
 
-`**-** [Содержание](#index)`
+## ow.read()`
+####Описание`
+read a byte.  <br />`
 
-
-`## ow.read()`
-`####Описание`
-`read a byte.  <br />`
-
-`####Синтаксис`
+####Синтаксис`
 `ow.read(pin)`
 
-`####Параметры`
-`pin:  1~12, IO index <br />`
+####Параметры`
+pin:  1~12, IO index <br />`
 
-`####Возвращаемые значения`
-`byte read from slave device.`
+####Возвращаемые значения`
+byte read from slave device.`
 
-`####Пример`
+####Пример`
 
-`####Смотрите также`
-`**-**   []()`
+####Смотрите также`
+**-**   []()`
 
+**-** [Содержание](#index)`
 
+## ow.read_bytes()`
+####Описание`
+read multi bytes. <br />`
 
-`**-** [Содержание](#index)`
-
-
-`## ow.read_bytes()`
-`####Описание`
-`read multi bytes. <br />`
-
-`####Синтаксис`
+####Синтаксис`
 `ow.read_bytes(pin, size)`
 
-`####Параметры`
-`pin:  1~12, IO index <br />`
-`size:  number of bytes to be read from slave device.<br />`
+####Параметры`
+pin:  1~12, IO index <br />`
+size:  number of bytes to be read from slave device.<br />`
 
-`####Возвращаемые значения`
-`string: bytes read from slave device.`
+####Возвращаемые значения`
+string: bytes read from slave device.`
 
-`####Пример`
+####Пример`
 
-`####Смотрите также`
-`**-**   []()`
+####Смотрите также`
+**-**   []()`
 
+**-** [Содержание](#index)`
 
-`**-** [Содержание](#index)`
+## ow.depower()`
+####Описание`
+Stop forcing power onto the bus. You only need to do this if you used the 'power' flag to ow.write() or used a ow.write_bytes() and aren't about to do another read or write.<br />`
 
-
-`## ow.depower()`
-`####Описание`
-`Stop forcing power onto the bus. You only need to do this if you used the 'power' flag to ow.write() or used a ow.write_bytes() and aren't about to do another read or write.<br />`
-
-`####Синтаксис`
+####Синтаксис`
 `ow.depower(pin)`
 
-`####Параметры`
-`pin:  1~12, IO index <br />`
+####Параметры`
+pin:  1~12, IO index <br />`
 
-`####Пример`
+####Пример`
 
-`####Возвращаемые значения`
+####Возвращаемые значения`
 `nil`
 
-`####Смотрите также`
-`**-**   []()`
+####Смотрите также`
+**-**   []()`
 
+**-** [Содержание](#index)`
 
-`**-** [Содержание](#index)`
+## ow.reset_search()`
+####Описание`
+Clear the search state so that it will start from the beginning again.<br />`
 
-
-`## ow.reset_search()`
-`####Описание`
-`Clear the search state so that it will start from the beginning again.<br />`
-
-`####Синтаксис`
+####Синтаксис`
 `ow.reset_search(pin)`
 
-`####Параметры`
-`pin:  1~12, IO index <br />`
+####Параметры`
+pin:  1~12, IO index <br />`
 
-`####Возвращаемые значения`
+####Возвращаемые значения`
 `nil`
 
-`####Пример`
+####Пример`
 
-`####Смотрите также`
-`**-**   []()`
+####Смотрите также`
+**-**   []()`
 
+**-** [Содержание](#index)`
 
-`**-** [Содержание](#index)`
+## ow.target_search()`
+####Описание`
+Setup the search to find the device type 'family_code' on the next call to ow.search() if it is present.<br />`
 
-
-`## ow.target_search()`
-`####Описание`
-`Setup the search to find the device type 'family_code' on the next call to ow.search() if it is present.<br />`
-
-`####Синтаксис`
+####Синтаксис`
 `ow.target_search(pin, family_code)`
 
-`####Параметры`
-`pin:  1~12, IO index <br />`
-`family_code:  byte for family code.`
+####Параметры`
+pin:  1~12, IO index <br />`
+family_code:  byte for family code.`
 
-`####Возвращаемые значения`
+####Возвращаемые значения`
 `nil`
 
-`####Пример`
+####Пример`
 
-`####Смотрите также`
-`**-**   []()`
+####Смотрите также`
+**-**   []()`
 
+**-** [Содержание](#index)`
 
-`**-** [Содержание](#index)`
+## ow.search()`
+####Описание`
+Look for the next device. <br />`
 
-
-`## ow.search()`
-`####Описание`
-`Look for the next device. <br />`
-
-`####Синтаксис`
+####Синтаксис`
 `ow.search(pin)`
 
-`####Параметры`
-`pin:  1~12, IO index <br />`
+####Параметры`
+pin:  1~12, IO index <br />`
 
-`####Возвращаемые значения`
-`if succeed return a string length of 8, which contain the rom code of slave device. <br />`
-`if failed in searching next device return nil.`
+####Возвращаемые значения`
+if succeed return a string length of 8, which contain the rom code of slave device. <br />`
+if failed in searching next device return nil.`
 
-`####Пример`
+####Пример`
 
-`####Смотрите также`
-`**-**   []()`
+####Смотрите также`
+**-**   []()`
 
+**-** [Содержание](#index)`
 
-`**-** [Содержание](#index)`
+## ow.crc8()`
+####Описание`
+Compute a Dallas Semiconductor 8 bit CRC, these are used in the ROM and scratchpad registers. <br />`
 
-
-`## ow.crc8()`
-`####Описание`
-`Compute a Dallas Semiconductor 8 bit CRC, these are used in the ROM and scratchpad registers. <br />`
-
-`####Синтаксис`
+####Синтаксис`
 `ow.crc8(buf)`
 
-`####Параметры`
-`buf: string value, data to be calculated check sum in string. <br />`
+####Параметры`
+buf: string value, data to be calculated check sum in string. <br />`
 
-`####Возвращаемые значения`
-`crc result in byte.`
+####Возвращаемые значения`
+crc result in byte.`
 
-`####Пример`
+####Пример`
 
-`####Смотрите также`
-`**-**   []()`
+####Смотрите также`
+**-**   []()`
 
+**-** [Содержание](#index)`
 
-`**-** [Содержание](#index)`
+## ow.check_crc16()`
+####Описание`
+Compute the 1-Wire CRC16 and compare it against the received CRC. <br />`
 
-
-`## ow.check_crc16()`
-`####Описание`
-`Compute the 1-Wire CRC16 and compare it against the received CRC. <br />`
-
-`####Синтаксис`
+####Синтаксис`
 `ow.check_crc16(buf, inverted_crc0, inverted_crc1, crc)`
 
-`####Параметры`
-`buf: string value, data to be calculated check sum in string. <br />`
-`inverted_crc0:  LSB of received CRC. <br />`
-`inverted_crc1:  MSB of received CRC. <br />`
-`crc:  crc starting value (optional)`
+####Параметры`
+buf: string value, data to be calculated check sum in string. <br />`
+inverted_crc0:  LSB of received CRC. <br />`
+inverted_crc1:  MSB of received CRC. <br />`
+crc:  crc starting value (optional)`
 
-`####Возвращаемые значения`
-`bool: true, if the CRC matches; false for dismatches.`
+####Возвращаемые значения`
+bool: true, if the CRC matches; false for dismatches.`
 
-`####Пример`
+####Пример`
 
-`####Смотрите также`
-`**-**   []()`
+####Смотрите также`
+**-**   []()`
 
+**-** [Содержание](#index)`
 
-`**-** [Содержание](#index)`
+## ow.crc16()`
+####Описание`
+Compute a Dallas Semiconductor 16 bit CRC.  This is required to check the integrity of data received from many 1-Wire devices.  Note that the CRC computed here is **not** what you'll get from the 1-Wire network, for two reasons:<br />`
+    1) The CRC is transmitted bitwise inverted.<br />`
+    2) Depending on the endian-ness of your processor, the binary representation of the two-byte return value may have a different byte order than the two bytes you get from 1-Wire. <br />`
 
-
-`## ow.crc16()`
-`####Описание`
-`Compute a Dallas Semiconductor 16 bit CRC.  This is required to check the integrity of data received from many 1-Wire devices.  Note that the CRC computed here is **not** what you'll get from the 1-Wire network, for two reasons:<br />`
-    `1) The CRC is transmitted bitwise inverted.<br />`
-    `2) Depending on the endian-ness of your processor, the binary representation of the two-byte return value may have a different byte order than the two bytes you get from 1-Wire. <br />`
-
-`####Синтаксис`
+####Синтаксис`
 `ow.crc16(buf, crc)`
 
-`####Параметры`
-`buf:  string value, data to be calculated check sum in string. <br />`
-`crc:  crc starting value (optional)`
+####Параметры`
+buf:  string value, data to be calculated check sum in string. <br />`
+crc:  crc starting value (optional)`
 
-`####Возвращаемые значения`
-`return The CRC16, as defined by Dallas Semiconductor.`
+####Возвращаемые значения`
+return The CRC16, as defined by Dallas Semiconductor.`
 
-`####Пример`
+####Пример`
+####Смотрите также`
+**-**   []()`
 
-`####Смотрите также`
-`**-**   []()`
+**-** [Содержание](#index)`
 
-`**-** [Содержание](#index)`
+#bit module`
 
-
-`#bit module`
-
-
-`##CONSTANT`
+##CONSTANT`
 `none`
 
+## bit.bnot()`
+####Описание`
+Bitwise negation, equivalent to ~value in C.<br />`
 
-`## bit.bnot()`
-`####Описание`
-`Bitwise negation, equivalent to ~value in C.<br />`
-
-`####Синтаксис`
+####Синтаксис`
 `bit.bnot(value)`
 
-`####Параметры`
-`value: the number to negate.`
+####Параметры`
+value: the number to negate.`
 
-`####Возвращаемые значения`
-`number: the bitwise negated value of the number.`
+####Возвращаемые значения`
+number: the bitwise negated value of the number.`
 
-`####Пример`
+####Пример`
 
-`####Смотрите также`
-`**-**   []()`
+####Смотрите также`
+**-**   []()`
 
-`**-** [Содержание](#index)`
+**-** [Содержание](#index)`
 
+## bit.band()`
+####Описание`
+Bitwise AND, equivalent to val1 & val2 & ... & valn in C.<br />`
 
-`## bit.band()`
-`####Описание`
-`Bitwise AND, equivalent to val1 & val2 & ... & valn in C.<br />`
-
-`####Синтаксис`
+####Синтаксис`
 `bit.band(val1, val2, ... valn)`
 
-`####Параметры`
-`val1: first AND argument.<br />`
-`val2: second AND argument.<br />`
-`valn: nth AND argument.`
+####Параметры`
+val1: first AND argument.<br />`
+val2: second AND argument.<br />`
+valn: nth AND argument.`
 
-`####Возвращаемые значения`
-`number: the bitwise AND of all the arguments.`
+####Возвращаемые значения`
+number: the bitwise AND of all the arguments.`
 
-`####Пример`
+####Пример`
 
-`####Смотрите также`
-`**-**   []()`
+####Смотрите также`
+**-**   []()`
 
+**-** [Содержание](#index)`
 
-`**-** [Содержание](#index)`
+## bit.bor()`
+####Описание`
+Bitwise OR, equivalent to val1 | val2 | ... | valn in C.<br />`
 
-
-`## bit.bor()`
-`####Описание`
-`Bitwise OR, equivalent to val1 | val2 | ... | valn in C.<br />`
-
-`####Синтаксис`
+####Синтаксис`
 `bit.bor(val1, val2, ... valn)`
 
-`####Параметры`
-`val1: first OR argument.<br />`
-`val2: second OR argument.<br />`
-`valn: nth OR argument.`
+####Параметры`
+val1: first OR argument.<br />`
+val2: second OR argument.<br />`
+valn: nth OR argument.`
 
-`####Возвращаемые значения`
-`number: the bitwise OR of all the arguments.`
+####Возвращаемые значения`
+number: the bitwise OR of all the arguments.`
 
-`####Пример`
+####Пример`
 
-`####Смотрите также`
-`**-**   []()`
+####Смотрите также`
+**-**   []()`
 
+**-** [Содержание](#index)`
 
-`**-** [Содержание](#index)`
+## bit.bxor()`
+####Описание`
+Bitwise XOR, equivalent to val1 ^ val2 ^ ... ^ valn in C.<br />`
 
-
-`## bit.bxor()`
-`####Описание`
-`Bitwise XOR, equivalent to val1 ^ val2 ^ ... ^ valn in C.<br />`
-
-`####Синтаксис`
+####Синтаксис`
 `bit.bxor(val1, val2, ... valn)`
 
-`####Параметры`
-`val1: first XOR argument.<br />`
-`val2: second XOR argument.<br />`
-`valn: nth XOR argument.`
+####Параметры`
+val1: first XOR argument.<br />`
+val2: second XOR argument.<br />`
+valn: nth XOR argument.`
 
-`####Возвращаемые значения`
-`number: the bitwise XOR of all the arguments.`
+####Возвращаемые значения`
+number: the bitwise XOR of all the arguments.`
 
-`####Пример`
+####Пример`
 
-`####Смотрите также`
-`**-**   []()`
+####Смотрите также`
+**-**   []()`
 
+**-** [Содержание](#index)`
 
-`**-** [Содержание](#index)`
+## bit.lshift()`
+####Описание`
+Left-shift a number, equivalent to value << shift in C.<br />`
 
-
-`## bit.lshift()`
-`####Описание`
-`Left-shift a number, equivalent to value << shift in C.<br />`
-
-`####Синтаксис`
+####Синтаксис`
 `bit.lshift(value, shift)`
 
-`####Параметры`
-`value: the value to shift.<br />`
-`shift: positions to shift.`
+####Параметры`
+value: the value to shift.<br />`
+shift: positions to shift.`
 
-`####Возвращаемые значения`
-`number: the number shifted left`
+####Возвращаемые значения`
+number: the number shifted left`
 
-`####Пример`
+####Пример`
 
-`####Смотрите также`
-`**-**   []()`
+####Смотрите также`
+**-**   []()`
 
-`**-** [Содержание](#index)`
+**-** [Содержание](#index)`
 
+## bit.rshift()`
+####Описание`
+Logical right shift a number, equivalent to ( unsigned )value >> shift in C.<br />`
 
-`## bit.rshift()`
-`####Описание`
-`Logical right shift a number, equivalent to ( unsigned )value >> shift in C.<br />`
-
-`####Синтаксис`
+####Синтаксис`
 `bit.rshift(value, shift)`
 
-`####Параметры`
-`value: the value to shift.<br />`
-`shift: positions to shift.`
+####Параметры`
+value: the value to shift.<br />`
+shift: positions to shift.`
 
-`####Возвращаемые значения`
-`number: the number shifted right (logically).`
+####Возвращаемые значения`
+number: the number shifted right (logically).`
 
-`####Пример`
+####Пример`
 
-`####Смотрите также`
-`**-**   []()`
+####Смотрите также`
+**-**   []()`
 
+**-** [Содержание](#index)`
 
-`**-** [Содержание](#index)`
+## bit.arshift()`
+####Описание`
+Arithmetic right shift a number equivalent to value >> shift in C.<br />`
 
-
-`## bit.arshift()`
-`####Описание`
-`Arithmetic right shift a number equivalent to value >> shift in C.<br />`
-
-`####Синтаксис`
+####Синтаксис`
 `bit.arshift(value, shift)`
 
-`####Параметры`
-`value: the value to shift.<br />`
-`shift: positions to shift.`
+####Параметры`
+value: the value to shift.<br />`
+shift: positions to shift.`
 
-`####Возвращаемые значения`
-`number: the number shifted right (arithmetically).`
+####Возвращаемые значения`
+number: the number shifted right (arithmetically).`
 
-`####Пример`
+####Пример`
 
-`####Смотрите также`
-`**-**   []()`
+####Смотрите также`
+**-**   []()`
 
+**-** [Содержание](#index)`
 
-`**-** [Содержание](#index)`
+## bit.bit()`
+####Описание`
+Generate a number with a 1 bit (used for mask generation). Equivalent to 1 << position in C.<br />`
 
-
-`## bit.bit()`
-`####Описание`
-`Generate a number with a 1 bit (used for mask generation). Equivalent to 1 << position in C.<br />`
-
-`####Синтаксис`
+####Синтаксис`
 `bit.bit(position)`
 
-`####Параметры`
-`position: position of the bit that will be set to 1.`
+####Параметры`
+position: position of the bit that will be set to 1.`
 
-`####Возвращаемые значения`
-`number: a number with only one 1 bit at position (the rest are set to 0).`
+####Возвращаемые значения`
+number: a number with only one 1 bit at position (the rest are set to 0).`
 
-`####Пример`
+####Пример`
 
-`####Смотрите также`
-`**-**   []()`
+####Смотрите также`
+**-**   []()`
 
+**-** [Содержание](#index)`
 
-`**-** [Содержание](#index)`
+## bit.set()`
+####Описание`
+Set bits in a number.<br />`
 
-
-`## bit.set()`
-`####Описание`
-`Set bits in a number.<br />`
-
-`####Синтаксис`
+####Синтаксис`
 `bit.set(value, pos1, pos2, ..., posn)`
 
-`####Параметры`
-`value: the base number.<br />`
-`pos1: position of the first bit to set.<br />`
-`pos2: position of the second bit to set.<br />`
-`posn: position of the nth bit to set.`
+####Параметры`
+value: the base number.<br />`
+pos1: position of the first bit to set.<br />`
+pos2: position of the second bit to set.<br />`
+posn: position of the nth bit to set.`
 
-`####Возвращаемые значения`
-`number: the number with the bit(s) set in the given position(s).`
+####Возвращаемые значения`
+number: the number with the bit(s) set in the given position(s).`
 
-`####Пример`
+####Пример`
 
-`####Смотрите также`
-`**-**   []()`
+####Смотрите также`
+**-**   []()`
 
+**-** [Содержание](#index)`
 
-`**-** [Содержание](#index)`
+## bit.clear()`
+####Описание`
+Clear bits in a number.<br />`
 
-
-`## bit.clear()`
-`####Описание`
-`Clear bits in a number.<br />`
-
-`####Синтаксис`
+####Синтаксис`
 `bit.clear(value, pos1, pos2, ..., posn)`
 
-`####Параметры`
-`value: the base number.<br />`
-`pos1: position of the first bit to clear.<br />`
-`pos2: position of the second bit to clear.<br />`
-`posn: position of thet nth bit to clear.`
+####Параметры`
+value: the base number.<br />`
+pos1: position of the first bit to clear.<br />`
+pos2: position of the second bit to clear.<br />`
+posn: position of thet nth bit to clear.`
 
-`####Возвращаемые значения`
-`number: the number with the bit(s) cleared in the given position(s).`
+####Возвращаемые значения`
+number: the number with the bit(s) cleared in the given position(s).`
 
-`####Пример`
+####Пример`
 
-`####Смотрите также`
-`**-**   []()`
+####Смотрите также`
+**-**   []()`
 
+**-** [Содержание](#index)`
 
-`**-** [Содержание](#index)`
+## bit.isset()`
+####Описание`
+Test if a given bit is set.<br />`
 
-
-`## bit.isset()`
-`####Описание`
-`Test if a given bit is set.<br />`
-
-`####Синтаксис`
+####Синтаксис`
 `bit.isset(value, position)`
 
-`####Параметры`
-`value: the value to test.<br />`
-`position: bit position to test.`
+####Параметры`
+value: the value to test.<br />`
+position: bit position to test.`
 
-`####Возвращаемые значения`
-`boolean: true if the bit at the given position is 1, false otherwise.`
+####Возвращаемые значения`
+boolean: true if the bit at the given position is 1, false otherwise.`
 
-`####Пример`
+####Пример`
 
-`####Смотрите также`
-`**-**   []()`
+####Смотрите также`
+**-**   []()`
 
+**-** [Содержание](#index)`
 
-`**-** [Содержание](#index)`
+## bit.isclear()`
+####Описание`
+Test if a given bit is cleared.<br />`
 
+####Синтаксис`
+bit.isclear(value, position)`
 
-`## bit.isclear()`
-`####Описание`
-`Test if a given bit is cleared.<br />`
+####Параметры`
+value: the value to test.<br />`
+position: bit position to test.`
 
-`####Синтаксис`
-`bit.isclear(value, position)`
+####Возвращаемые значения`
+boolean: true if the bit at the given position is 0, false othewise.`
 
-`####Параметры`
-`value: the value to test.<br />`
-`position: bit position to test.`
+####Пример`
 
-`####Возвращаемые значения`
-`boolean: true if the bit at the given position is 0, false othewise.`
+####Смотрите также`
+**-**   []()`
+**-** [Содержание](#index)`
 
-`####Пример`
-
-`####Смотрите также`
-`**-**   []()`
-
-`**-** [Содержание](#index)`
-
-`#spi module`
-`##CONSTANT`
+#spi module`
+##CONSTANT`
 `MASTER, SLAVE, CPHA_LOW, CPHA_HIGH, CPOL_LOW, CPOL_HIGH, DATABITS_8, DATABITS_16`
 
 
-`## spi.setup()`
-`####Описание`
-`setup spi configuration.<br />`
+## spi.setup()`
+####Описание`
+setup spi configuration.<br />`
 
-`####Синтаксис`
+####Синтаксис`
 `spi.setup( id, mode, cpol, cpha, databits, clock )`
 
-`####Параметры`
-`id: spi id number.<br />`
-`mode: MASTER or SLAVE(not supported yet).<br />`
-`cpol: CPOL_LOW or CPOL_HIGH, clock polarity.<br />`
-`cpha: CPHA_HIGH or CPHA_LOW, clock phase.<br />`
-`databits: DATABITS_8 or DATABITS_16.<br />`
-`clock: spi clock (not supported yet).`
+####Параметры`
+id: spi id number.<br />`
+mode: MASTER or SLAVE(not supported yet).<br />`
+cpol: CPOL_LOW or CPOL_HIGH, clock polarity.<br />`
+cpha: CPHA_HIGH or CPHA_LOW, clock phase.<br />`
+databits: DATABITS_8 or DATABITS_16.<br />`
+clock: spi clock (not supported yet).`
 
-`####Возвращаемые значения`
+####Возвращаемые значения`
 `number: 1.`
 
-`####Пример`
+####Пример`
 
-`####Смотрите также`
-`**-**   []()`
+####Смотрите также`
+**-**   []()`
 
-`**-** [Содержание](#index)`
+**-** [Содержание](#index)`
 
+## spi.send()`
+####Описание`
+send data to spi.<br />`
 
-`## spi.send()`
-`####Описание`
-`send data to spi.<br />`
-
-`####Синтаксис`
+####Синтаксис`
 `wrote = spi.send( id, data1, [data2], ..., [datan] )`
 
-`####Параметры`
-`id: spi id number.<br />`
-`data: data can be either a string, a table or an 8-bit number`
+####Параметры`
+id: spi id number.<br />`
+data: data can be either a string, a table or an 8-bit number`
 
-`####Возвращаемые значения`
-`number: bytes writen count.`
+####Возвращаемые значения`
+number: bytes writen count.`
 
-`####Пример`
+####Пример`
 
-`####Смотрите также`
-`**-**   []()`
+####Смотрите также`
+**-**   []()`
 
-`**-** [Содержание](#index)`
+**-** [Содержание](#index)`
 
+## spi.recv()`
+####Описание`
+recv data from spi.<br />`
 
-`## spi.recv()`
-`####Описание`
-`recv data from spi.<br />`
-
-`####Синтаксис`
+####Синтаксис`
 `read = spi.recv( id, size )`
 
-`####Параметры`
-`id: spi id number.<br />`
-`size: data size want to read.`
+####Параметры`
+id: spi id number.<br />`
+size: data size want to read.`
 
-`####Возвращаемые значения`
-`string: string bytes read from spi.`
+####Возвращаемые значения`
+string: string bytes read from spi.`
 
-`####Пример`
+####Пример`
 
-`####Смотрите также`
-`**-**   []()`
+####Смотрите также`
+**-**   []()`
 
-`**-** [Содержание](#index)`
+**-** [Содержание](#index)`
 
-`#mqtt module`
-`##CONSTANT`
+#mqtt module`
+##CONSTANT`
 
+## mqtt.Client()`
+####Описание`
+Create a MQTT client.`
+The client adheres to version 3.1.1 of the MQTT protocol, make sure that your broker supports and is correctly configured for version 3.1.1 of the MQTT protocol. The client is incompatible with brokers running version 3.1 of the MQTT protocol.`
 
-`## mqtt.Client()`
-`####Описание`
-`Create a MQTT client.`
-`The client adheres to version 3.1.1 of the MQTT protocol, make sure that your broker supports and is correctly configured for version 3.1.1 of the MQTT protocol. The client is incompatible with brokers running version 3.1 of the MQTT protocol.`
-
-
-`####Синтаксис`
+####Синтаксис`
 `mqtt.Client(clientid, keepalive, user, pass)`
 
-`####Параметры`
-`clientid: the client id.<br />`
-`keepalive: keepalive second, a number.<br />`
-`user: user name, a string.<br />`
-`pass: user password, a string.`
+####Параметры`
+clientid: the client id.<br />`
+keepalive: keepalive second, a number.<br />`
+user: user name, a string.<br />`
+pass: user password, a string.`
 
-`####Возвращаемые значения`
-`mqtt client.`
+####Возвращаемые значения`
+mqtt client.`
 
-`####Пример`
-````lua`
-`-- init mqtt client with keepalive timer 120sec`
-`m = mqtt.Client("clientid", 120, "user", "password")`
+####Пример`
+```lua`
+-- init mqtt client with keepalive timer 120sec`
+m = mqtt.Client("clientid", 120, "user", "password")`
 
-`-- setup Last Will and Testament (optional)`
-`-- Broker will publish a message with qos = 0, retain = 0, data = "offline" `
-`-- to topic "/lwt" if client don't send keepalive packet`
-`m:lwt("/lwt", "offline", 0, 0)`
+-- setup Last Will and Testament (optional)`
+-- Broker will publish a message with qos = 0, retain = 0, data = "offline" `
+-- to topic "/lwt" if client don't send keepalive packet`
+m:lwt("/lwt", "offline", 0, 0)`
 
-`m:on("connect", function(con) print ("connected") end)`
-`m:on("offline", function(con) print ("offline") end)`
+m:on("connect", function(con) print ("connected") end)`
+m:on("offline", function(con) print ("offline") end)`
 
-`-- on publish message receive event`
-`m:on("message", function(conn, topic, data) `
-  `print(topic .. ":" ) `
-  `if data ~= nil then`
-    `print(data)`
-  `end`
-`end)`
+-- on publish message receive event`
+m:on("message", function(conn, topic, data) `
+  print(topic .. ":" ) `
+  if data ~= nil then`
+    print(data)`
+  end`
+end)`
 
-`-- for secure: m:connect("192.168.11.118", 1880, 1)`
-`m:connect("192.168.11.118", 1880, 0, function(conn) print("connected") end)`
+-- for secure: m:connect("192.168.11.118", 1880, 1)`
+m:connect("192.168.11.118", 1880, 0, function(conn) print("connected") end)`
 
-`-- subscribe topic with qos = 0`
-`m:subscribe("/topic",0, function(conn) print("subscribe success") end)`
+-- subscribe topic with qos = 0`
+m:subscribe("/topic",0, function(conn) print("subscribe success") end)`
 
-`-- publish a message with data = hello, QoS = 0, retain = 0`
-`m:publish("/topic","hello",0,0, function(conn) print("sent") end)`
+-- publish a message with data = hello, QoS = 0, retain = 0`
+m:publish("/topic","hello",0,0, function(conn) print("sent") end)`
 
-`m:close();`
-`-- you can call m:connect again`
-`````
-`####Смотрите также`
-`**-**   []()`
+m:close();`
+-- you can call m:connect again`
+```
+####Смотрите также`
+**-**   []()`
 
-`**-** [Содержание](#index)`
+**-** [Содержание](#index)`
 
-`#mqtt client module`
+#mqtt client module`
 
+## mqtt.client:lwt()`
+####Описание`
+setup Last Will and Testament (optional)<br />`
+Broker will publish a message with qos = 0, retain = 0, data = "offline" <br />`
+to topic "/lwt" if client don't send keepalive packet.`
 
-`## mqtt.client:lwt()`
-`####Описание`
-`setup Last Will and Testament (optional)<br />`
-`Broker will publish a message with qos = 0, retain = 0, data = "offline" <br />`
-`to topic "/lwt" if client don't send keepalive packet.`
-
-`####Синтаксис`
+####Синтаксис`
 `mqtt:lwt(topic, message, qos, retain)`
 
-`####Параметры`
-`topic: the topic to publish to, String.<br />`
-`message: the message to publish, Buffer or String.<br />`
-`qos: qos level, default 0.<br />`
-`retain: retain flag, default 0.`
+####Параметры`
+topic: the topic to publish to, String.<br />`
+message: the message to publish, Buffer or String.<br />`
+qos: qos level, default 0.<br />`
+retain: retain flag, default 0.`
 
-`####Возвращаемые значения`
+####Возвращаемые значения`
 `nil.`
 
-`####Пример`
+####Пример`
 
-`####Смотрите также`
-`**-**   []()`
+####Смотрите также`
+**-**   []()`
 
-`**-** [Содержание](#index)`
+**-** [Содержание](#index)`
 
-`## mqtt.client:connect()`
-`####Описание`
-`Connects to the broker specified by the given host, port, and secure options`
+## mqtt.client:connect()`
+####Описание`
+Connects to the broker specified by the given host, port, and secure options`
 
-`####Синтаксис`
+####Синтаксис`
 `mqtt:connect( host, port, secure, function(client) )`
 
-`####Параметры`
-`host: host domain or ip, string.<br />`
-`port: number, broker port.<br />`
-`secure: 0 or 1, default 0.<br />`
-`function(client): when connected, call this function.`
+####Параметры`
+host: host domain or ip, string.<br />`
+port: number, broker port.<br />`
+secure: 0 or 1, default 0.<br />`
+function(client): when connected, call this function.`
 
-`####Возвращаемые значения`
+####Возвращаемые значения`
 `nil.`
 
-`####Пример`
+####Пример`
 
-`####Смотрите также`
-`**-**   []()`
+####Смотрите также`
+**-**   []()`
 
-`**-** [Содержание](#index)`
+**-** [Содержание](#index)`
 
+## mqtt.client:close()`
+####Описание`
+close connection to the broker.`
 
-`## mqtt.client:close()`
-`####Описание`
-`close connection to the broker.`
-
-`####Синтаксис`
+####Синтаксис`
 `mqtt:close()`
 
-`####Параметры`
+####Параметры`
 `nil`
 
-`####Возвращаемые значения`
+####Возвращаемые значения`
 `nil.`
 
-`####Пример`
+####Пример`
 
-`####Смотрите также`
-`**-**   []()`
+####Смотрите также`
+**-**   []()`
 
-`**-** [Содержание](#index)`
+**-** [Содержание](#index)`
 
 
-`## mqtt.client:publish()`
-`####Описание`
-`Publish a message`
+## mqtt.client:publish()`
+####Описание`
+Publish a message`
 
-`####Синтаксис`
+####Синтаксис`
 `mqtt:publish( topic, payload, qos, retain, function(client) )`
 
-`####Параметры`
-`topic: the topic to publish to, string<br />`
-`message: the message to publish, string<br />`
-`qos: qos level, default 0<br />`
-`retain: retain flag, default 0<br />`
-`function(client): callback fired when PUBACK received.<br />`
+####Параметры`
+topic: the topic to publish to, string<br />`
+message: the message to publish, string<br />`
+qos: qos level, default 0<br />`
+retain: retain flag, default 0<br />`
+function(client): callback fired when PUBACK received.<br />`
 
-`####Возвращаемые значения`
+####Возвращаемые значения`
 `nil.`
 
-`####Пример`
+####Пример`
 
-`####Смотрите также`
-`**-**   []()`
+####Смотрите также`
+**-**   []()`
 
-`**-** [Содержание](#index)`
+**-** [Содержание](#index)`
 
 
-`## mqtt.client:subscribe()`
-`####Описание`
-`Subscribe to a topic or topics`
+## mqtt.client:subscribe()`
+####Описание`
+Subscribe to a topic or topics`
 
-`####Синтаксис`
+####Синтаксис`
 `mqtt:subscribe(topic, qos, function(client, topic, message))`
 
-`####Параметры`
-`topic: a string topic to subscribe to<br />`
-`qos: qos subscription level, default 0<br />`
-`function(client, topic, message): callback fired when message received.<br />`
+####Параметры`
+topic: a string topic to subscribe to<br />`
+qos: qos subscription level, default 0<br />`
+function(client, topic, message): callback fired when message received.<br />`
 
-`####Возвращаемые значения`
+####Возвращаемые значения`
 `nil.`
 
-`####Пример`
+####Пример`
 
-`####Смотрите также`
-`**-**   []()`
+####Смотрите также`
+**-**   []()`
 
-`**-** [Содержание](#index)`
+**-** [Содержание](#index)`
 
+## mqtt.client:on()`
+####Описание`
+register callback function to event.`
 
-`## mqtt.client:on()`
-`####Описание`
-`register callback function to event.`
-
-`####Синтаксис`
+####Синтаксис`
 `mqtt:on(event, function(client, [topic], [message]))`
 
-`####Параметры`
-`event: string, which can be: "connect", "message", "offline"<br />`
-`function cb(client, [topic], [message]): callback function. The first param is the client.<br />`
-`If event is "message",  the 2nd and 3rd param are received topic and message in string.`
+####Параметры`
+event: string, which can be: "connect", "message", "offline"<br />`
+function cb(client, [topic], [message]): callback function. The first param is the client.<br />`
+If event is "message",  the 2nd and 3rd param are received topic and message in string.`
 
-`####Возвращаемые значения`
+####Возвращаемые значения`
 `nil.`
 
-`####Пример`
+####Пример`
 
-`####Смотрите также`
-`**-**   []()`
+####Смотрите также`
+**-**   []()`
 
-`**-** [Содержание](#index)`
+**-** [Содержание](#index)`
