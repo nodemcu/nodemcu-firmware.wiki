@@ -229,10 +229,10 @@ node.restart()
 ####Возвращаемые значения
  `- `nil``
 
-####Пример`
+####Пример
    
 ````
-    lua`
+    lua
     node.restart();
 `````
 
@@ -249,106 +249,107 @@ node.restart()
 
 **Примечание:** Эта функция может быть использована только тогда, когда esp8266 PIN32(RST) и PIN8(XPD_DCDC aka GPIO16) соединены вместе.
 
-####Параметры`
+####Параметры
  - `us`: number(Integer) или nil, время в микросекундах. Если us = 0, то засыпает "навсегда". Если us = nil, время сна не будет установлено.
 
  - `option`: number(Integer) or nil. Если option = nil, будет установлено предыдущее значение по умолчанию.
 
 ####Возвращает
-`- `nil``
+- `nil`
 
 ####Пример
 
-````lua`
-    `--do nothing`
-    `node.dsleep()`
-    `--sleep μs`
-    `node.dsleep(1000000)`
-    `--set sleep option, then sleep μs`
-    `node.dsleep(1000000, 4)`
-    `--set sleep option only`
-    `node.dsleep(nil,4)`
-`````
+````
+    lua
+    --do nothing
+    node.dsleep()
+    --sleep μs
+    node.dsleep(1000000)
+    --set sleep option, then sleep μs
+    node.dsleep(1000000, 4)
+    --set sleep option only
+    node.dsleep(nil,4)
+````
 
 ####Смотри также
 **-** [Содержание](#index)
 
 
-`## node.info()`
-`####Описание`
-`Возвращает версию NodeMCU, chipid, flashid, размер flash, режим flash, скорость flash.`
+## node.info()
+####Описание
+Возвращает версию NodeMCU, chipid, flashid, размер flash, режим flash, скорость flash.
 
-`####Синтаксис`
-``node.info()``
+####Синтаксис
+`node.info()`
 
-`####Параметры`
- `- `nil``
+####Параметры
+ - `nil`
 
-`####Возвращает`
- `- `majorVer` (number)`
- `- `minorVer` (number)`
- `- `devVer` (number)`
- `- `chipid` (number)`
- `- `flashid` (number)`
- `- `flashsize` (number)`
- `- `flashmode` (number)`
- `- `flashspeed` (number)`
+####Возвращает
+ - `majorVer` (number)
+ - `minorVer` (number)
+ - `devVer` (number)
+ - `chipid` (number)
+ - `flashid` (number)
+ - `flashsize` (number)
+ - `flashmode` (number)`
+ - `flashspeed` (number)`
 
-`####Пример`
+####Пример
 
-````lua`
-    `majorVer, minorVer, devVer, chipid, flashid, flashsize, flashmode, flashspeed = node.info();`
-    `print("NodeMCU "..majorVer.."."..minorVer.."."..devVer)`
-`````
+````lua
+    majorVer, minorVer, devVer, chipid, flashid, flashsize, flashmode, flashspeed = node.info();
+    print("NodeMCU "..majorVer.."."..minorVer.."."..devVer)
+````
 
-`####Смотри также`
-`**-** [Содержание](#index)`
-
-
-`## node.chipid()`
-`####Описание`
-`Возвращает chip ID`
-
-`####Синтаксис`
-`node.chipid()`
-
-`####Параметры`
-`nil`
-
-`####Возвращает`
-`number:chip ID`
-
-`####Пример`
-
-````lua`
-    `id = node.chipid();`
-`````
-
-`####Смотри также`
-`**-** [Содержание](#index)`
+####Смотри также
+**-** [Содержание](#index)
 
 
-`## node.flashid()`
-`####Описание`
-`Возвращает flashid ID`
+## node.chipid()
+####Описание
+Возвращает chip ID
 
-`####Синтаксис`
-`node.flashid()`
+####Синтаксис
+node.chipid()
 
-`####Параметры`
-`nil`
+####Параметры
+nil
 
-`####Возвращает`
-`number:flash ID`
+####Возвращает
+number:chip ID
 
-`####Пример`
+####Пример
 
-````lua`
-    `flashid = node.flashid();`
-`````
+````lua
+    id = node.chipid();
+````
 
-`####Смотри также`
-`**-** [Содержание](#index)`
+####Смотри также
+**-** [Содержание](#index)
+
+
+## node.flashid()
+####Описание
+Возвращает flashid ID
+
+####Синтаксис
+node.flashid()
+
+####Параметры
+nil
+
+####Возвращает
+number:flash ID
+
+####Пример
+
+````lua
+    flashid = node.flashid();
+````
+
+####Смотри также
+**-** [Содержание](#index)
 
 
 `## node.heap()`
