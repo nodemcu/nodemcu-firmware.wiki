@@ -1,20 +1,20 @@
-`# **Описание NodeMCU API** #`
-`Перевод 4refr0nt [esp8266.ru](http://esp8266.ru)<br />`
-`[Обсуждение перевода](http://esp8266.ru/forum/threads/russkij-perevod-nodemcu-api.138/)`
-`###Версия перевода `
-`09.03.2015`
+# **Описание NodeMCU API** #
+Перевод 4refr0nt [esp8266.ru](http://esp8266.ru)<br />
+[Обсуждение перевода](http://esp8266.ru/forum/threads/russkij-perevod-nodemcu-api.138/)
+###Версия перевода 
+09.03.2015
 
-`###TODO`
+###TODO
 
-`Перевод команд onewire, bit и spi<br />`
+Перевод команд onewire, bit и spi<br />
 
-`###NodeMCU version 0.9.5 build 2015-02-13`
+###NodeMCU version 0.9.5 build 2015-02-13
 
 
-`##INDEX`
- `- [Change Log](https://github.com/nodemcu/nodemcu-firmware/wiki)`
- `- [New GPIO Map](#new_gpio_map)`
- `- [Old GPIO Map](#old_gpio_map)`
+##INDEX
+ - [Change Log](https://github.com/nodemcu/nodemcu-firmware/wiki)
+ - [New GPIO Map](#new_gpio_map)
+ - [Old GPIO Map](#old_gpio_map)
 
 `###Команды node`
  `- [node.restart()](#noderestart)`
