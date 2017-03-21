@@ -1907,20 +1907,20 @@ number:0 - низкий уровень, 1 - высокий
 `Внимание` <br />
 Если используется прошивка с плавающей запятой, то `temp` и `humi` являются числами с плавающей запятой. В целочисленной прошивке окончательные значения должны быть получены конкатенацией `temp` и `temp_dec` / `humi` и `hum_dec`.
 
-####Пример
+**####Пример**
 ```
 pin = 5
 status, temp, humi, temp_dec, humi_dec = dht.read(pin)
 if status == dht.OK then
-    -- Integer firmware using this example
+    -- для целочисленной прошивки используйте этот пример
     print(string.format("DHT Temperature:%d.%03d;Humidity:%d.%03d\r\n",
           math.floor(temp),
           temp_dec,
           math.floor(humi),
           humi_dec
     ))
-
-    -- Float firmware using this example
+-----------------------------------------------------------------------
+    -- для FLOAT прошивки. используйте этот пример
     print("DHT Temperature:"..temp..";".."Humidity:"..humi)
 
 elseif status == dht.ERROR_CHECKSUM then
