@@ -1884,24 +1884,28 @@ number:0 - низкий уровень, 1 - высокий
 
 #DHT module
 
+Константы <br />
+Константы для различных функций.<br />
+`dht.OK`, `dht.ERROR_CHECKSUM`, `dht.ERROR_TIMEOUT` представляют потенциальные значения для чтения статуса DHT 
+
 ## dht.read()
 ####Описание<br />
-Read all kinds of DHT sensors, including DHT11, 21, 22, 33, 44 humidity temperature combo sensor.
+Чтение всех видов датчиков DHT, включая комбинированные датчики температуры DHT11, 21, 22, 33, 44.
 
 ####Синтаксис<br />
 `dht.read(pin)`
 
 ####Параметры<br />
-- `pin` pin number of DHT sensor (can't be 0), type is number
+- `pin` номер контакта датчика DHT (не может быть 0), введите число
 
 ####Возвращаемые значения<br />
-`status` as defined in Constants<br />
-`temp` temperature (see note below)<br />
-`humi` humidity (see note below)<br />
-`temp_dec` temperature decimal<br />
-`humi_dec` humidity decimal<br />
+`status` согласно определенным Константам<br />
+`temp` температура(см. Примечание ниже)<br />
+`humi` влажность(см. Примечание ниже)<br />
+`temp_dec` десятичная часть температуры<br />
+`humi_dec` десятичная часть влажности<br />
 `Внимание` <br />
-If using float firmware then temp and humi are floating point numbers. On an integer firmware, the final values have to be concatenated from temp and temp_dec / humi and hum_dec.
+Если используется прошивка с плавающей запятой, то `temp` и `humi` являются числами с плавающей запятой. В целочисленной прошивке окончательные значения должны быть получены конкатенацией `temp` и `temp_dec` / `humi` и `hum_dec`.
 
 ####Пример
 ```
