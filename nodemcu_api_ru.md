@@ -88,7 +88,7 @@
  - [gpio.trig()](#gpiotrig)
 
 ###dht
- - [dht.read()]
+ - [dht.read()](#dhtread)
  - [dht.read11()]
  - [dht.readxx()]
 
@@ -1881,6 +1881,50 @@ number:0 - низкий уровень, 1 - высокий
 **-**   [gpio.write()](#gpiowrite)
 
 **-** [Содержание](#index)
+
+#DHT module
+
+## dht.read()
+####Описание<br />
+Read all kinds of DHT sensors, including DHT11, 21, 22, 33, 44 humidity temperature combo sensor.
+
+####Синтаксис<br />
+`dht.read(pin)`
+
+####Параметры<br />
+- `pin` pin number of DHT sensor (can't be 0), type is number
+
+####Возвращаемые значения<br />
+`status` as defined in Constants<br />
+`temp` temperature (see note below)<br />
+`humi` humidity (see note below)<br />
+`temp_dec` temperature decimal<br />
+`humi_dec` humidity decimal<br />
+`Внимание` <br />
+If using float firmware then temp and humi are floating point numbers. On an integer firmware, the final values have to be concatenated from temp and temp_dec / humi and hum_dec.
+
+####Пример
+```
+pin = 5
+status, temp, humi, temp_dec, humi_dec = dht.read(pin)
+if status == dht.OK then
+    -- Integer firmware using this example
+    print(string.format("DHT Temperature:%d.%03d;Humidity:%d.%03d\r\n",
+          math.floor(temp),
+          temp_dec,
+          math.floor(humi),
+          humi_dec
+    ))
+
+    -- Float firmware using this example
+    print("DHT Temperature:"..temp..";".."Humidity:"..humi)
+
+elseif status == dht.ERROR_CHECKSUM then
+    print( "DHT Checksum error." )
+elseif status == dht.ERROR_TIMEOUT then
+    print( "DHT timed out." )
+end
+```
 
 
 #PWM module
