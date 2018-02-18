@@ -61,6 +61,7 @@ ESP32:
 ESP8266:
 - tmr.now() microseconds
 - tmr.time() time in seconds since boot (uptime)
+
 ESP32:
 - tmr.now() missing
 - tmr.time() missing
