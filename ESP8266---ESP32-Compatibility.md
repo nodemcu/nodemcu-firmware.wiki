@@ -70,6 +70,7 @@ ESP32:
 # uart
 # wifi
 ESP8266 and ESP32 differ a lot:
+
 ESP8266 
 - events are captured via wifi.eventmon.*:
   - wifi.eventmon.register(event[, function(T)])
