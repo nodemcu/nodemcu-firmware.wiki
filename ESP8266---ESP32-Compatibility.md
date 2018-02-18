@@ -8,11 +8,15 @@ This document reflects conflicts between NodeMCU/ESP8266 and NodeMCU/ESP32 and r
 # file
 # gpio
 ESP8266:
-- gpio.mode()
-  - gpio.INPUT
-  - gpio.OUTPUT
-  - gpio.OPENDRAIN
-  - gpio.INT
+- gpio.mode(pin,type,pullup)
+  - types:
+    - gpio.INPUT
+    - gpio.OUTPUT
+    - gpio.OPENDRAIN
+    - gpio.INT
+  - pullup:
+    - gpio.FLOAT (default)
+    - gpio.PULLUP enables the weak pull-up resistor
 - gpio.trig(pin,type,callback(level,when))
   - types: "up", "down", "both", "low", "high" 
 
