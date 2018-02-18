@@ -46,7 +46,7 @@ ESP32:
 # node
 ESP8266:
 - node.info()
-- node.chipid() return integer (last 3 bytes of the station MAC address)
+- node.chipid() returns an integer (last 3 bytes of the station MAC address)
 
 ESP32:
 - node.info() missing
