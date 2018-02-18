@@ -50,7 +50,7 @@ ESP8266:
 
 ESP32:
 - node.info() missing
-- node.chipid() returns string with '0x' as prefix and 8 bytes whereas the last byte is of the MAC address is dropped (risk of 255 identical chipids)
+- node.chipid() returns string with '0x' as prefix and 8 bytes whereas the last byte of the MAC address is dropped (risk of 255 identical chipids)
 
 # ow (1-Wire)
 # sdmmc
