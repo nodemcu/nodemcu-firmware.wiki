@@ -58,6 +58,12 @@ ESP32:
 # spi
 # struct
 # tmr
+ESP8266:
+- tmr.now() microseconds
+- tmr.time() time in seconds since boot (uptime)
+ESP32:
+- tmr.now() missing
+- tmr.time() missing
 # u8g2
 # u8g2 Display
 # uart
