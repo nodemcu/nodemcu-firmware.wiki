@@ -69,4 +69,33 @@ ESP32:
 # u8g2 Display
 # uart
 # wifi
+ESP8266 and ESP32 differ a lot:
+ESP8266 
+- events are captured via wifi.eventmon.*:
+  - wifi.eventmon.register(event[, function(T)])
+    - wifi.eventmon.STA_CONNECTED
+    - wifi.eventmon.STA_DISCONNECTED
+    - wifi.eventmon.STA_AUTHMODE_CHANGE
+    - wifi.eventmon.STA_GOT_IP
+    - wifi.eventmon.STA_DHCP_TIMEOUT
+    - wifi.eventmon.AP_STACONNECTED
+    - wifi.eventmon.AP_STADISCONNECTED
+    - wifi.eventmon.AP_PROBEREQRECVED
+
+ESP32:
+- events are captured via wifi.on()
+  - wifi.ap.on(event, callback)
+    - event:
+       - start: no additional info
+       - stop: no additional info
+       - sta_connected: information about the client that connected:
+       - mac: the MAC address
+       - id: assigned station id (AID)
+       - disconnected: information about disconnecting client
+       - mac: the MAC address
+       - id: assigned station id (AID)
+       - probe_req: information about the probing client
+       - from: MAC address of the probing client
+       - rssi: Received Signal Strength Indicator value
+
 # ws2812
