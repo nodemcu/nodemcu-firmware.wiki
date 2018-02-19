@@ -6,7 +6,20 @@ This document reflects conflicts between NodeMCU/ESP8266 and NodeMCU/ESP32 and r
 # can
 # dht
 # file
-According documentation the object mode of file operations isn't implemented yet (`file.read()` vs `src = file.open() src:read()`)
+The object mode of file operations isn't implemented yet (`file.read()` vs `src = file.open() src:read()`) according dev-esp32 documentation.
+
+ESP8266:
+- `file.obj:close()`	Closes the open file, if any.
+- `file.obj:flush()`	Flushes any pending writes to the file system, ensuring no data is lost on a restart.
+- `file.obj:read()`	Read content from the open file.
+- `file.obj:readline()`	Read the next line from the open file.
+- `file.obj:seek()`	Sets and gets the file position, measured from the beginning of the file, to the position given by offset plus a base specified by the string whence.
+- `file.obj:write()`	Write a string to the open file.
+- `file.obj:writeline()`	Write a string to the open file and append '\n' at the end.
+
+ESP32:
+- all above listed are missing according documentation
+
 # gpio
 ESP8266:
 - `gpio.mode(pin,type,pullup)`
