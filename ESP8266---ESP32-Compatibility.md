@@ -6,6 +6,7 @@ This document reflects conflicts between NodeMCU/ESP8266 and NodeMCU/ESP32 and r
 # can
 # dht
 # file
+According documentation the object mode of file operations isn't implemented yet (`file.read()` vs `src = file.open() src:read()`)
 # gpio
 ESP8266:
 - `gpio.mode(pin,type,pullup)`
