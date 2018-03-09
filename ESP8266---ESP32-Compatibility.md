@@ -1,8 +1,15 @@
 This document reflects conflicts between NodeMCU/ESP8266 and NodeMCU/ESP32 and requirements to achieve larger degree of compatibility:
 
 # adc
+
+Function | ESP8266 | ESP32 | Linux
+--- | --- | --- | ---
+init ADC | `adc.force_init_mode(node)` | `adc.setup(adc_number,channel,atten)` | 
+read ADC | `adc.read()` | `adc.read()` | 
+read system ADC | `adc.readvdd33()` | |
+
 ESP8266:
-- `adc.force_init_mode(node)`	Checks and if necessary reconfigures the ADC mode setting in the ESP init data block.
+`adc.force_init_mode(node)`	Checks and if necessary reconfigures the ADC mode setting in the ESP init data block.
   - `mode`:
     - `adc.INIT_ADC`
     - `adc.INIT_VDD33`
@@ -28,6 +35,22 @@ ESP32:
 # file
 The object mode of file operations isn't implemented yet (`file.read()` vs `src = file.open() src:read()`) according dev-esp32 documentation.
 
+Function | ESP8266 | ESP32 | Linux
+--- | --- | --- | ---
+open file | `file.open()` | `file.open()` | `file.open()`
+close file | `file.close()` | `file.close()` | `file.close()`
+read file | `file.read()` | `file.read()` | `file.read()`
+write file | `file.write()` | `file.write()` | `file.write()`
+seek file  | `file.seek()` | `file.seek()` | `file.seek()`
+flush file  | `file.flush()` | `file.flush()` | `file.flush()`
+close file (object-based) | `file:close()` |  | `file:close()`
+read file (object-based) | `file:read()` |  | `file:read()`
+write file (object-based) | `file:write()` |  | `file:write()`
+read line (object-based) | `file:readline()` |  | `file:readline()`
+write line (object-based) | `file:writeline()` |  | `file:writeline()`
+seek file (object-based)  | `file:seek()` |  | `file:seek()`
+flush file (object-based)  | `file:flush()` | | `file:flush()`
+
 ESP8266:
 - `file.obj:close()`	Closes the open file, if any.
 - `file.obj:flush()`	Flushes any pending writes to the file system, ensuring no data is lost on a restart.
@@ -41,6 +64,12 @@ ESP32:
 - all above listed are missing according documentation
 
 # gpio
+Function | ESP8266 | ESP32 | Linux
+--- | --- | --- | ---
+set single pin mode | `gpio.mode(pin,type,pullup)` | | `gpio.mode(pin,type,pullup)`
+set multiple pin mode | | `gpio.config({gpio=..,dir=..,pull=..,opendrain=..})` | 
+trigger callback | `gpio.trig(pin,type,callback(level,when))` | `gpio.trig(pin,types,callback(pin,level))` |
+
 ESP8266:
 - `gpio.mode(pin,type,pullup)`
   - `type`:
@@ -78,8 +107,13 @@ ESP32:
 # ledc
 # net
 # node
+Function | ESP8266 | ESP32 | Linux
+--- | --- | --- | ---
+general info | `node.info()` |  | `node.info()`
+chip id | `node.chipid()` | `node.chipid()` | `node.chipid()`
+
 ESP8266:
-- `node.info()` return 8 elements:
+- `node.info()` returns 8 elements:
   * majorVer (number)
   * minorVer (number)
   * devVer (number)
@@ -95,19 +129,34 @@ ESP32:
 - `node.info()` missing
 - `node.chipid()` returns hex string with '0x' as prefix and 7 bytes whereas the last byte of the MAC address is dropped (risk of 256 identical chipids)
 
+Linux: 
+- `node.info()` reports 8 elements plus new 9th element the architecture 'linux' ('esp8266' or 'esp32' as other options)
+- `node.chipid()` reports last 3 octets of first network MAC address
+
 # ow (1-Wire)
 # sdmmc
 # sigma delta
 # spi
 # struct
 # tmr
+Function | ESP8266 | ESP32 | Linux
+--- | --- | --- | ---
+microsecond counter [integer] | `tmr.now()` |  | `tmr.now()`
+second counter [integer] | `tmr.time()` |  | `tmr.time()`
+seconds with us precision [float] | | | `tmr.uptime()`
 ESP8266:
 - `tmr.now()` returns microseconds
 - `tmr.time()` time in seconds since boot (uptime)
+- `tmr.uptime()` might not be available when integer only firmware
 
 ESP32:
 - `tmr.now()` missing
 - `tmr.time()` missing
+- `tmr.uptime()` missing
+
+Linux: 
+- `tmr.uptime()` added, float uptime with microsecond precision
+
 # u8g2
 # u8g2 Display
 # uart
