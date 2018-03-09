@@ -1,4 +1,9 @@
-This document reflects conflicts between NodeMCU/ESP8266 and NodeMCU/ESP32 and requirements to achieve larger degree of compatibility:
+This document reflects conflicts between 
+- [NodeMCU/ESP8266](https://github.com/nodemcu/nodemcu-firmware), 
+- [NodeMCU/ESP32](https://github.com/nodemcu/nodemcu-firmware/tree/dev-esp32), 
+- [NodeMCU/Linux](https://github.com/Spiritdude/nodemcu-linux) 
+
+and requirements to achieve larger degree of compatibility:
 
 # adc
 
@@ -9,7 +14,7 @@ read ADC | `adc.read()` | `adc.read()` |
 read system ADC | `adc.readvdd33()` | |
 
 ESP8266:
-`adc.force_init_mode(node)`	Checks and if necessary reconfigures the ADC mode setting in the ESP init data block.
+- `adc.force_init_mode(node)`	Checks and if necessary reconfigures the ADC mode setting in the ESP init data block.
   - `mode`:
     - `adc.INIT_ADC`
     - `adc.INIT_VDD33`
@@ -144,6 +149,7 @@ Function | ESP8266 | ESP32 | Linux
 microsecond counter [integer] | `tmr.now()` |  | `tmr.now()`
 second counter [integer] | `tmr.time()` |  | `tmr.time()`
 seconds with us precision [float] | | | `tmr.uptime()`
+
 ESP8266:
 - `tmr.now()` returns microseconds
 - `tmr.time()` time in seconds since boot (uptime)
