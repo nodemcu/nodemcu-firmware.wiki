@@ -3,9 +3,21 @@ This document reflects conflicts between
 - [NodeMCU/ESP32](https://github.com/nodemcu/nodemcu-firmware/tree/dev-esp32), 
 - [NodeMCU/Linux](https://github.com/Spiritdude/nodemcu-linux) 
 
-and requirements to achieve larger degree of compatibility:
+and requirements to achieve larger degree of compatibility.
 
-# adc
+# Base Modules
+- `adc`: configure ADC (Analog/Digital Converter), read
+- `file`: file operations, read/write
+- `gpio`: configure GPIO, read/write
+- `i2c`: configure I2C, read/write
+- `spi`: configure SPI, read/write
+- `tmr`: timer operations millisecond exact
+- `net`: client and server (tcp/udp) networking
+- `node`: general device information, cpu freq settings etc, read/write
+- `uart`: configure UART, read/write
+- `wifi`: configure WIFI (station/access-point)
+
+## adc
 
 Function | ESP8266 | ESP32 | Linux
 --- | --- | --- | ---
@@ -33,11 +45,11 @@ ESP32:
 - `adc.read()`	Samples the ADC.
 
 
-# bit
-# bthci
-# can
-# dht
-# file
+## bit
+## bthci
+## can
+## dht
+## file
 The object mode of file operations isn't implemented yet (`file.read()` vs `src = file.open() src:read()`) according dev-esp32 documentation.
 
 Function | ESP8266 | ESP32 | Linux
@@ -48,6 +60,8 @@ read file | `file.read()` | `file.read()` | `file.read()`
 write file | `file.write()` | `file.write()` | `file.write()`
 seek file  | `file.seek()` | `file.seek()` | `file.seek()`
 flush file  | `file.flush()` | `file.flush()` | `file.flush()`
+stat file  | `file.stat()` | `file.stat()` | `file.stat()`
+list files  | `file.list()` | `file.list()` | `file.list()`
 close file (object-based) | `file:close()` |  | `file:close()`
 read file (object-based) | `file:read()` |  | `file:read()`
 write file (object-based) | `file:write()` |  | `file:write()`
@@ -68,7 +82,7 @@ ESP8266:
 ESP32:
 - all above listed are missing according documentation
 
-# gpio
+## gpio
 Function | ESP8266 | ESP32 | Linux
 --- | --- | --- | ---
 set single pin mode | `gpio.mode(pin,type,pullup)` | | `gpio.mode(pin,type,pullup)`
@@ -108,10 +122,10 @@ ESP32:
     - `gpio.INTR_LOW` for trigger on low level
     - `gpio.INTR_HIGH` for trigger on high level
 
-# i2c
-# ledc
-# net
-# node
+## i2c
+## ledc
+## net
+## node
 Function | ESP8266 | ESP32 | Linux
 --- | --- | --- | ---
 general info | `node.info()` |  | `node.info()`
@@ -138,12 +152,12 @@ Linux:
 - `node.info()` reports 8 elements plus new 9th element the architecture 'linux' ('esp8266' or 'esp32' as other options)
 - `node.chipid()` reports last 3 octets of first network MAC address
 
-# ow (1-Wire)
-# sdmmc
-# sigma delta
-# spi
-# struct
-# tmr
+## ow (1-Wire)
+## sdmmc
+## sigma delta
+## spi
+## struct
+## tmr
 Function | ESP8266 | ESP32 | Linux
 --- | --- | --- | ---
 microsecond counter [integer] | `tmr.now()` |  | `tmr.now()`
@@ -163,10 +177,36 @@ ESP32:
 Linux: 
 - `tmr.uptime()` added, uptime with microsecond precision [float]
 
-# u8g2
-# u8g2 Display
-# uart
-# wifi
+## u8g2
+## u8g2 Display
+## uart
+Function | ESP8266 | ESP32 | Linux
+--- | --- | --- | ---
+change pins | `uart.alt()` |
+set callbacks | `uart.on()`1) | `uart.on()`2) |
+setup | `uart.setup()` | `uart.setup()` |
+get config | `uart.getconfig()` | |
+write uart | `uart.write()` | `uart.write()` |
+start uart | | `uart.start()` |
+stop uart | | `uart.stop()` |
+
+1) and 2) API has changed, not compatible.
+
+ESP8266:
+- `uart.alt(on)`	Change UART pin assignment (`on`: 0 = default, 1 = use alternate pins GPIO13 and GPIO15)
+- `uart.on(method, [number/end_char], [function], [run_input])`	Sets the callback function to handle UART events.
+- `uart.setup()`	(Re-)configures the communication parameters of the UART.
+- `uart.getconfig()`	Returns the current configuration parameters of the UART.
+- `uart.write()`	Write string or byte to the UART.
+
+ESP32:
+- `uart.on([id], method, [number/end_char], [function], [run_input])`	Sets the callback function to handle UART events.
+- `uart.setup()`	(Re-)configures the communication parameters of the UART.
+- `uart.start()`	Start the UART.
+- `uart.stop()`	Stop the UART.
+- `uart.write()`	Write string or byte to the UART.
+
+## wifi
 ESP8266 and ESP32 differ a lot:
 
 ESP8266 
@@ -196,4 +236,4 @@ ESP32:
        - `from`: MAC address of the probing client
        - `rssi`: Received Signal Strength Indicator value
 
-# ws2812
+## ws2812
