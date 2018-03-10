@@ -183,7 +183,7 @@ Linux:
 Function | ESP8266 | ESP32 | Linux
 --- | --- | --- | ---
 change pins | `uart.alt()` |
-set callbacks | `uart.on()`1) | `uart.on()`2) |
+set callbacks | `uart.on()`<sup>1)</sup> | `uart.on()`<sup>2)</sup> |
 setup | `uart.setup()` | `uart.setup()` |
 get config | `uart.getconfig()` | |
 write uart | `uart.write()` | `uart.write()` |
