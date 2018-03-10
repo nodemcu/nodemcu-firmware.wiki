@@ -151,8 +151,8 @@ second counter [integer] | `tmr.time()` |  | `tmr.time()`
 seconds with us precision [float] | | | `tmr.uptime()`
 
 ESP8266:
-- `tmr.now()` returns microseconds
-- `tmr.time()` time in seconds since boot (uptime)
+- `tmr.now()` returns microseconds [integer]
+- `tmr.time()` time in seconds since boot (uptime) [integer]
 - `tmr.uptime()` might not be available when integer only firmware
 
 ESP32:
@@ -161,7 +161,7 @@ ESP32:
 - `tmr.uptime()` missing
 
 Linux: 
-- `tmr.uptime()` added, float uptime with microsecond precision
+- `tmr.uptime()` added, uptime with microsecond precision [float]
 
 # u8g2
 # u8g2 Display
