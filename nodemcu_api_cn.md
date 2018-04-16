@@ -3,11 +3,11 @@
 ###version 0.9.5 build 2015-02-13
 
 <a id="index"></a>
-##索引
+## 索引
 [Change Log](#change_log)<br />
 [新版GPIO索引](#new_gpio_map)<br />
 [旧版GPIO索引](#old_gpio_map)<br />
-###node 模块
+### node 模块
  - [node.restart()](#noderestart)
  - [node.dsleep()](#nodedsleep)
  - [node.info()](#nodeinfo)
@@ -23,7 +23,7 @@
  - [node.setcpufreq()](#nodesetcpufreq)
  - [node.restore()](#noderestore) --Added on 07/04/2015
 
-###file 模块
+### file 模块
  - [file.remove()](#fileremove)
  - [file.open()](#fileopen)
  - [file.close()](#fileclose)
@@ -38,7 +38,7 @@
  - [file.rename()](#filerename)
  - [file.fsinfo()](#filefsinfo)
 
-###wifi 模块
+### wifi 模块
  - [wifi.setmode()](#wifisetmode)
  - [wifi.getmode()](#wifigetmode)
  - [wifi.getchannel()](#wifigetchannel) --Added on 06/16/2015
@@ -48,7 +48,7 @@
  - [wifi.stopsmart()](#wifistopsmart)
  - [wifi.sleeptype()](#wifisleeptype)
 
-###wifi.sta 子模块
+### wifi.sta 子模块
  - [wifi.sta.getconfig()](#wifistagetconfig) --Added on 06/16/2015
  - [wifi.sta.config()](#wifistaconfig) --Updated on 06/16/2015
  - [wifi.sta.connect()](#wifistaconnect)
@@ -62,7 +62,7 @@
  - [wifi.sta.status()](#wifistastatus)
  - [wifi.sta.getbroadcast()](#wifistagetbroadcast)
  
-###wifi.ap 子模块
+### wifi.ap 子模块
  - [wifi.ap.config()](#wifiapconfig)
  - [wifi.ap.getip()](#wifiapgetip)
  - [wifi.ap.setip()](#wifiapsetip)
@@ -70,7 +70,7 @@
  - [wifi.ap.setmac()](#wifiapsetmac) --Updated on 06/16/2015
  - [wifi.ap.getbroadcast()](#wifiapgetbroadcast)
 
-###timer 模块
+### timer 模块
  - [tmr.delay()](#tmrdelay)
  - [tmr.now()](#tmrnow)
  - [tmr.alarm()](#tmralarm)
@@ -78,13 +78,13 @@
  - [tmr.wdclr()](#tmrwdclr)
  - [tmr.time()](#tmrtime)
 
-###gpio 模块
+### gpio 模块
  - [gpio.mode()](#gpiomode)
  - [gpio.read()](#gpioread)
  - [gpio.write()](#gpiowrite)
  - [gpio.trig()](#gpiotrig)
 
-###pwm 模块
+### pwm 模块
 - [pwm.setup()](#pwmsetup)
 - [pwm.close()](#pwmclose)
 - [pwm.start()](#pwmstart)
