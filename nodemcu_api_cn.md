@@ -39,8 +39,8 @@
  - [file.fsinfo()](#filefsinfo)
 
 ### wifi 模块
- - [wifi.setmode()](#wifisetmode)
- - [wifi.getmode()](#wifigetmode)
+ - [wifi.setmode()](#wifisetmodemode)
+ - [wifi.getmode()](#wifigetmodemode)
  - [wifi.getchannel()](#wifigetchannel) --Added on 06/16/2015
  - [wifi.setphymode()](#wifisetphymode) --Added on 06/16/2015
  - [wifi.getphymode()](#wifigetphymode) --Added on 06/16/2015
@@ -253,6 +253,9 @@
 
 <a id="change_log"></a>
 ###变更日志: 
+2019-03-11<br />
+
+
 2014-12-30<br />
 修改uart.on接口，如果run_input 设置为 0, 串口能读取二进制数据.<br />
 串口输入现在能输入非ascii字符了.<br />
@@ -1033,211 +1036,211 @@ nil
 ####参见
 **-**   [file.remove()](#fl_remove)
 
-#wifi模块
-##常量
+# wifi模块
+## 常量
 wifi.STATION, wifi.SOFTAP, wifi.STATIONAP
 
 <a id="wf_setmode"></a>
 ## wifi.setmode(mode)
-####描述
+#### 描述
 设置wifi的工作模式。
 
-####语法
+#### 语法
 wifi.setmode(mode)
 
-####参数
+#### 参数
 mode: 取值为：wifi.STATION, wifi.SOFTAP or wifi.STATIONAP
 
-####返回值
+#### 返回值
 返回设置之后的mode值
 
-####示例
+#### 示例
 
 ```lua
     wifi.setmode(wifi.STATION)
 ```
 
-####参见
+#### 参见
 **-**   [wifi.getmode()](#wf_getmode)
 
 
 <a id="wf_getmode"></a>
 ## wifi.getmode(mode)
-####描述
+#### 描述
 获取wifi的工作模式。
 
-####语法
+#### 语法
 wifi.getmode()
 
-####参数
+#### 参数
 nil
 
-####返回值
+#### 返回值
 返回wifi的工作模式
 
-####示例
+#### 示例
 
 ```lua
     print(wifi.getmode())
 ```
 
-####参见
+#### 参见
 **-**   [wifi.setmode()](#wf_setmode)
 
 
 <a id="wf_startsmart"></a>
 ## wifi.startsmart()
-####描述
+#### 描述
 开始自动配置，如果配置成功自动设置ssid和密码。
 
-####语法
+#### 语法
 wifi.startsmart(channel, function succeed_callback())
 
-####参数
+#### 参数
 
 channel: 1~13, 启动寻找的初始频段，如果为nil默认值为6频段。每个频段搜寻20s。<br />
 succeed_callback: 配置成功的回调函数，配置成功并连接至AP后调用此函数。
 
-####返回值
+#### 返回值
 nil
 
-####示例
+#### 示例
 
 ```lua
     wifi.startsmart(6, function() end)
 ```
 
-####参见
+#### 参见
 **-**   [wifi.stopsmart()](#wf_stopsmart)
 
 
 <a id="wf_stopsmart"></a>
 ## wifi.stopsmart()
-####描述
+#### 描述
 停止配置。
 
-####语法
+#### 语法
 wifi.stopsmart()
 
-####参数
+#### 参数
 nil
 
-####返回值
+#### 返回值
 nil
 
-####示例
+#### 示例
 
 ```lua
     wifi.stopsmart()
 ```
 
-####参见
+#### 参见
 **-**   [wifi.startsmart()](#wf_startsmart)
 
 
-#wifi.sta 子模块
+# wifi.sta 子模块
 
 <a id="ws_config"></a>
 ## wifi.sta.config()
-####描述
+#### 描述
 设置station模式下的ssid和password。
 
-####语法
+#### 语法
 wifi.sta.config(ssid, password)
 
-####参数
+#### 参数
 
 ssid: 字符串，长度小于32字节。<br />
 password: 字符串，长度小于64字节。
 
-####返回值
+#### 返回值
 nil
 
-####示例
+#### 示例
 
 ```lua
     wifi.sta.config("myssid","mypassword")
 ```
 
-####参见
+#### 参见
 **-**   [wifi.sta.connect()](#ws_connect)<br />
 **-**   [wifi.sta.disconnect()](#ws_disconnect)
 
 
 <a id="ws_connect"></a>
 ## wifi.sta.connect()
-####描述
+#### 描述
 station模式下连接AP。
 
-####语法
+#### 语法
 wifi.sta.connect()
 
-####参数
+#### 参数
 nil
 
 
-####返回值
+#### 返回值
 nil
 
-####示例
+#### 示例
 
 ```lua
     wifi.sta.connect()
 ```
 
-####参见
+#### 参见
 **-**   [wifi.sta.disconnect()](#ws_disconnect)<br />
 **-**   [wifi.sta.config()](#ws_config)
 
 
 <a id="ws_disconnect"></a>
 ## wifi.sta.disconnect()
-####描述
+#### 描述
 station模式下与AP断开连接。
 
-####语法
+#### 语法
 wifi.sta.disconnect()
 
-####参数
+#### 参数
 nil
 
 
-####返回值
+#### 返回值
 nil
 
-####示例
+#### 示例
 
 ```lua
     wifi.sta.disconnect()
 ```
 
-####参见
+#### 参见
 **-**   [wifi.sta.config()](#ws_config)<br />
 **-**   [wifi.sta.connect()](#ws_connect)
 
 
 <a id="ws_autoconnect"></a>
 ## wifi.sta.autoconnect()
-####描述
+#### 描述
 station模式下自动连接。
 
-####语法
+#### 语法
 wifi.sta.autoconnect(auto)
 
-####参数
+#### 参数
 auto: 0：取消自动连接，1：使能自动连接。
 
 
-####返回值
+#### 返回值
 nil
 
-####示例
+#### 示例
 
 ```lua
     wifi.sta.autoconnect()
 ```
 
-####参见
+#### 参见
 **-**   [wifi.sta.config()](#ws_config)<br />
 **-**   [wifi.sta.connect()](#ws_connect)<br />
 **-**   [wifi.sta.disconnect()](#ws_disconnect)
@@ -1245,73 +1248,73 @@ nil
 
 <a id="ws_getip"></a>
 ## wifi.sta.getip()
-####描述
+#### 描述
 station模式下获取ip
 
-####语法
+#### 语法
 wifi.sta.getip()
 
-####参数
+#### 参数
 nil
 
 
-####返回值
+#### 返回值
 ip地址字符串，如:"192.168.0.111"<br />
 若ip地址为0.0.0.0，则返回nil
 
-####示例
+#### 示例
 
 ```lua
     -- print current ip
     print(wifi.sta.getip())
 ```
 
-####参见
+#### 参见
 **-**   [wifi.sta.getmac()](#ws_getmac)
 
 
 <a id="ws_getmac"></a>
 ## wifi.sta.getmac()
-####描述
+#### 描述
 station模式下获取mac地址。
 
-####语法
+#### 语法
 wifi.sta.getmac()
 
-####参数
+#### 参数
 nil
 
 
-####返回值
+#### 返回值
 mac地址字符串，如:"18-33-44-FE-55-BB"
 
-####示例
+#### 示例
 
 ```lua
     -- 打印当前的mac地址
     print(wifi.sta.getmac())
 ```
 
-####参见
+#### 参见
 **-**   [wifi.sta.getip()](#ws_getip)
 
 <a id="ws_getap"></a>
 ## wifi.sta.getap()
-####描述
+#### 描述
 扫描并列出ap，结果以一个lua table为参数传递给回调函数。
 
-####语法
+#### 语法
 wifi.sta.getap(function(table))
 
-####参数
+#### 参数
 function(table): 当扫描结束时，调用此回调函数<br />
     扫描结果是一个lua table，key为ap的ssid，value为其他信息，格式：authmode,rssi,bssid,channel
 
 
-####返回值
+#### 返回值
 nil
 
-####示例
+#### 示例
 
 ```lua
     -- print ap list
@@ -1323,21 +1326,21 @@ nil
     wifi.sta.getap(listap)
 ```
 
-####参见
+#### 参见
 **-**   [wifi.sta.getip()](#ws_getip)
 
 <a id="ws_status"></a>
 ## wifi.sta.status()
-####描述
+#### 描述
 station模式下获取当前连接状态。
 
-####语法
+#### 语法
 wifi.sta.status()
 
-####参数
+#### 参数
 nil
 
-####返回值
+#### 返回值
 number： 0~5
 0: STATION_IDLE,
 1: STATION_CONNECTING,
@@ -1346,23 +1349,23 @@ number： 0~5
 4: STATION_CONNECT_FAIL,
 5: STATION_GOT_IP.
 
-####参见
+#### 参见
 **-**   []()
 
-#wifi.ap 子模块
+# wifi.ap 子模块
 
 <a id="wa_config"></a>
 ## wifi.ap.config()
-####描述
+#### 描述
 设置ap模式下的ssid和password
 
-####语法
+#### 语法
 wifi.ap.config(cfg)
 
-####参数
+#### 参数
 cfg: 设置AP的lua table
 
-####示例:
+#### 示例:
 
 ```lua
      cfg={}
@@ -1371,64 +1374,64 @@ cfg: 设置AP的lua table
      wifi.ap.config(cfg)
 ```
 
-####返回值
+#### 返回值
 nil
 
-####示例
+#### 示例
 
 ```lua
     wifi.ap.config(ssid, 'password')
 ```
 
-####参见
+#### 参见
 **-**    []()
 
 <a id="wa_getip"></a>
 ## wifi.ap.getip()
-####描述
+#### 描述
 ap模式下获取ip
 
-####语法
+#### 语法
 wifi.ap.getip()
 
-####参数
+#### 参数
 nil
 
-####返回值
+#### 返回值
 ip地址字符串，如:"192.168.0.111"<br />
 若ip地址为0.0.0.0，则返回nil
 
-####示例
+#### 示例
 
 ```lua
     wifi.ap.getip()
 ```
 
-####参见
+#### 参见
 **-**   [wifi.ap.getmac()](#wa_getmac)
 
 
 <a id="wa_getmac"></a>
 ## wifi.ap.getmac()
-####描述
+#### 描述
 ap模式下获取mac地址。
 
-####语法
+#### 语法
 wifi.ap.getmac()
 
-####参数
+#### 参数
 nil
 
-####返回值
+#### 返回值
 mac地址字符串，如:"1A-33-44-FE-55-BB"
 
-####示例
+#### 示例
 
 ```lua
     wifi.ap.getmac()
 ```
 
-####参见
+#### 参见
 **-**   [wifi.ap.getip()](#wa_getip)
 
 
