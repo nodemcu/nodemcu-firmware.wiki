@@ -6,6 +6,6 @@ In the (hopefully not too distant) future, we will request that Lua modules to b
 
 | Module | Platform | Description | Added on |
 |--------|--------- |-------------|----------|
-| [Example module](example.com) | ESP8266 & ESP32 | An example            | 2020-03-22         |
+| [Example module](http://example.com) | ESP8266 & ESP32 | An example            | 2020-03-22         |
 |        |        |             |          |
 |        |        |             |          |
