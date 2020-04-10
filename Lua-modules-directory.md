@@ -4,7 +4,7 @@ In the (hopefully not too distant) future, we will request that Lua modules to b
 
 **A module being listed there does NOT mean the NodeMCU project team endorses it in any way.**
 
-| Module | Platform | Description | Added on |
+| Module | Platform | Description | Added/Updated on |
 |--------|--------- |-------------|----------|
 | [Example module](http://example.com) | ESP8266 & ESP32 | An example            | 2020-03-22         |
 |        |        |             |          |
