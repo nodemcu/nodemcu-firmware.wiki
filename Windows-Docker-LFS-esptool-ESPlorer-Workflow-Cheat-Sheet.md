@@ -1,46 +1,43 @@
 
-###  Build LFS Enabled NodeMCU Firmware in Windows Using Docker NodeMCU Build by Marcel Stoer
+###  Build LFS Enabled NodeMCU Firmware in Windows Using Docker NodeMCU Build
 
 The procedure is broken down into 3 major segments:
 1)  First-Time Environment Setup [one-time-only]
 2)  Build & Upload the NodeMCU LFS Enabled Firmware to the ESP8266 [one-time-only unless you want/need to upgrade NodeMCU firmware]
 3)  Develop Your Lua Applications and Upload them to the ESP8266's NodeMCU LFS Region (a.k.a. App Dev Loop) [multiple times]
 
--  REF:https://nodemcu.readthedocs.io/en/master/en/getting-started/
--  REF:https://hub.docker.com/r/marcelstoer/nodemcu-build/
--  REF:https://github.com/marcelstoer/docker-nodemcu-build/
+-  https://nodemcu.readthedocs.io/en/master/en/getting-started/
+-  https://hub.docker.com/r/marcelstoer/nodemcu-build/
+-  https://github.com/marcelstoer/docker-nodemcu-build/
 
 Notes:
->  Replace everything in curly brackets {} with your own values, for example:
-> -  {YourAcct} = Your Windows account folder
-> -  {PWD} = "Present Working Directory"
+Replace everything in curly brackets {} with your own values, for example:
+- `{YourAcct}` = Your Windows account folder
+- `{PWD}` = "Present Working Directory"
 
 ## First-Time Environment Setup - Start
 
 ### First, install all the tools you need...
 
 Install Docker for Windows
--  REF:https://docs.docker.com/get-started/
--  REF:https://docs.docker.com/engine/reference/commandline/run/
--  REF:https://docs.docker.com/docker-for-windows/install/
+-  https://docs.docker.com/get-started/
+-  https://docs.docker.com/engine/reference/commandline/run/
+-  https://docs.docker.com/docker-for-windows/install/
 
-{Reboot the computer}
+Reboot the computer
 Add the C:\Users\{YourAcct} directory to the Docker File Share
--  {right-mouse on the Docker "whale" tray bar icon}
--  {select "Settings", Select "Resources", Select "File Sharing"}
--  {add "C:\Users\{YourAcct}"}
+-  right-mouse on the Docker "whale" tray bar icon
+-  select "Settings", Select "Resources", Select "File Sharing"
+-  add "C:\Users\{YourAcct}"}
 
 Install Git for Windows
--  REF:https://git-scm.com/
+-  https://git-scm.com/
 
-Install Docker NodeMCU Build
--  REF:https://hub.docker.com/r/marcelstoer/nodemcu-build/
-
-Install python
--  REF:https://www.python.org/downloads/windows/
+Install Python
+-  https://www.python.org/downloads/windows/
 
 Install / Upgrade PIP
-{for Python27 install only}
+for Python27 install only
 ```
 cd C:\python27
 python -m pip install --upgrade pip
@@ -65,25 +62,25 @@ python -m pip install --upgrade ecdsa
 ```
 
 Install Java (prereq for ESPlorer)
--  REF:https://www.java.com/ES/download/
+-  https://www.java.com/ES/download/
 
-Install ESPlorer
--  REF:https://esp8266.ru/esplorer/
--  REF:http://esp8266.ru/esplorer-latest/?f=ESPlorer.zip
+Download ESPlorer
+-  https://esp8266.ru/esplorer/
+-  http://esp8266.ru/esplorer-latest/?f=ESPlorer.zip
 
 Install putty (optional)
 (putty can be used in place of ESPlorer in some use cases)
--  REF:https://www.putty.org/
--  REF:https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html
+-  https://www.putty.org/
+-  https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html
 
 Install NodeMCU-Tool (optional)
 (NodeMCU-Tool can be used in place of esptool in some use cases)
--  REF:https://github.com/andidittrich/NodeMCU-Tool
--  REF:https://github.com/AndiDittrich/NodeMCU-Tool/archive/master.zip
+-  https://github.com/andidittrich/NodeMCU-Tool
+-  https://github.com/AndiDittrich/NodeMCU-Tool/archive/master.zip
 
 Install USB-to-Serial drivers required by your ESP8266 module (not needed for Win10)
 Ex: The CP210x USB to UART Bridge Virtual COM Port (VCP) drivers
--  REF:https://www.silabs.com/products/development-tools/software/usb-to-uart-bridge-vcp-drivers
+-  https://www.silabs.com/products/development-tools/software/usb-to-uart-bridge-vcp-drivers
 
 Open a Command Prompt window
 (recommend opening "As Administrator")
@@ -125,7 +122,7 @@ cd "C:\Users\{YourAcct}\Google Drive\Users\{YourAcct}\Project1\Build"
 ```
 
 Clone the GitHub NodeMCU Firmware Master Repository
--  REF:https://hub.docker.com/r/marcelstoer/nodemcu-build/
+-  https://hub.docker.com/r/marcelstoer/nodemcu-build/
 If you want to user the ESP8266 Master Branch:
 ```
 git clone --recurse-submodules -b master https://github.com/nodemcu/nodemcu-firmware.git
