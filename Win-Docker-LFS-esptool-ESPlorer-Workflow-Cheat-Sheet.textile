@@ -12,7 +12,7 @@
 #--
 #-- Notes:
 #-- * Replace everything in curly brackets {} with your own values
-#-- * {YourAcct} = Your Windows acocunt folder
+#-- * {YourAcct} = Your Windows account folder
 #-- * {PWD} = "Present Working Directory"
 
 #-- ===================================================
